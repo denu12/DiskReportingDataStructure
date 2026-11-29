@@ -1,0 +1,4511 @@
+{
+  "schema": 1,
+  "campaign": "ESA_graph_embeddings",
+  "case": "embedding_result_8770@510_dim-15",
+  "geometry": "disk",
+  "note": "Unmodified retained final records, separated by source version. Missing timings are not zero. Captures are not additional repetitions.",
+  "algorithms": {
+    "Morton3D": [
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "Morton3D",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Morton3D",
+          "provenance": "local implementation",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "Morton3D",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Morton3D",
+          "provenance": "local implementation",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "Morton3D",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Morton3D",
+          "provenance": "local implementation",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      }
+    ],
+    "MortonPlusDDim": [
+      {
+        "source_run": "_queue-measure-inexact-and-ddim-20261120",
+        "record": {
+          "status": "success",
+          "points": 998525,
+          "queries": 10087,
+          "answers": 932075,
+          "dimension": 15,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "build_seconds": 0.170599,
+          "query_seconds": 18.7103,
+          "wall_seconds": 19.010475776158273,
+          "algorithm": "MortonPlusDDim",
+          "case": "embedding_result_8770@510_dim-15",
+          "phase": "final",
+          "repetition": 0,
+          "correctness_admission": "success",
+          "measure_failed_correctness": true
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_queue-measure-inexact-and-ddim-20261120/ESA_graph_embeddings.jsonl.gz",
+          "path": "_queue-measure-inexact-and-ddim-20261120/ESA_graph_embeddings/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-measure-inexact-and-ddim-20261120",
+        "record": {
+          "status": "success",
+          "points": 998525,
+          "queries": 10087,
+          "answers": 932075,
+          "dimension": 15,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "build_seconds": 0.170103,
+          "query_seconds": 18.6718,
+          "wall_seconds": 18.97154438099824,
+          "algorithm": "MortonPlusDDim",
+          "case": "embedding_result_8770@510_dim-15",
+          "phase": "final",
+          "repetition": 1,
+          "correctness_admission": "success",
+          "measure_failed_correctness": true
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_queue-measure-inexact-and-ddim-20261120/ESA_graph_embeddings.jsonl.gz",
+          "path": "_queue-measure-inexact-and-ddim-20261120/ESA_graph_embeddings/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-measure-inexact-and-ddim-20261120",
+        "record": {
+          "status": "success",
+          "points": 998525,
+          "queries": 10087,
+          "answers": 932075,
+          "dimension": 15,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "build_seconds": 0.170395,
+          "query_seconds": 18.6929,
+          "wall_seconds": 18.99262445489876,
+          "algorithm": "MortonPlusDDim",
+          "case": "embedding_result_8770@510_dim-15",
+          "phase": "final",
+          "repetition": 2,
+          "correctness_admission": "success",
+          "measure_failed_correctness": true
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_queue-measure-inexact-and-ddim-20261120/ESA_graph_embeddings.jsonl.gz",
+          "path": "_queue-measure-inexact-and-ddim-20261120/ESA_graph_embeddings/jobs.jsonl"
+        }
+      }
+    ],
+    "ann_fr": [
+      {
+        "source_run": "coverage-completion-d-dim-20261030",
+        "record": {
+          "status": "success",
+          "dimension": 15,
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.503088,
+          "query_seconds": 85.8871,
+          "output_contract": "point_ids_only",
+          "output_representation": "native_ann_indices",
+          "membership_contract": "original_f64_api",
+          "returncode": 0,
+          "wall_seconds": 86.63061381014995,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "ann_fr",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "coverage-completion-d-dim-20261030",
+          "repetition": 0,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "excluded",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795723317.2813714
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "coverage-completion-d-dim-20261030",
+        "record": {
+          "status": "success",
+          "dimension": 15,
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.501653,
+          "query_seconds": 85.8263,
+          "output_contract": "point_ids_only",
+          "output_representation": "native_ann_indices",
+          "membership_contract": "original_f64_api",
+          "returncode": 0,
+          "wall_seconds": 86.56590589298867,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "ann_fr",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "coverage-completion-d-dim-20261030",
+          "repetition": 2,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "excluded",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795942272.4074526
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "ann_fr",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "ANN (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "ann_fr",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "ANN (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "ann_fr",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "ANN (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      }
+    ],
+    "boost_lin": [
+      {
+        "source_run": "coverage-completion-d-dim-20261030",
+        "record": {
+          "status": "success",
+          "dimension": 15,
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.191272,
+          "query_seconds": 69.4095,
+          "output_contract": "integer_points",
+          "output_representation": "native_boost_points",
+          "membership_contract": "closed_integer_ball",
+          "returncode": 0,
+          "wall_seconds": 69.8242119201459,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "boost_lin",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "coverage-completion-d-dim-20261030",
+          "repetition": 0,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "passed",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795514224.4399903
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "coverage-completion-d-dim-20261030",
+        "record": {
+          "status": "success",
+          "dimension": 15,
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.184909,
+          "query_seconds": 70.1794,
+          "output_contract": "integer_points",
+          "output_representation": "native_boost_points",
+          "membership_contract": "closed_integer_ball",
+          "returncode": 0,
+          "wall_seconds": 70.55595865705982,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "boost_lin",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "coverage-completion-d-dim-20261030",
+          "repetition": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "passed",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795617230.1013627
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "boost_lin",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Boost linear (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "boost_lin",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Boost linear (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "boost_lin",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Boost linear (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      }
+    ],
+    "boost_quad": [
+      {
+        "source_run": "coverage-completion-d-dim-20261030",
+        "record": {
+          "status": "success",
+          "dimension": 15,
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.184177,
+          "query_seconds": 68.3605,
+          "output_contract": "integer_points",
+          "output_representation": "native_boost_points",
+          "membership_contract": "closed_integer_ball",
+          "returncode": 0,
+          "wall_seconds": 68.73420017794706,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "boost_quad",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "coverage-completion-d-dim-20261030",
+          "repetition": 0,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "passed",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795748996.9088438
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "coverage-completion-d-dim-20261030",
+        "record": {
+          "status": "success",
+          "dimension": 15,
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.185239,
+          "query_seconds": 70.2525,
+          "output_contract": "integer_points",
+          "output_representation": "native_boost_points",
+          "membership_contract": "closed_integer_ball",
+          "returncode": 0,
+          "wall_seconds": 70.62915446818806,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "boost_quad",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "coverage-completion-d-dim-20261030",
+          "repetition": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "passed",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795683481.570259
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "boost_quad",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Boost quadratic (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "boost_quad",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Boost quadratic (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "boost_quad",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Boost quadratic (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      }
+    ],
+    "boost_star": [
+      {
+        "source_run": "coverage-completion-d-dim-20261030",
+        "record": {
+          "status": "success",
+          "dimension": 15,
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.184158,
+          "query_seconds": 68.1247,
+          "output_contract": "integer_points",
+          "output_representation": "native_boost_points",
+          "membership_contract": "closed_integer_ball",
+          "returncode": 0,
+          "wall_seconds": 68.50747516099364,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "boost_star",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "coverage-completion-d-dim-20261030",
+          "repetition": 0,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "passed",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795716648.0662973
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "coverage-completion-d-dim-20261030",
+        "record": {
+          "status": "success",
+          "dimension": 15,
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.188579,
+          "query_seconds": 69.23,
+          "output_contract": "integer_points",
+          "output_representation": "native_boost_points",
+          "membership_contract": "closed_integer_ball",
+          "returncode": 0,
+          "wall_seconds": 69.63136117602699,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "boost_star",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "coverage-completion-d-dim-20261030",
+          "repetition": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "passed",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795676382.5920413
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "coverage-completion-d-dim-20261030",
+        "record": {
+          "status": "success",
+          "dimension": 15,
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.184555,
+          "query_seconds": 68.776,
+          "output_contract": "integer_points",
+          "output_representation": "native_boost_points",
+          "membership_contract": "closed_integer_ball",
+          "returncode": 0,
+          "wall_seconds": 69.15573584311642,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "boost_star",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "coverage-completion-d-dim-20261030",
+          "repetition": 2,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "passed",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795567231.9540806
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "boost_star",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Boost R-star (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "boost_star",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Boost R-star (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "boost_star",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Boost R-star (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      }
+    ],
+    "brute_force": [
+      {
+        "source_run": "coverage-completion-d-dim-20261030",
+        "record": {
+          "status": "timeout",
+          "timeout_seconds": 180,
+          "wall_seconds": 180.10509219602682,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "brute_force",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "coverage-completion-d-dim-20261030",
+          "repetition": 0,
+          "dimension": 15,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "passed",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795824399.4907486
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "coverage-completion-d-dim-20261030",
+        "record": {
+          "status": "timeout",
+          "timeout_seconds": 180,
+          "wall_seconds": 180.10440013813786,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "brute_force",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "coverage-completion-d-dim-20261030",
+          "repetition": 1,
+          "dimension": 15,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "passed",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795622418.6514494
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "coverage-completion-d-dim-20261030",
+        "record": {
+          "status": "timeout",
+          "timeout_seconds": 180,
+          "wall_seconds": 180.10519511788152,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "brute_force",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "coverage-completion-d-dim-20261030",
+          "repetition": 2,
+          "dimension": 15,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "passed",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795732479.1177905
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "brute_force",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Brute force",
+          "provenance": "local implementation",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "brute_force",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Brute force",
+          "provenance": "local implementation",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "brute_force",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Brute force",
+          "provenance": "local implementation",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      }
+    ],
+    "cgal_kd": [
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "cgal_kd",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "CGAL k-d tree (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 59.64332611695863,
+          "result": {
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 1.6805,
+            "query_seconds": 57.2477
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "cgal_kd",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "CGAL k-d tree (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 59.36198007699568,
+          "result": {
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 1.66842,
+            "query_seconds": 56.942
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "cgal_kd",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "CGAL k-d tree (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 59.36738124501426,
+          "result": {
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 1.67454,
+            "query_seconds": 56.8499
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      }
+    ],
+    "chan_sss": [
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "chan_sss",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Chan (adapted)",
+          "provenance": "original search adapted for fixed-radius point-ID reporting; exact integer arithmetic",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.1923566230107,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_graph_embeddings/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      },
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "chan_sss",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Chan (adapted)",
+          "provenance": "original search adapted for fixed-radius point-ID reporting; exact integer arithmetic",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.05212485487573,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_graph_embeddings/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      },
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "chan_sss",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Chan (adapted)",
+          "provenance": "original search adapted for fixed-radius point-ID reporting; exact integer arithmetic",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.04461101908237,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_graph_embeddings/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      }
+    ],
+    "chan_sss_ddim_MANUALLY_ADAPTED": [
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "chan_sss_ddim_MANUALLY_ADAPTED",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Chan (adapted)",
+          "provenance": "local implementation of published technique",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "chan_sss_ddim_MANUALLY_ADAPTED",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Chan (adapted)",
+          "provenance": "local implementation of published technique",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "chan_sss_ddim_MANUALLY_ADAPTED",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Chan (adapted)",
+          "provenance": "local implementation of published technique",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      }
+    ],
+    "esa_grid": [
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 10087,
+          "answers": 1608430,
+          "build_seconds": 0.043494642,
+          "query_seconds": 43.125833274,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 49.154101464897394,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8770@510_dim-15",
+          "algorithm": "esa_grid",
+          "dimension": 15,
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795461536.3699605
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 10087,
+          "answers": 1608430,
+          "build_seconds": 0.041412257,
+          "query_seconds": 43.11793268,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 49.159944761078805,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8770@510_dim-15",
+          "algorithm": "esa_grid",
+          "dimension": 15,
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795471781.1992402
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 10087,
+          "answers": 1608430,
+          "build_seconds": 0.042943058,
+          "query_seconds": 43.101209495,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 49.17376966192387,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8770@510_dim-15",
+          "algorithm": "esa_grid",
+          "dimension": 15,
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795474729.5221264
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      }
+    ],
+    "esa_kiddo": [
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.140131355,
+          "query_seconds": 17.14055245,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 23.31341753806919,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8770@510_dim-15",
+          "algorithm": "esa_kiddo",
+          "dimension": 15,
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795463021.4680068
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.139943643,
+          "query_seconds": 17.106185321,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 23.29233343503438,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8770@510_dim-15",
+          "algorithm": "esa_kiddo",
+          "dimension": 15,
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795477016.607511
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.14130711,
+          "query_seconds": 17.222936028,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 23.38586265197955,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8770@510_dim-15",
+          "algorithm": "esa_kiddo",
+          "dimension": 15,
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795478145.0224328
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      }
+    ],
+    "esa_nabo": [
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 10087,
+          "answers": 921989,
+          "build_seconds": 0.559826409,
+          "query_seconds": 12.949351652,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 19.509733379120007,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8770@510_dim-15",
+          "algorithm": "esa_nabo",
+          "dimension": 15,
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "measure_failed_correctness": true,
+          "correctness_admission": "incorrect",
+          "finished_unix": 1795467132.2199683
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 10087,
+          "answers": 921989,
+          "build_seconds": 0.557791974,
+          "query_seconds": 13.034852214,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 19.616825666977093,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8770@510_dim-15",
+          "algorithm": "esa_nabo",
+          "dimension": 15,
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "measure_failed_correctness": true,
+          "correctness_admission": "incorrect",
+          "finished_unix": 1795469982.3021913
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 10087,
+          "answers": 921989,
+          "build_seconds": 0.557771045,
+          "query_seconds": 12.978917667,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 19.519288265146315,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8770@510_dim-15",
+          "algorithm": "esa_nabo",
+          "dimension": 15,
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "measure_failed_correctness": true,
+          "correctness_admission": "incorrect",
+          "finished_unix": 1795470443.4253914
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      }
+    ],
+    "esa_nanoflann": [
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "esa_nanoflann",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "nanoflann (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 28.577275955001824,
+          "result": {
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.225231,
+            "query_seconds": 28.0925
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "esa_nanoflann",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "nanoflann (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 28.865860343910754,
+          "result": {
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.226458,
+            "query_seconds": 28.4282
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "esa_nanoflann",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "nanoflann (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 28.98450335895177,
+          "result": {
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.224463,
+            "query_seconds": 28.438
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      }
+    ],
+    "esa_neighbourhood": [
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 10087,
+          "answers": 932076,
+          "build_seconds": 0.3364341,
+          "query_seconds": 9.030581617,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 15.412461868021637,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8770@510_dim-15",
+          "algorithm": "esa_neighbourhood",
+          "dimension": 15,
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795468641.5690277
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 10087,
+          "answers": 932076,
+          "build_seconds": 0.333704443,
+          "query_seconds": 8.953113977,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 15.289741919143125,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8770@510_dim-15",
+          "algorithm": "esa_neighbourhood",
+          "dimension": 15,
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795474355.8996222
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 10087,
+          "answers": 932076,
+          "build_seconds": 0.338107198,
+          "query_seconds": 8.9815533,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 15.3015496279113,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8770@510_dim-15",
+          "algorithm": "esa_neighbourhood",
+          "dimension": 15,
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795474516.5394828
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      }
+    ],
+    "esa_orthtree": [
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "skipped_after_error",
+          "wall_seconds": 0,
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8770@510_dim-15",
+          "algorithm": "esa_orthtree",
+          "dimension": 15,
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795467987.5909302
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "skipped_after_error",
+          "wall_seconds": 0,
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8770@510_dim-15",
+          "algorithm": "esa_orthtree",
+          "dimension": 15,
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795467194.8397093
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "skipped_after_error",
+          "wall_seconds": 0,
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8770@510_dim-15",
+          "algorithm": "esa_orthtree",
+          "dimension": 15,
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795467380.3629663
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "esa_orthtree",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Orthtree (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "esa_orthtree",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Orthtree (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "esa_orthtree",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Orthtree (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      }
+    ],
+    "esa_sklearn_ball": [
+      {
+        "source_run": "coverage-completion-d-dim-20261030",
+        "record": {
+          "status": "timeout",
+          "timeout_seconds": 180,
+          "wall_seconds": 180.1108659710735,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "esa_sklearn_ball",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "coverage-completion-d-dim-20261030",
+          "repetition": 0,
+          "dimension": 15,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "excluded",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795641384.056848
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "coverage-completion-d-dim-20261030",
+        "record": {
+          "status": "timeout",
+          "timeout_seconds": 180,
+          "wall_seconds": 180.11043720692396,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "esa_sklearn_ball",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "coverage-completion-d-dim-20261030",
+          "repetition": 1,
+          "dimension": 15,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "excluded",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795685754.6556852
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "coverage-completion-d-dim-20261030",
+        "record": {
+          "status": "timeout",
+          "timeout_seconds": 180,
+          "wall_seconds": 180.11113724997267,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "esa_sklearn_ball",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "coverage-completion-d-dim-20261030",
+          "repetition": 2,
+          "dimension": 15,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "excluded",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795672103.5956059
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "esa_sklearn_ball",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "scikit-learn ball tree (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "esa_sklearn_ball",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "scikit-learn ball tree (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "esa_sklearn_ball",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "scikit-learn ball tree (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      }
+    ],
+    "esa_sklearn_kd": [
+      {
+        "source_run": "coverage-completion-d-dim-20261030",
+        "record": {
+          "status": "success",
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 1.521873036166653,
+          "query_seconds": 68.12652119691484,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f64_api",
+          "returncode": 0,
+          "wall_seconds": 70.2309454109054,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "esa_sklearn_kd",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "coverage-completion-d-dim-20261030",
+          "repetition": 0,
+          "dimension": 15,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "passed",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795716811.4938877
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "coverage-completion-d-dim-20261030",
+        "record": {
+          "status": "success",
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 1.5502017829567194,
+          "query_seconds": 66.80379364592955,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f64_api",
+          "returncode": 0,
+          "wall_seconds": 68.94470984186046,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "esa_sklearn_kd",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "coverage-completion-d-dim-20261030",
+          "repetition": 1,
+          "dimension": 15,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "passed",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795530751.64393
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "coverage-completion-d-dim-20261030",
+        "record": {
+          "status": "success",
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 1.5280473930761218,
+          "query_seconds": 68.82523660105653,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f64_api",
+          "returncode": 0,
+          "wall_seconds": 70.95616928813979,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "esa_sklearn_kd",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "coverage-completion-d-dim-20261030",
+          "repetition": 2,
+          "dimension": 15,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "passed",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795889556.6049316
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "esa_sklearn_kd",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "scikit-learn k-d tree (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "esa_sklearn_kd",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "scikit-learn k-d tree (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "esa_sklearn_kd",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "scikit-learn k-d tree (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      }
+    ],
+    "esa_snn": [
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "esa_snn",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "SNN (Python) (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 52.59174426202662,
+          "result": {
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.18368182401172817,
+            "query_seconds": 52.19273109501228
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "esa_snn",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "SNN (Python) (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 51.98762703000102,
+          "result": {
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.1737433159723878,
+            "query_seconds": 51.61228886293247
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "esa_snn",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "SNN (Python) (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 51.709598934976384,
+          "result": {
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.17382831498980522,
+            "query_seconds": 51.34677780698985
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      }
+    ],
+    "esa_snn_rust": [
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 10087,
+          "answers": 2175598,
+          "build_seconds": 0.109469725,
+          "query_seconds": 7.633022378,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 13.764121917076409,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8770@510_dim-15",
+          "algorithm": "esa_snn_rust",
+          "dimension": 15,
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "measure_failed_correctness": true,
+          "correctness_admission": "incorrect",
+          "finished_unix": 1795473005.2139413
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 10087,
+          "answers": 2175598,
+          "build_seconds": 0.110026949,
+          "query_seconds": 7.686871775,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 13.802944488823414,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8770@510_dim-15",
+          "algorithm": "esa_snn_rust",
+          "dimension": 15,
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "measure_failed_correctness": true,
+          "correctness_admission": "incorrect",
+          "finished_unix": 1795478943.688166
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 10087,
+          "answers": 2175598,
+          "build_seconds": 0.109479704,
+          "query_seconds": 7.683666576,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 13.818947524996474,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8770@510_dim-15",
+          "algorithm": "esa_snn_rust",
+          "dimension": 15,
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "measure_failed_correctness": true,
+          "correctness_admission": "incorrect",
+          "finished_unix": 1795476009.0668714
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      }
+    ],
+    "esa_sprk": [
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "esa_sprk",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "SPRK (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 9.479823797941208,
+          "result": {
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.176821593,
+            "query_seconds": 3.264163647,
+            "output_contract": "integer_points",
+            "membership_contract": "closed_integer_ball",
+            "integer_mismatch_queries": 0
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "esa_sprk",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "SPRK (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 9.6574405800784,
+          "result": {
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.177716278,
+            "query_seconds": 3.285458569,
+            "output_contract": "integer_points",
+            "membership_contract": "closed_integer_ball",
+            "integer_mismatch_queries": 0
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "esa_sprk",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "SPRK (adapted)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 9.618999608093873,
+          "result": {
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.176071928,
+            "query_seconds": 3.292509217,
+            "output_contract": "integer_points",
+            "membership_contract": "closed_integer_ball",
+            "integer_mismatch_queries": 0
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      }
+    ],
+    "esa_sprk_CHEATING_IDS_ONLY": [
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "esa_sprk_CHEATING_IDS_ONLY",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "SPRK (cheating)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "expanded_f64_ball",
+          "status": "success",
+          "wall_seconds": 12.061578527907841,
+          "result": {
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.217129992,
+            "query_seconds": 5.661413151,
+            "output_contract": "point_ids_only",
+            "membership_contract": "expanded_f64_ball",
+            "integer_mismatch_queries": 0
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "esa_sprk_CHEATING_IDS_ONLY",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "SPRK (cheating)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "expanded_f64_ball",
+          "status": "success",
+          "wall_seconds": 11.898777128895745,
+          "result": {
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.216853645,
+            "query_seconds": 5.6637933700000005,
+            "output_contract": "point_ids_only",
+            "membership_contract": "expanded_f64_ball",
+            "integer_mismatch_queries": 0
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "esa_sprk_CHEATING_IDS_ONLY",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "SPRK (cheating)",
+          "provenance": "upstream index with local adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "expanded_f64_ball",
+          "status": "success",
+          "wall_seconds": 11.912050995975733,
+          "result": {
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.217932767,
+            "query_seconds": 5.557969709,
+            "output_contract": "point_ids_only",
+            "membership_contract": "expanded_f64_ball",
+            "integer_mismatch_queries": 0
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      }
+    ],
+    "esa_sprk_FAST_EXACT": [
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "esa_sprk_FAST_EXACT",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "SPRK fast (adapted)",
+          "provenance": "modified upstream source and local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 3.4972803679993376,
+          "result": {
+            "algorithm": "esa_sprk_FAST_EXACT",
+            "mode": "bench",
+            "dimension": 15,
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.18957828,
+            "query_seconds": 3.132511942,
+            "update_seconds": 0,
+            "insertions": 0,
+            "deletions": 0,
+            "failed_query": null,
+            "output_contract": "integer_points",
+            "membership_contract": "closed_integer_ball",
+            "integer_mismatch_queries": 0
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "esa_sprk_FAST_EXACT",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "SPRK fast (adapted)",
+          "provenance": "modified upstream source and local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 3.4579234999837354,
+          "result": {
+            "algorithm": "esa_sprk_FAST_EXACT",
+            "mode": "bench",
+            "dimension": 15,
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.190271138,
+            "query_seconds": 3.106926573,
+            "update_seconds": 0,
+            "insertions": 0,
+            "deletions": 0,
+            "failed_query": null,
+            "output_contract": "integer_points",
+            "membership_contract": "closed_integer_ball",
+            "integer_mismatch_queries": 0
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "esa_sprk_FAST_EXACT",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "SPRK fast (adapted)",
+          "provenance": "modified upstream source and local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 3.4552420480176806,
+          "result": {
+            "algorithm": "esa_sprk_FAST_EXACT",
+            "mode": "bench",
+            "dimension": 15,
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.189059268,
+            "query_seconds": 3.154993557,
+            "update_seconds": 0,
+            "insertions": 0,
+            "deletions": 0,
+            "failed_query": null,
+            "output_contract": "integer_points",
+            "membership_contract": "closed_integer_ball",
+            "integer_mismatch_queries": 0
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      }
+    ],
+    "esa_sprk_RUST_EXACT_DDIM": [
+      {
+        "source_run": "_queue-measure-inexact-and-ddim-20261120",
+        "record": {
+          "status": "success",
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.203768163,
+          "query_seconds": 5.929058925,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "integer_mismatch_queries": 0,
+          "wall_seconds": 12.117369181942195,
+          "algorithm": "esa_sprk_RUST_EXACT_DDIM",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "phase": "final",
+          "repetition": 0,
+          "correctness_admission": "success",
+          "measure_failed_correctness": true
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_queue-measure-inexact-and-ddim-20261120/ESA_graph_embeddings.jsonl.gz",
+          "path": "_queue-measure-inexact-and-ddim-20261120/ESA_graph_embeddings/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-measure-inexact-and-ddim-20261120",
+        "record": {
+          "status": "success",
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.205253218,
+          "query_seconds": 5.985053714,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "integer_mismatch_queries": 0,
+          "wall_seconds": 12.178297081962228,
+          "algorithm": "esa_sprk_RUST_EXACT_DDIM",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "phase": "final",
+          "repetition": 1,
+          "correctness_admission": "success",
+          "measure_failed_correctness": true
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_queue-measure-inexact-and-ddim-20261120/ESA_graph_embeddings.jsonl.gz",
+          "path": "_queue-measure-inexact-and-ddim-20261120/ESA_graph_embeddings/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-measure-inexact-and-ddim-20261120",
+        "record": {
+          "status": "success",
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.202894245,
+          "query_seconds": 6.185135515,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "integer_mismatch_queries": 0,
+          "wall_seconds": 12.384873681003228,
+          "algorithm": "esa_sprk_RUST_EXACT_DDIM",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "phase": "final",
+          "repetition": 2,
+          "correctness_admission": "success",
+          "measure_failed_correctness": true
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_queue-measure-inexact-and-ddim-20261120/ESA_graph_embeddings.jsonl.gz",
+          "path": "_queue-measure-inexact-and-ddim-20261120/ESA_graph_embeddings/jobs.jsonl"
+        }
+      }
+    ],
+    "esa_vptree": [
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 10087,
+          "answers": 932076,
+          "build_seconds": 0.643646992,
+          "query_seconds": 84.330628221,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 90.96538339811377,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "esa_vptree",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "_queue-disk-version-repair-20261123",
+          "repetition": 0,
+          "dimension": 15,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "success",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795717082.59425
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 10087,
+          "answers": 932076,
+          "build_seconds": 0.62918227,
+          "query_seconds": 84.000934067,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 90.65656165103428,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "esa_vptree",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "_queue-disk-version-repair-20261123",
+          "repetition": 1,
+          "dimension": 15,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "success",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795616627.0839741
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 10087,
+          "answers": 932076,
+          "build_seconds": 0.63524095,
+          "query_seconds": 84.921833905,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 91.62034924305044,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "esa_vptree",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "_queue-disk-version-repair-20261123",
+          "repetition": 2,
+          "dimension": 15,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "success",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795939280.3265994
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      }
+    ],
+    "indexicon_kdtree_adaptive": [
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 15,
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.474395,
+          "query_seconds": 94.2764,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 94.93824569415301,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "indexicon_kdtree_adaptive",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "_queue-higherdim-missing-indexicon-20261122",
+          "repetition": 0,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "success",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795651122.2391903
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 15,
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.472147,
+          "query_seconds": 94.5985,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 95.26050832308829,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "indexicon_kdtree_adaptive",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "_queue-higherdim-missing-indexicon-20261122",
+          "repetition": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "success",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795600943.7179847
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 15,
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.473119,
+          "query_seconds": 95.9535,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 96.62783284299076,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "indexicon_kdtree_adaptive",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "_queue-higherdim-missing-indexicon-20261122",
+          "repetition": 2,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "success",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795569886.1273727
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      }
+    ],
+    "indexicon_kdtree_longest_axis": [
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 15,
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.236704,
+          "query_seconds": 96.4816,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 96.92277735006064,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "indexicon_kdtree_longest_axis",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "_queue-higherdim-missing-indexicon-20261122",
+          "repetition": 0,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "success",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795587141.2569728
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 15,
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.235865,
+          "query_seconds": 93.3581,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 93.78764407802373,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "indexicon_kdtree_longest_axis",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "_queue-higherdim-missing-indexicon-20261122",
+          "repetition": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "success",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795743075.689361
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 15,
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.238848,
+          "query_seconds": 95.2937,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 95.73225920205005,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "indexicon_kdtree_longest_axis",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "_queue-higherdim-missing-indexicon-20261122",
+          "repetition": 2,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "success",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795800166.717293
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      }
+    ],
+    "indexicon_kdtree_round_robin": [
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 15,
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.238086,
+          "query_seconds": 95.4552,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 95.89159221900627,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "indexicon_kdtree_round_robin",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "_queue-higherdim-missing-indexicon-20261122",
+          "repetition": 0,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "success",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795768531.4819894
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 15,
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.237862,
+          "query_seconds": 95.9556,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 96.38448369503021,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "indexicon_kdtree_round_robin",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "_queue-higherdim-missing-indexicon-20261122",
+          "repetition": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "success",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795622875.3039467
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 15,
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.234374,
+          "query_seconds": 95.5316,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 95.96691433782689,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "indexicon_kdtree_round_robin",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "_queue-higherdim-missing-indexicon-20261122",
+          "repetition": 2,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "success",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795917611.2458813
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      }
+    ],
+    "indexicon_rtree_mbr": [
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 15,
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.310251,
+          "query_seconds": 91.5453,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 92.07668208214454,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "indexicon_rtree_mbr",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "_queue-higherdim-missing-indexicon-20261122",
+          "repetition": 0,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "success",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795566000.2757933
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 15,
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.306469,
+          "query_seconds": 91.4559,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 91.97754091303796,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "indexicon_rtree_mbr",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "_queue-higherdim-missing-indexicon-20261122",
+          "repetition": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "success",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795907410.1862845
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 15,
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.302734,
+          "query_seconds": 91.1862,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 91.68590531987138,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "indexicon_rtree_mbr",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "_queue-higherdim-missing-indexicon-20261122",
+          "repetition": 2,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "success",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795827107.276476
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      }
+    ],
+    "indexicon_rtree_point": [
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 15,
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.258386,
+          "query_seconds": 86.3193,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 86.77582786488347,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "indexicon_rtree_point",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "_queue-higherdim-missing-indexicon-20261122",
+          "repetition": 0,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "success",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795645460.463802
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "skipped_after_timeout",
+          "wall_seconds": 0,
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8770@510_dim-15",
+          "algorithm": "indexicon_rtree_point",
+          "dimension": 15,
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795411917.3700113
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 15,
+          "queries": 10087,
+          "answers": 932075,
+          "build_seconds": 0.250417,
+          "query_seconds": 84.1841,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 84.63016652083024,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "indexicon_rtree_point",
+          "case": "embedding_result_8770@510_dim-15",
+          "source_run": "_queue-higherdim-missing-indexicon-20261122",
+          "repetition": 2,
+          "input_sha256": "27461ab9b43bb989a031a68f88d86c84f9bd20ac6bb75af463435056c919ecc8",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "success",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795905512.4001458
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      }
+    ],
+    "lsi_linear": [
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_linear",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex linear",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.35218691499904,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_linear",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex linear",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.1880645530764,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_linear",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex linear",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.3504421170801,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      }
+    ],
+    "lsi_quadratic": [
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_quadratic",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex quadratic",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.34337784303352,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_quadratic",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex quadratic",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.22331050015055,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_quadratic",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex quadratic",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.22846275079064,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      }
+    ],
+    "lsi_rstar": [
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_rstar",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex R-star",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.19146377011202,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_rstar",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex R-star",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.05241906596348,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_rstar",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex R-star",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.33643684117123,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      }
+    ],
+    "lsi_str": [
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_str",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex STR",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.1603727871552,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_str",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex STR",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.19408489088528,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_str",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex STR",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.22276261309162,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      }
+    ],
+    "morton_d_dim": [
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "morton_d_dim",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "MortonDDim",
+          "provenance": "local implementation",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 25.10830931691453,
+          "result": {
+            "points": 998525,
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.173619,
+            "query_seconds": 24.6478
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "morton_d_dim",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "MortonDDim",
+          "provenance": "local implementation",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 24.97936695709359,
+          "result": {
+            "points": 998525,
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.172866,
+            "query_seconds": 24.5845
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "morton_d_dim",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "MortonDDim",
+          "provenance": "local implementation",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 24.935598745010793,
+          "result": {
+            "points": 998525,
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.172441,
+            "query_seconds": 24.5596
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "morton-ddim-fast-20261012-d-dim",
+        "record": {
+          "algorithm": "morton_d_dim",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "MortonDDim",
+          "provenance": "local implementation",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 25.084015687112696,
+          "result": {
+            "points": 998525,
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.173357,
+            "query_seconds": 24.6715
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/morton-ddim-fast-20261012-d-dim.jsonl.gz",
+          "path": "ESA_graph_embeddings/morton-ddim-fast-20261012-d-dim/final/state.json"
+        }
+      },
+      {
+        "source_run": "morton-ddim-fast-20261012-d-dim",
+        "record": {
+          "algorithm": "morton_d_dim",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "MortonDDim",
+          "provenance": "local implementation",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 25.08426386199426,
+          "result": {
+            "points": 998525,
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.172734,
+            "query_seconds": 24.6296
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/morton-ddim-fast-20261012-d-dim.jsonl.gz",
+          "path": "ESA_graph_embeddings/morton-ddim-fast-20261012-d-dim/final/state.json"
+        }
+      },
+      {
+        "source_run": "morton-ddim-fast-20261012-d-dim",
+        "record": {
+          "algorithm": "morton_d_dim",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "MortonDDim",
+          "provenance": "local implementation",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 25.22973991499748,
+          "result": {
+            "points": 998525,
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.175642,
+            "query_seconds": 24.7421
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/morton-ddim-fast-20261012-d-dim.jsonl.gz",
+          "path": "ESA_graph_embeddings/morton-ddim-fast-20261012-d-dim/final/state.json"
+        }
+      }
+    ],
+    "pgm_multidimensional": [
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "pgm_multidimensional",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Multidimensional PGM-index",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "excluded",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "pgm_multidimensional",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Multidimensional PGM-index",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "excluded",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "pgm_multidimensional",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Multidimensional PGM-index",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "excluded",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "pgm_multidimensional",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Multidimensional PGM-index (adapted)",
+          "provenance": "original PGM index with coarse coordinate cells, original-ID mapping and documented iterator fixes",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.35222259303555,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_graph_embeddings/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      },
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "pgm_multidimensional",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Multidimensional PGM-index (adapted)",
+          "provenance": "original PGM index with coarse coordinate cells, original-ID mapping and documented iterator fixes",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.20327727100812,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_graph_embeddings/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      },
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "pgm_multidimensional",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Multidimensional PGM-index (adapted)",
+          "provenance": "original PGM index with coarse coordinate cells, original-ID mapping and documented iterator fixes",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.21406042110175,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_graph_embeddings/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      }
+    ],
+    "phtree": [
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "phtree",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PH-tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.21189373289235,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "phtree",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PH-tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.20726319821551,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "phtree",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PH-tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.36276571289636,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      }
+    ],
+    "postgres_zrange": [
+      {
+        "source_run": "postgresql-clean-d-dim-20261030",
+        "record": {
+          "algorithm": "postgres_zrange",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PostgreSQL Z-range refinement",
+          "provenance": "unmodified Sugiura-Ishikawa SQL with PostgreSQL B-tree and exact ball-filter adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_sql_refinement_with_exact_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.14456798974425,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/postgresql-clean-d-dim-20261030.jsonl.gz",
+          "path": "ESA_graph_embeddings/postgresql-clean-d-dim-20261030/final/state.json"
+        }
+      },
+      {
+        "source_run": "postgresql-clean-d-dim-20261030",
+        "record": {
+          "algorithm": "postgres_zrange",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PostgreSQL Z-range refinement",
+          "provenance": "unmodified Sugiura-Ishikawa SQL with PostgreSQL B-tree and exact ball-filter adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_sql_refinement_with_exact_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.27393984375522,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/postgresql-clean-d-dim-20261030.jsonl.gz",
+          "path": "ESA_graph_embeddings/postgresql-clean-d-dim-20261030/final/state.json"
+        }
+      },
+      {
+        "source_run": "postgresql-clean-d-dim-20261030",
+        "record": {
+          "algorithm": "postgres_zrange",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PostgreSQL Z-range refinement",
+          "provenance": "unmodified Sugiura-Ishikawa SQL with PostgreSQL B-tree and exact ball-filter adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_sql_refinement_with_exact_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.25409724283963,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/postgresql-clean-d-dim-20261030.jsonl.gz",
+          "path": "ESA_graph_embeddings/postgresql-clean-d-dim-20261030/final/state.json"
+        }
+      }
+    ],
+    "psi_kd": [
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "psi_kd",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PSI k-d tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 90.11454495298676,
+          "result": {
+            "dimension": 15,
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.235886,
+            "query_seconds": 89.6099,
+            "output_contract": "integer_points",
+            "output_representation": "native_psi_augmented_points",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "psi_kd",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PSI k-d tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 89.66497722105123,
+          "result": {
+            "dimension": 15,
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.221888,
+            "query_seconds": 89.081,
+            "output_contract": "integer_points",
+            "output_representation": "native_psi_augmented_points",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "psi_kd",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PSI k-d tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 89.79421220882796,
+          "result": {
+            "dimension": 15,
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.235053,
+            "query_seconds": 89.2615,
+            "output_contract": "integer_points",
+            "output_representation": "native_psi_augmented_points",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      }
+    ],
+    "psi_orth": [
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "psi_orth",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "P-Orth tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "excluded",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "psi_orth",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "P-Orth tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "excluded",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "psi_orth",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "P-Orth tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "excluded",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      }
+    ],
+    "psi_spac_h": [
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "psi_spac_h",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "SPaC-H tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "psi_spac_h",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "SPaC-H tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "psi_spac_h",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "SPaC-H tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      }
+    ],
+    "psi_spac_z": [
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "psi_spac_z",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "SPaC-Z tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "psi_spac_z",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "SPaC-Z tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "psi_spac_z",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "SPaC-Z tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_graph_embeddings/additional-d-dim-20261022/final/state.json"
+        }
+      }
+    ],
+    "stann_fr": [
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "stann_fr",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "STANN (adapted)",
+          "provenance": "original search adapted for fixed-radius point-ID reporting; exact integer arithmetic",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 157.3802070170641,
+          "result": {
+            "dimension": 15,
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.691134,
+            "query_seconds": 156.339,
+            "output_contract": "point_ids_only",
+            "output_representation": "adapted_original_point_ids",
+            "membership_contract": "closed_integer_ball"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_graph_embeddings/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      },
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "stann_fr",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "STANN (adapted)",
+          "provenance": "original search adapted for fixed-radius point-ID reporting; exact integer arithmetic",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 157.105262078112,
+          "result": {
+            "dimension": 15,
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.691087,
+            "query_seconds": 156.111,
+            "output_contract": "point_ids_only",
+            "output_representation": "adapted_original_point_ids",
+            "membership_contract": "closed_integer_ball"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_graph_embeddings/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      },
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "stann_fr",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "STANN (adapted)",
+          "provenance": "original search adapted for fixed-radius point-ID reporting; exact integer arithmetic",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 157.2450516889803,
+          "result": {
+            "dimension": 15,
+            "queries": 10087,
+            "answers": 932075,
+            "build_seconds": 0.690318,
+            "query_seconds": 156.296,
+            "output_contract": "point_ids_only",
+            "output_representation": "adapted_original_point_ids",
+            "membership_contract": "closed_integer_ball"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_graph_embeddings/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      }
+    ],
+    "stann_fr_ddim_MANUALLY_ADAPTED": [
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "stann_fr_ddim_MANUALLY_ADAPTED",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "STANN (adapted)",
+          "provenance": "modified upstream source and local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "stann_fr_ddim_MANUALLY_ADAPTED",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "STANN (adapted)",
+          "provenance": "modified upstream source and local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "algorithm": "stann_fr_ddim_MANUALLY_ADAPTED",
+          "case": "embedding_result_8770@510_dim-15",
+          "dimension": 15,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "STANN (adapted)",
+          "provenance": "modified upstream source and local adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "not_selected_after_screen"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2.jsonl.gz",
+          "path": "ESA_graph_embeddings/ddim-all-three-sprk-20261012-v2/final/state.json"
+        }
+      }
+    ]
+  }
+}

@@ -7,7 +7,7 @@ This incremental snapshot contains **50 result/metadata files in 15 bundles**
 **28,469 successful final repetitions**. These are observations,
 not independent algorithm/workload pairs; snapshots and phases overlap.
 
-Result files were captured on Archie from **2026-11-27T08:54:59.791062+00:00** to
+Result files were captured on benchmark-host from **2026-11-27T08:54:59.791062+00:00** to
 **2026-11-27T08:55:00.275467+00:00**, at low IO/CPU priority away from benchmark CPU 1.
 Only result logs and manifests were read; inputs and builds were excluded.
 

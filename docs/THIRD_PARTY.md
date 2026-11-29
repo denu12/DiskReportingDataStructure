@@ -59,8 +59,8 @@ Thomas Blasius, Jean-Pierre von der Heydt, Tobias Kempf, Dennis Kobert and Nikol
 Maas, authors of *Benchmarking and Engineering Data Structures for Spherical
 Range Queries* (ESA 2026). The port does not claim invention of MortonPlus.
 Upstream source: https://github.com/TrueDoctor/DiskReportingDataStructure/tree/morton-plus
-Revision: `7e6f57558ca6ae8b93a3ca0f64a2d1b0ec579097`. The original MIT license
-notice (copyright 2026 Ivor van der Hoog) is retained in the header.
+Revision: `7e6f57558ca6ae8b93a3ca0f64a2d1b0ec579097`. The MIT license text is retained. First-party copyright attribution uses
+Anonymous authors in the review snapshot; upstream library credits remain explicit.
 
 SPRK (adapted) vendors `integer_reporting.rs` from
 https://github.com/TrueDoctor/DiskReportingDataStructure/tree/sprk-exact-point-reporting,

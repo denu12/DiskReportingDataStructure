@@ -114,7 +114,7 @@ template<unsigned D> Query make_index(Data& d,const std::string& algorithm) {
     using Z=psi::spatial_filling_curve<psi::morton_curve<P>>;
     using H=psi::spatial_filling_curve<psi::hilbert_curve<P>>;
     if(algorithm=="psi_kd")return psi_index<D,psi::kd_tree<psi::tree_traits<P,K>>>(d);
-    if constexpr(D<=8) if(algorithm=="psi_orth")return psi_index<D,psi::orth_tree<psi::orth_tree_traits<P,O,psi::box_leaf_aug<B>,psi::box_interior_aug<B>>>>(d);
+    if constexpr(D<31) if(algorithm=="psi_orth")return psi_index<D,psi::orth_tree<psi::orth_tree_traits<P,O,psi::box_leaf_aug<B>,psi::box_interior_aug<B>>>>(d);
     if constexpr(D<=3) if(algorithm=="psi_spac_z")return psi_index<D,psi::p_tree<psi::tree_traits<P,Z>>>(d);
     if constexpr(D<=3) if(algorithm=="psi_spac_h")return psi_index<D,psi::p_tree<psi::tree_traits<P,H>>>(d);
     throw std::runtime_error("Unknown PSI algorithm");

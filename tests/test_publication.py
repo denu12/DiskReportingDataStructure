@@ -21,7 +21,7 @@ class Publication(unittest.TestCase):
    with self.assertRaisesRegex(RuntimeError,'exhausted'):
     with budget(a):pass
  def test_redaction(self):
-  self.assertEqual(clean('/home/person/project 192.168.77.2'),'<HOME>/project <PRIVATE-IP>')
+  self.assertEqual(clean('/home/benchmark/project 192.168.0.2'),'<HOME>/project <PRIVATE-IP>')
   self.assertEqual(json.loads(clean(json.dumps({'hostname':'private','path':r'C:\Users\person\project'})))['hostname'],'<REDACTED>')
   with self.assertRaises(ValueError):clean('ghp_'+'a'*30)
  def test_inputs_and_workspace_excluded(self):

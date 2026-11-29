@@ -3,7 +3,7 @@
 Audited the published disk baseline `9c47b9e` against its source, definitions,
 documentation and November 22 measurement snapshot. The companion square
 baseline was `72975eb`. Documentation corrections are separate from the
-recorded experiment versions. No algorithm or active Archie job was changed.
+recorded experiment versions. No algorithm or active benchmark-host job was changed.
 
 ## Source-integration follow-up
 
@@ -44,7 +44,7 @@ The baseline findings below are retained as audit history, not current missing-s
 The snapshot contains Indexicon runs, later disk adapters and the newer
 `esa_sprk_RUST_EXACT_DDIM` driver. This baseline has no Indexicon integration
 and does not register that newer SPRK driver in [workloads.py](../tools/workloads.py).
-Several runs were produced by separate frozen Archie workspaces/controllers.
+Several runs were produced by separate frozen benchmark-host workspaces/controllers.
 The exporter excludes those workspaces and Python source; publishing result
 artifacts and hashes alone does not supply their implementation.
 

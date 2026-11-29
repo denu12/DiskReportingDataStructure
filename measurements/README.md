@@ -14,7 +14,7 @@ Earlier source/bundle hashes remain historical identities; pruned contents
 have new content/bundle hashes and explicit pruning metadata.
 
 - [3 November 2026](2026-11-03/README.md): historical capture with superseded observations removed where replacements exist.
-- [22 November 2026](2026-11-22/README.md): refreshed current and historical results from Archie, with superseded observations removed where replacements exist.
+- [22 November 2026](2026-11-22/README.md): refreshed current and historical results from benchmark-host, with superseded observations removed where replacements exist.
 
 Each snapshot contains an `index.json` and gzip-compressed JSONL bundles. Each line is an object with `path`, `original_sha256`, `original_bytes` and `content`. The path is relative to its named source. Content is the recorded UTF-8 text, with local home paths, host/user names and private IP addresses redacted. Original hashes describe the bytes before redaction; bundle hashes describe the published compressed files.
 
@@ -44,3 +44,7 @@ MortonSIMD and its 2D/3D and blocks+SIMD variants were removed from all publishe
 observations on 29 November 2026. Morton and MortonPlus remain. The exporter
 filters this retired family from future captures. Earlier aggregate capture
 counts are historical; use the updated index and verification for retained data.
+
+## Multipart review bundles
+
+An index entry may list `parts` when a historical bundle exceeds the review service file-size limit. Concatenate the listed gzip members in order and decompress the result; the reconstructed JSONL stream is byte-for-byte identical to the unsplit stream. Individual members can end inside a JSON record. Each part and the combined compressed stream have SHA-256 checksums. Use `tools.measurement_bundles.read_bundle(snapshot_directory, bundle_entry)` or the measurement verifier to read either form. This repackaging changes no run records or measurements.

@@ -18,7 +18,7 @@ import zipfile
 import zlib
 import numpy as np
 from catalog import ROOT, save, sha
-from campaign_paths import campaign_directory
+from campaign_paths import campaign_directory, generation_file
 from algorithm_labels import metadata
 
 MAX = 2**32-1
@@ -129,7 +129,7 @@ def convert(case, files, output, format2d):
 
 
 def prepare(name, source, archives):
-    specification = campaign_directory(ROOT,name)/'campaign.json'
+    specification = generation_file(ROOT,name)
     spec = json.loads(specification.read_text()); root = ROOT/'data'/name
     root.mkdir(parents=True, exist_ok=True)
     rows = []

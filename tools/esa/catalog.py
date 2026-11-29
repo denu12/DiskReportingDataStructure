@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'tools'))
 from workloads import STATIC, DIMENSIONAL
 from indexicon_competitors import VARIANTS as INDEXICON, supported as indexicon_supported
-from campaign_paths import campaign_directory
+from campaign_paths import campaign_directory, generation_file
 
 REVISION = 'a81b216a2a63bde3d4447e4053b4ca31081fe286'
 ARTIFACT = ROOT / 'src/third_party/esa2026-workloads/reproducibility-cli'
@@ -118,7 +118,7 @@ def main():
                     claim='upstream workload matrix; not a floating-point/Criterion timing reproduction'),
                 dimensions=sorted({c['dimension'] for c in selected}), cases=selected)
             folder = campaign_directory(ROOT,name)
-            save(folder/'campaign.json', manifest)
+            save(generation_file(ROOT,name), manifest)
             folder.joinpath('README.md').write_text(
                 f'# {name}\n\n{len(selected)} upstream workload cases; dimensions: '+', '.join(map(str, manifest['dimensions']))+
                 '. All source training points, queries and radii are retained.\n\n'

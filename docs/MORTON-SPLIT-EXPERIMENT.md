@@ -16,7 +16,7 @@ index was added.
 - All 252 selected-backend runner invocations passed, with independent integer
   answer checks in both input formats.
 
-## Controlled timings on Archie
+## Controlled timings on benchmark-host
 
 21 exploratory cases covered all seven 2D suites. A separate 26-case set then
 compared the selected version with the previous Split. Each variant ran three
@@ -40,7 +40,7 @@ Held-out result: 1.108x overall, 21/26 wins; range 0.976x to 2.645x.
 | 2D_ESA_geographical | 1.203x |
 | 2D_ESA_graph_embeddings | 1.050x |
 
-Source and raw measurements are frozen on Archie under
+Source and raw measurements are frozen on benchmark-host under
 `results/_morton-split-heldout-20261014/`. Exploratory runs are under
 `results/_morton-split-improve-20261014/` and
 `results/_morton-split-jump-20261014/`.

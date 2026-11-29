@@ -12,7 +12,7 @@ import sys
 import time
 import urllib.request
 import numpy as np
-from campaign_paths import campaign_directory
+from campaign_paths import campaign_directory, generation_file
 from algorithm_labels import metadata
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,7 +30,7 @@ def main():
     ap.add_argument('--root', type=Path, default=ROOT)
     ap.add_argument('--proxy', help='HTTP proxy for preparation downloads')
     args = ap.parse_args(); root = args.root.resolve()
-    spec_path = campaign_directory(root,'GeographyLarge')/'campaign.json'
+    spec_path = generation_file(root,'GeographyLarge')
     spec = json.loads(spec_path.read_text(encoding='utf-8-sig'))
     folder = root/'data/GeographyLarge'; folder.mkdir(parents=True, exist_ok=True)
     control = folder/'preparation-status.json'

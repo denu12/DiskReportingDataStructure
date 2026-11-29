@@ -11,7 +11,7 @@ are in the [27 November snapshot](../2026-11-27/README.md).
 
 The original capture contained **808,176 recorded files in 352 bundles**, totaling **93.1 MB compressed**. Original phase-state summaries contained **371,319 rows**, including historical and overlapping observations. These counts are not independent successful measurements.
 
-Capture interval: **18:52:56–19:04:44 UTC**. The sources are Archie's current `results/` and relocated `historical_data/results/`. The earlier [3 November snapshot](../2026-11-03/README.md) remains available, including its additional archived validation and tuning sources.
+Capture interval: **18:52:56–19:04:44 UTC**. The sources are benchmark-host's current `results/` and relocated `historical_data/results/`. The earlier [3 November snapshot](../2026-11-03/README.md) remains available, including its additional archived validation and tuning sources.
 
 The capture includes the completed Indexicon 2D/3D campaigns, disk adapter reruns, the newer MortonPlus/SPRK higher-dimensional runs, and the latest native-output measurement queue. Incorrect, timed-out, unsupported, interrupted and infrastructure-failed outcomes remain in their original runs.
 

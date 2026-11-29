@@ -84,5 +84,5 @@ by ExecStopPost after normal exit, timeout, cancellation or process failure.
 This covers both the input-format conversion and PostgreSQL cluster files,
 including cases where Python finally blocks cannot run. Temporary storage
 remains on the same RAM-backed /tmp filesystem. Normal-exit and forced-timeout
-cleanup were verified on Archie. The interrupted October 22 PostgreSQL results
+cleanup were verified on benchmark-host. The interrupted October 22 PostgreSQL results
 are preserved; fresh runs use October 30 labels and do not reuse failed rows.

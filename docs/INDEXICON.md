@@ -35,5 +35,5 @@ checks all compiled dimensions against the exhaustive oracle, including duplicat
 points, boundary radii, empty data, and the normal runner dispatch.
 Fresh campaigns include the supported variants.
 Re-prepare manifests after a roster change. The separate Indexicon workspace on
-Archie reuses prepared inputs with their original checksums and has its own
+benchmark-host reuses prepared inputs with their original checksums and has its own
 campaign definitions and result labels.

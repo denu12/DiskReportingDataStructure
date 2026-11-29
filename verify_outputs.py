@@ -111,7 +111,7 @@ def main():
         print('Preview only; add --execute. Full inputs and all original queries are used by default.')
         return 0
     if sys.platform != 'linux' or args.cpu not in os.sched_getaffinity(0):
-        parser.error('Execute on Archie with an available CPU')
+        parser.error('Execute on benchmark-host with an available CPU')
     import fcntl
     results = workspace / 'results'
     lock = (results / '_theater-controller.lock').open('a')

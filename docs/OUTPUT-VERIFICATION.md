@@ -1,6 +1,6 @@
 # Complete output verification
 
-`verify_outputs.py` is a separate correctness checker for a frozen queue. Run it from the repository on Archie. It uses that queue's original input manifests, selected algorithms, frozen source and compiled backends; it never changes benchmark data, timings or admission decisions.
+`verify_outputs.py` is a separate correctness checker for a frozen queue. Run it from the repository on benchmark-host. It uses that queue's original input manifests, selected algorithms, frozen source and compiled backends; it never changes benchmark data, timings or admission decisions.
 
 ```sh
 python verify_outputs.py --queue results/_queue-morton-boost-sprk-cheating-20261009

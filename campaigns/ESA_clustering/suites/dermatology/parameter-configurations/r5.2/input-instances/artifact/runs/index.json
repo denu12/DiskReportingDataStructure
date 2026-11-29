@@ -1,0 +1,2076 @@
+{
+  "schema": 1,
+  "campaign": "ESA_clustering",
+  "case": "dermatology_r5.2",
+  "geometry": "disk",
+  "note": "Unmodified retained final records, separated by source version. Missing timings are not zero. Captures are not additional repetitions.",
+  "algorithms": {
+    "MortonPlusDDim": [
+      {
+        "source_run": "_queue-measure-inexact-and-ddim-20261120",
+        "record": {
+          "status": "unsupported_dimension",
+          "wall_seconds": 0,
+          "algorithm": "MortonPlusDDim",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "phase": "final",
+          "repetition": 0,
+          "correctness_admission": "unsupported_dimension",
+          "measure_failed_correctness": true
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_queue-measure-inexact-and-ddim-20261120/ESA_clustering.jsonl.gz",
+          "path": "_queue-measure-inexact-and-ddim-20261120/ESA_clustering/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-measure-inexact-and-ddim-20261120",
+        "record": {
+          "status": "unsupported_dimension",
+          "wall_seconds": 0,
+          "algorithm": "MortonPlusDDim",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "phase": "final",
+          "repetition": 1,
+          "correctness_admission": "unsupported_dimension",
+          "measure_failed_correctness": true
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_queue-measure-inexact-and-ddim-20261120/ESA_clustering.jsonl.gz",
+          "path": "_queue-measure-inexact-and-ddim-20261120/ESA_clustering/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-measure-inexact-and-ddim-20261120",
+        "record": {
+          "status": "unsupported_dimension",
+          "wall_seconds": 0,
+          "algorithm": "MortonPlusDDim",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "phase": "final",
+          "repetition": 2,
+          "correctness_admission": "unsupported_dimension",
+          "measure_failed_correctness": true
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_queue-measure-inexact-and-ddim-20261120/ESA_clustering.jsonl.gz",
+          "path": "_queue-measure-inexact-and-ddim-20261120/ESA_clustering/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "morton-sprk-ddim-pending-20261014",
+        "record": {
+          "algorithm": "MortonPlusDDim",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Morton (plus, d-dimensional)",
+          "provenance": "frozen dimensional implementation; see queue provenance",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/morton-sprk-ddim-pending-20261014.jsonl.gz",
+          "path": "ESA_clustering/morton-sprk-ddim-pending-20261014/final/state.json"
+        }
+      },
+      {
+        "source_run": "morton-sprk-ddim-pending-20261014",
+        "record": {
+          "algorithm": "MortonPlusDDim",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Morton (plus, d-dimensional)",
+          "provenance": "frozen dimensional implementation; see queue provenance",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/morton-sprk-ddim-pending-20261014.jsonl.gz",
+          "path": "ESA_clustering/morton-sprk-ddim-pending-20261014/final/state.json"
+        }
+      },
+      {
+        "source_run": "morton-sprk-ddim-pending-20261014",
+        "record": {
+          "algorithm": "MortonPlusDDim",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Morton (plus, d-dimensional)",
+          "provenance": "frozen dimensional implementation; see queue provenance",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/morton-sprk-ddim-pending-20261014.jsonl.gz",
+          "path": "ESA_clustering/morton-sprk-ddim-pending-20261014/final/state.json"
+        }
+      }
+    ],
+    "brute_force": [
+      {
+        "source_run": "_queue-disk-remaining-260-20261123",
+        "record": {
+          "status": "success",
+          "queries": 358,
+          "answers": 14508,
+          "build_seconds": 4.347111098468304e-05,
+          "query_seconds": 0.5900579530280083,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f64_api",
+          "returncode": 0,
+          "wall_seconds": 0.6379575638566166,
+          "campaign": "ESA_clustering",
+          "case": "dermatology_r5.2",
+          "algorithm": "brute_force",
+          "dimension": 34,
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "c25fe6ec1706e2d35dc4256c46a871777d9a0dfa1b4578fa1fbe15ee42bebda4",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795510037.8924685
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-remaining-260-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-remaining-260-20261123",
+        "record": {
+          "status": "success",
+          "queries": 358,
+          "answers": 14508,
+          "build_seconds": 4.320102743804455e-05,
+          "query_seconds": 0.5793277830816805,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f64_api",
+          "returncode": 0,
+          "wall_seconds": 0.6258976010140032,
+          "campaign": "ESA_clustering",
+          "case": "dermatology_r5.2",
+          "algorithm": "brute_force",
+          "dimension": 34,
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "c25fe6ec1706e2d35dc4256c46a871777d9a0dfa1b4578fa1fbe15ee42bebda4",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795511666.230984
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-remaining-260-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-remaining-260-20261123",
+        "record": {
+          "status": "success",
+          "queries": 358,
+          "answers": 14508,
+          "build_seconds": 6.58940989524126e-05,
+          "query_seconds": 0.5735176098532975,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f64_api",
+          "returncode": 0,
+          "wall_seconds": 0.620276021072641,
+          "campaign": "ESA_clustering",
+          "case": "dermatology_r5.2",
+          "algorithm": "brute_force",
+          "dimension": 34,
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "c25fe6ec1706e2d35dc4256c46a871777d9a0dfa1b4578fa1fbe15ee42bebda4",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795511295.8562794
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-remaining-260-20261123/jobs.jsonl"
+        }
+      }
+    ],
+    "chan_sss": [
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "chan_sss",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Chan (adapted)",
+          "provenance": "original search adapted for fixed-radius point-ID reporting; exact integer arithmetic",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.15183119801804423,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.00011732,
+            "query_seconds": 0.0109873,
+            "output_contract": "point_ids_only",
+            "output_representation": "adapted_original_point_ids",
+            "membership_contract": "closed_integer_ball"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_clustering/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      },
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "chan_sss",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Chan (adapted)",
+          "provenance": "original search adapted for fixed-radius point-ID reporting; exact integer arithmetic",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.15173574863001704,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.000132108,
+            "query_seconds": 0.01232,
+            "output_contract": "point_ids_only",
+            "output_representation": "adapted_original_point_ids",
+            "membership_contract": "closed_integer_ball"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_clustering/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      },
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "chan_sss",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Chan (adapted)",
+          "provenance": "original search adapted for fixed-radius point-ID reporting; exact integer arithmetic",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.15091124409809709,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.000117631,
+            "query_seconds": 0.01099,
+            "output_contract": "point_ids_only",
+            "output_representation": "adapted_original_point_ids",
+            "membership_contract": "closed_integer_ball"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_clustering/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      }
+    ],
+    "esa_sprk_CHEATING_IDS_ONLY": [
+      {
+        "source_run": "morton-sprk-ddim-pending-20261014",
+        "record": {
+          "algorithm": "esa_sprk_CHEATING_IDS_ONLY",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "SPRK (original)",
+          "provenance": "frozen dimensional implementation; see queue provenance",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "expanded_f64_ball",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/morton-sprk-ddim-pending-20261014.jsonl.gz",
+          "path": "ESA_clustering/morton-sprk-ddim-pending-20261014/final/state.json"
+        }
+      },
+      {
+        "source_run": "morton-sprk-ddim-pending-20261014",
+        "record": {
+          "algorithm": "esa_sprk_CHEATING_IDS_ONLY",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "SPRK (original)",
+          "provenance": "frozen dimensional implementation; see queue provenance",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "expanded_f64_ball",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/morton-sprk-ddim-pending-20261014.jsonl.gz",
+          "path": "ESA_clustering/morton-sprk-ddim-pending-20261014/final/state.json"
+        }
+      },
+      {
+        "source_run": "morton-sprk-ddim-pending-20261014",
+        "record": {
+          "algorithm": "esa_sprk_CHEATING_IDS_ONLY",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "SPRK (original)",
+          "provenance": "frozen dimensional implementation; see queue provenance",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "expanded_f64_ball",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/morton-sprk-ddim-pending-20261014.jsonl.gz",
+          "path": "ESA_clustering/morton-sprk-ddim-pending-20261014/final/state.json"
+        }
+      }
+    ],
+    "esa_sprk_RUST_EXACT_DDIM": [
+      {
+        "source_run": "_queue-measure-inexact-and-ddim-20261120",
+        "record": {
+          "status": "success",
+          "queries": 358,
+          "answers": 14508,
+          "build_seconds": 0.000127048,
+          "query_seconds": 0.000509846,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "integer_mismatch_queries": 0,
+          "wall_seconds": 0.012332063168287277,
+          "algorithm": "esa_sprk_RUST_EXACT_DDIM",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "phase": "final",
+          "repetition": 0,
+          "correctness_admission": "success",
+          "measure_failed_correctness": true
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_queue-measure-inexact-and-ddim-20261120/ESA_clustering.jsonl.gz",
+          "path": "_queue-measure-inexact-and-ddim-20261120/ESA_clustering/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-measure-inexact-and-ddim-20261120",
+        "record": {
+          "status": "success",
+          "queries": 358,
+          "answers": 14508,
+          "build_seconds": 0.000127409,
+          "query_seconds": 0.000510467,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "integer_mismatch_queries": 0,
+          "wall_seconds": 0.012206196086481214,
+          "algorithm": "esa_sprk_RUST_EXACT_DDIM",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "phase": "final",
+          "repetition": 1,
+          "correctness_admission": "success",
+          "measure_failed_correctness": true
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_queue-measure-inexact-and-ddim-20261120/ESA_clustering.jsonl.gz",
+          "path": "_queue-measure-inexact-and-ddim-20261120/ESA_clustering/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-measure-inexact-and-ddim-20261120",
+        "record": {
+          "status": "success",
+          "queries": 358,
+          "answers": 14508,
+          "build_seconds": 0.000124604,
+          "query_seconds": 0.000521929,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "integer_mismatch_queries": 0,
+          "wall_seconds": 0.012177301803603768,
+          "algorithm": "esa_sprk_RUST_EXACT_DDIM",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "phase": "final",
+          "repetition": 2,
+          "correctness_admission": "success",
+          "measure_failed_correctness": true
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_queue-measure-inexact-and-ddim-20261120/ESA_clustering.jsonl.gz",
+          "path": "_queue-measure-inexact-and-ddim-20261120/ESA_clustering/jobs.jsonl"
+        }
+      }
+    ],
+    "indexicon_kdtree_adaptive": [
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 34,
+          "queries": 358,
+          "answers": 14508,
+          "build_seconds": 0.000148018,
+          "query_seconds": 0.00415343,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.00791704491712153,
+          "campaign": "ESA_clustering",
+          "case": "dermatology_r5.2",
+          "algorithm": "indexicon_kdtree_adaptive",
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "c25fe6ec1706e2d35dc4256c46a871777d9a0dfa1b4578fa1fbe15ee42bebda4",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795396826.4133296
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 34,
+          "queries": 358,
+          "answers": 14508,
+          "build_seconds": 0.000156524,
+          "query_seconds": 0.00413899,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.007932894863188267,
+          "campaign": "ESA_clustering",
+          "case": "dermatology_r5.2",
+          "algorithm": "indexicon_kdtree_adaptive",
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "c25fe6ec1706e2d35dc4256c46a871777d9a0dfa1b4578fa1fbe15ee42bebda4",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795394944.4852316
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 34,
+          "queries": 358,
+          "answers": 14508,
+          "build_seconds": 0.000157165,
+          "query_seconds": 0.0041742,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.008034785045310855,
+          "campaign": "ESA_clustering",
+          "case": "dermatology_r5.2",
+          "algorithm": "indexicon_kdtree_adaptive",
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "c25fe6ec1706e2d35dc4256c46a871777d9a0dfa1b4578fa1fbe15ee42bebda4",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795397915.4353528
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      }
+    ],
+    "indexicon_kdtree_longest_axis": [
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 34,
+          "queries": 358,
+          "answers": 14508,
+          "build_seconds": 0.000139672,
+          "query_seconds": 0.00427419,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.00799011206254363,
+          "campaign": "ESA_clustering",
+          "case": "dermatology_r5.2",
+          "algorithm": "indexicon_kdtree_longest_axis",
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "c25fe6ec1706e2d35dc4256c46a871777d9a0dfa1b4578fa1fbe15ee42bebda4",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795406655.1035051
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 34,
+          "queries": 358,
+          "answers": 14508,
+          "build_seconds": 0.00020771,
+          "query_seconds": 0.0042671,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.007748327916488051,
+          "campaign": "ESA_clustering",
+          "case": "dermatology_r5.2",
+          "algorithm": "indexicon_kdtree_longest_axis",
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "c25fe6ec1706e2d35dc4256c46a871777d9a0dfa1b4578fa1fbe15ee42bebda4",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795397023.543266
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 34,
+          "queries": 358,
+          "answers": 14508,
+          "build_seconds": 0.000150101,
+          "query_seconds": 0.00437625,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.008206016151234508,
+          "campaign": "ESA_clustering",
+          "case": "dermatology_r5.2",
+          "algorithm": "indexicon_kdtree_longest_axis",
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "c25fe6ec1706e2d35dc4256c46a871777d9a0dfa1b4578fa1fbe15ee42bebda4",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795402620.5042183
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      }
+    ],
+    "indexicon_kdtree_round_robin": [
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 34,
+          "queries": 358,
+          "answers": 14508,
+          "build_seconds": 0.000224341,
+          "query_seconds": 0.00427842,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.008106047986075282,
+          "campaign": "ESA_clustering",
+          "case": "dermatology_r5.2",
+          "algorithm": "indexicon_kdtree_round_robin",
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "c25fe6ec1706e2d35dc4256c46a871777d9a0dfa1b4578fa1fbe15ee42bebda4",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795410760.2133071
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 34,
+          "queries": 358,
+          "answers": 14508,
+          "build_seconds": 0.000147357,
+          "query_seconds": 0.00434823,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.0082486760802567,
+          "campaign": "ESA_clustering",
+          "case": "dermatology_r5.2",
+          "algorithm": "indexicon_kdtree_round_robin",
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "c25fe6ec1706e2d35dc4256c46a871777d9a0dfa1b4578fa1fbe15ee42bebda4",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795410140.4819126
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 34,
+          "queries": 358,
+          "answers": 14508,
+          "build_seconds": 0.000139371,
+          "query_seconds": 0.00434613,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.007545177126303315,
+          "campaign": "ESA_clustering",
+          "case": "dermatology_r5.2",
+          "algorithm": "indexicon_kdtree_round_robin",
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "c25fe6ec1706e2d35dc4256c46a871777d9a0dfa1b4578fa1fbe15ee42bebda4",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795402413.5701718
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      }
+    ],
+    "indexicon_rtree_mbr": [
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 34,
+          "queries": 358,
+          "answers": 14508,
+          "build_seconds": 0.000236243,
+          "query_seconds": 0.00291495,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.006763811921700835,
+          "campaign": "ESA_clustering",
+          "case": "dermatology_r5.2",
+          "algorithm": "indexicon_rtree_mbr",
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "c25fe6ec1706e2d35dc4256c46a871777d9a0dfa1b4578fa1fbe15ee42bebda4",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795407053.3323054
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 34,
+          "queries": 358,
+          "answers": 14508,
+          "build_seconds": 0.000248025,
+          "query_seconds": 0.00302958,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.0070466219913214445,
+          "campaign": "ESA_clustering",
+          "case": "dermatology_r5.2",
+          "algorithm": "indexicon_rtree_mbr",
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "c25fe6ec1706e2d35dc4256c46a871777d9a0dfa1b4578fa1fbe15ee42bebda4",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795400045.8565762
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 34,
+          "queries": 358,
+          "answers": 14508,
+          "build_seconds": 0.000247143,
+          "query_seconds": 0.00302032,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.006926687201485038,
+          "campaign": "ESA_clustering",
+          "case": "dermatology_r5.2",
+          "algorithm": "indexicon_rtree_mbr",
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "c25fe6ec1706e2d35dc4256c46a871777d9a0dfa1b4578fa1fbe15ee42bebda4",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795407450.7134871
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      }
+    ],
+    "indexicon_rtree_point": [
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 34,
+          "queries": 358,
+          "answers": 14508,
+          "build_seconds": 0.000166271,
+          "query_seconds": 0.00297059,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.006518031004816294,
+          "campaign": "ESA_clustering",
+          "case": "dermatology_r5.2",
+          "algorithm": "indexicon_rtree_point",
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "c25fe6ec1706e2d35dc4256c46a871777d9a0dfa1b4578fa1fbe15ee42bebda4",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795411080.440444
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 34,
+          "queries": 358,
+          "answers": 14508,
+          "build_seconds": 0.000170129,
+          "query_seconds": 0.00299046,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.006433692993596196,
+          "campaign": "ESA_clustering",
+          "case": "dermatology_r5.2",
+          "algorithm": "indexicon_rtree_point",
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "c25fe6ec1706e2d35dc4256c46a871777d9a0dfa1b4578fa1fbe15ee42bebda4",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795398150.5192416
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 34,
+          "queries": 358,
+          "answers": 14508,
+          "build_seconds": 0.00017554,
+          "query_seconds": 0.00290697,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.006804228061810136,
+          "campaign": "ESA_clustering",
+          "case": "dermatology_r5.2",
+          "algorithm": "indexicon_rtree_point",
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "c25fe6ec1706e2d35dc4256c46a871777d9a0dfa1b4578fa1fbe15ee42bebda4",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795398149.6572945
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      }
+    ],
+    "lsi_linear": [
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_linear",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex linear",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.15333450306206942,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.00170173,
+            "query_seconds": 0.0151224,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_libspatialindex_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_clustering/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_linear",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex linear",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.15264537301845849,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.00148942,
+            "query_seconds": 0.0137057,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_libspatialindex_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_clustering/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_linear",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex linear",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.15241459989920259,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.00162092,
+            "query_seconds": 0.0147442,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_libspatialindex_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_clustering/additional-d-dim-20261022/final/state.json"
+        }
+      }
+    ],
+    "lsi_quadratic": [
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_quadratic",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex quadratic",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.15255141607485712,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.00208361,
+            "query_seconds": 0.0137453,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_libspatialindex_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_clustering/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_quadratic",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex quadratic",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.15122891985811293,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.00232318,
+            "query_seconds": 0.0152194,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_libspatialindex_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_clustering/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_quadratic",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex quadratic",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.15342511306516826,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.00229973,
+            "query_seconds": 0.0154553,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_libspatialindex_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_clustering/additional-d-dim-20261022/final/state.json"
+        }
+      }
+    ],
+    "lsi_rstar": [
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_rstar",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex R-star",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.15213657007552683,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.00652026,
+            "query_seconds": 0.0133875,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_libspatialindex_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_clustering/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_rstar",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex R-star",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.1520692331250757,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.00651588,
+            "query_seconds": 0.0134635,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_libspatialindex_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_clustering/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_rstar",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex R-star",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.15284754196181893,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.00651249,
+            "query_seconds": 0.0132731,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_libspatialindex_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_clustering/additional-d-dim-20261022/final/state.json"
+        }
+      }
+    ],
+    "lsi_str": [
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_str",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex STR",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.15157818398438394,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.000338203,
+            "query_seconds": 0.0132519,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_libspatialindex_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_clustering/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_str",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex STR",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.1531184900086373,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.000349565,
+            "query_seconds": 0.0137878,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_libspatialindex_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_clustering/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_str",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex STR",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.1530513339675963,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.000397475,
+            "query_seconds": 0.0150685,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_libspatialindex_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_clustering/additional-d-dim-20261022/final/state.json"
+        }
+      }
+    ],
+    "morton_d_dim": [
+      {
+        "source_run": "morton-ddim-fast-20261012-d-dim",
+        "record": {
+          "algorithm": "morton_d_dim",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "MortonDDim",
+          "provenance": "local implementation",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/morton-ddim-fast-20261012-d-dim.jsonl.gz",
+          "path": "ESA_clustering/morton-ddim-fast-20261012-d-dim/final/state.json"
+        }
+      },
+      {
+        "source_run": "morton-ddim-fast-20261012-d-dim",
+        "record": {
+          "algorithm": "morton_d_dim",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "MortonDDim",
+          "provenance": "local implementation",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/morton-ddim-fast-20261012-d-dim.jsonl.gz",
+          "path": "ESA_clustering/morton-ddim-fast-20261012-d-dim/final/state.json"
+        }
+      },
+      {
+        "source_run": "morton-ddim-fast-20261012-d-dim",
+        "record": {
+          "algorithm": "morton_d_dim",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "MortonDDim",
+          "provenance": "local implementation",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/morton-ddim-fast-20261012-d-dim.jsonl.gz",
+          "path": "ESA_clustering/morton-ddim-fast-20261012-d-dim/final/state.json"
+        }
+      },
+      {
+        "source_run": "morton-sprk-ddim-pending-20261014",
+        "record": {
+          "algorithm": "morton_d_dim",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Morton (d-dimensional)",
+          "provenance": "frozen dimensional implementation; see queue provenance",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/morton-sprk-ddim-pending-20261014.jsonl.gz",
+          "path": "ESA_clustering/morton-sprk-ddim-pending-20261014/final/state.json"
+        }
+      },
+      {
+        "source_run": "morton-sprk-ddim-pending-20261014",
+        "record": {
+          "algorithm": "morton_d_dim",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Morton (d-dimensional)",
+          "provenance": "frozen dimensional implementation; see queue provenance",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/morton-sprk-ddim-pending-20261014.jsonl.gz",
+          "path": "ESA_clustering/morton-sprk-ddim-pending-20261014/final/state.json"
+        }
+      },
+      {
+        "source_run": "morton-sprk-ddim-pending-20261014",
+        "record": {
+          "algorithm": "morton_d_dim",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Morton (d-dimensional)",
+          "provenance": "frozen dimensional implementation; see queue provenance",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/morton-sprk-ddim-pending-20261014.jsonl.gz",
+          "path": "ESA_clustering/morton-sprk-ddim-pending-20261014/final/state.json"
+        }
+      }
+    ],
+    "pgm_multidimensional": [
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "pgm_multidimensional",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Multidimensional PGM-index (adapted)",
+          "provenance": "original PGM index with coarse coordinate cells, original-ID mapping and documented iterator fixes",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_clustering/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      },
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "pgm_multidimensional",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Multidimensional PGM-index (adapted)",
+          "provenance": "original PGM index with coarse coordinate cells, original-ID mapping and documented iterator fixes",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_clustering/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      },
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "pgm_multidimensional",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Multidimensional PGM-index (adapted)",
+          "provenance": "original PGM index with coarse coordinate cells, original-ID mapping and documented iterator fixes",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_clustering/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      }
+    ],
+    "phtree": [
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "phtree",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PH-tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.1512446589767933,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.000126156,
+            "query_seconds": 0.00553497,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_phtree_values",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_clustering/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "phtree",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PH-tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.1527997620869428,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.000125165,
+            "query_seconds": 0.00552081,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_phtree_values",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_clustering/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "phtree",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PH-tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.1527234900277108,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.000126257,
+            "query_seconds": 0.00553426,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_phtree_values",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_clustering/additional-d-dim-20261022/final/state.json"
+        }
+      }
+    ],
+    "postgres_zrange": [
+      {
+        "source_run": "postgresql-clean-d-dim-20261030",
+        "record": {
+          "algorithm": "postgres_zrange",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PostgreSQL Z-range refinement",
+          "provenance": "unmodified Sugiura-Ishikawa SQL with PostgreSQL B-tree and exact ball-filter adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_sql_refinement_with_exact_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 1.5020563849247992,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.006800258997827768,
+            "query_seconds": 0.8705189283937216,
+            "output_contract": "point_ids_only",
+            "output_representation": "materialized_postgresql_ids",
+            "membership_contract": "original_sql_refinement_with_exact_integer_ball_filter",
+            "postgres_version": "18.4",
+            "bits_per_coordinate": 1,
+            "cell_width": 2147483648,
+            "timing_scope": "server execution, local socket transfer and client ID materialization; private server startup and SQL installation excluded"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/postgresql-clean-d-dim-20261030.jsonl.gz",
+          "path": "ESA_clustering/postgresql-clean-d-dim-20261030/final/state.json"
+        }
+      },
+      {
+        "source_run": "postgresql-clean-d-dim-20261030",
+        "record": {
+          "algorithm": "postgres_zrange",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PostgreSQL Z-range refinement",
+          "provenance": "unmodified Sugiura-Ishikawa SQL with PostgreSQL B-tree and exact ball-filter adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_sql_refinement_with_exact_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 1.502518710680306,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.006867876276373863,
+            "query_seconds": 0.8851466719061136,
+            "output_contract": "point_ids_only",
+            "output_representation": "materialized_postgresql_ids",
+            "membership_contract": "original_sql_refinement_with_exact_integer_ball_filter",
+            "postgres_version": "18.4",
+            "bits_per_coordinate": 1,
+            "cell_width": 2147483648,
+            "timing_scope": "server execution, local socket transfer and client ID materialization; private server startup and SQL installation excluded"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/postgresql-clean-d-dim-20261030.jsonl.gz",
+          "path": "ESA_clustering/postgresql-clean-d-dim-20261030/final/state.json"
+        }
+      },
+      {
+        "source_run": "postgresql-clean-d-dim-20261030",
+        "record": {
+          "algorithm": "postgres_zrange",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PostgreSQL Z-range refinement",
+          "provenance": "unmodified Sugiura-Ishikawa SQL with PostgreSQL B-tree and exact ball-filter adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_sql_refinement_with_exact_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 1.502985033672303,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.006787474732846022,
+            "query_seconds": 0.871069815941155,
+            "output_contract": "point_ids_only",
+            "output_representation": "materialized_postgresql_ids",
+            "membership_contract": "original_sql_refinement_with_exact_integer_ball_filter",
+            "postgres_version": "18.4",
+            "bits_per_coordinate": 1,
+            "cell_width": 2147483648,
+            "timing_scope": "server execution, local socket transfer and client ID materialization; private server startup and SQL installation excluded"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/postgresql-clean-d-dim-20261030.jsonl.gz",
+          "path": "ESA_clustering/postgresql-clean-d-dim-20261030/final/state.json"
+        }
+      }
+    ],
+    "psi_kd": [
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "psi_kd",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PSI k-d tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.15321183414198458,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.000387495,
+            "query_seconds": 0.00393425,
+            "output_contract": "integer_points",
+            "output_representation": "native_psi_augmented_points",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_clustering/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "psi_kd",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PSI k-d tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.15193361905403435,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.000350136,
+            "query_seconds": 0.00348545,
+            "output_contract": "integer_points",
+            "output_representation": "native_psi_augmented_points",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_clustering/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "psi_kd",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PSI k-d tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.15178047306835651,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.000344786,
+            "query_seconds": 0.00349367,
+            "output_contract": "integer_points",
+            "output_representation": "native_psi_augmented_points",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_clustering/additional-d-dim-20261022/final/state.json"
+        }
+      }
+    ],
+    "psi_orth": [
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "psi_orth",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "P-Orth tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_clustering/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "psi_orth",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "P-Orth tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_clustering/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "psi_orth",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "P-Orth tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "unsupported_dimension"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_clustering/additional-d-dim-20261022/final/state.json"
+        }
+      }
+    ],
+    "stann_fr": [
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "stann_fr",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "STANN (adapted)",
+          "provenance": "original search adapted for fixed-radius point-ID reporting; exact integer arithmetic",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.15166291175410151,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.000234189,
+            "query_seconds": 0.00729128,
+            "output_contract": "point_ids_only",
+            "output_representation": "adapted_original_point_ids",
+            "membership_contract": "closed_integer_ball"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_clustering/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      },
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "stann_fr",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "STANN (adapted)",
+          "provenance": "original search adapted for fixed-radius point-ID reporting; exact integer arithmetic",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.15124130295589566,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.000235121,
+            "query_seconds": 0.0073011,
+            "output_contract": "point_ids_only",
+            "output_representation": "adapted_original_point_ids",
+            "membership_contract": "closed_integer_ball"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_clustering/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      },
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "stann_fr",
+          "case": "dermatology_r5.2",
+          "dimension": 34,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "STANN (adapted)",
+          "provenance": "original search adapted for fixed-radius point-ID reporting; exact integer arithmetic",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.15118856402114034,
+          "result": {
+            "dimension": 34,
+            "queries": 358,
+            "answers": 14508,
+            "build_seconds": 0.000232245,
+            "query_seconds": 0.00729148,
+            "output_contract": "point_ids_only",
+            "output_representation": "adapted_original_point_ids",
+            "membership_contract": "closed_integer_ball"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_clustering/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_clustering/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      }
+    ]
+  }
+}

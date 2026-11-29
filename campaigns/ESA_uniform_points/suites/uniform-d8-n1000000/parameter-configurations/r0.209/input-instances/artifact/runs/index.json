@@ -1,0 +1,2825 @@
+{
+  "schema": 1,
+  "campaign": "ESA_uniform_points",
+  "case": "dist_uniform_d8_n1000000_r0.209",
+  "geometry": "disk",
+  "note": "Unmodified retained final records, separated by source version. Missing timings are not zero. Captures are not additional repetitions.",
+  "algorithms": {
+    "MortonPlusDDim": [
+      {
+        "source_run": "_queue-measure-inexact-and-ddim-20261120",
+        "record": {
+          "status": "success",
+          "points": 1000000,
+          "queries": 1000,
+          "answers": 14802,
+          "dimension": 8,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "build_seconds": 0.136014,
+          "query_seconds": 0.108561,
+          "wall_seconds": 0.3140250639989972,
+          "algorithm": "MortonPlusDDim",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "phase": "final",
+          "repetition": 0,
+          "correctness_admission": "success",
+          "measure_failed_correctness": true
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_queue-measure-inexact-and-ddim-20261120/ESA_uniform_points.jsonl.gz",
+          "path": "_queue-measure-inexact-and-ddim-20261120/ESA_uniform_points/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-measure-inexact-and-ddim-20261120",
+        "record": {
+          "status": "success",
+          "points": 1000000,
+          "queries": 1000,
+          "answers": 14802,
+          "dimension": 8,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "build_seconds": 0.135987,
+          "query_seconds": 0.106405,
+          "wall_seconds": 0.3128062980249524,
+          "algorithm": "MortonPlusDDim",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "phase": "final",
+          "repetition": 1,
+          "correctness_admission": "success",
+          "measure_failed_correctness": true
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_queue-measure-inexact-and-ddim-20261120/ESA_uniform_points.jsonl.gz",
+          "path": "_queue-measure-inexact-and-ddim-20261120/ESA_uniform_points/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-measure-inexact-and-ddim-20261120",
+        "record": {
+          "status": "success",
+          "points": 1000000,
+          "queries": 1000,
+          "answers": 14802,
+          "dimension": 8,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "build_seconds": 0.136104,
+          "query_seconds": 0.108126,
+          "wall_seconds": 0.3139692589174956,
+          "algorithm": "MortonPlusDDim",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "phase": "final",
+          "repetition": 2,
+          "correctness_admission": "success",
+          "measure_failed_correctness": true
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_queue-measure-inexact-and-ddim-20261120/ESA_uniform_points.jsonl.gz",
+          "path": "_queue-measure-inexact-and-ddim-20261120/ESA_uniform_points/jobs.jsonl"
+        }
+      }
+    ],
+    "brute_force": [
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "status": "timeout",
+          "timeout_seconds": 180,
+          "wall_seconds": 180.105006264057,
+          "repo": "disk",
+          "campaign": "ESA_uniform_points",
+          "algorithm": "brute_force",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "source_run": "ddim-all-three-sprk-20261012-v2",
+          "repetition": 0,
+          "dimension": 8,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "recorded_in_source_run",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795569176.7778032
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "ddim-all-three-sprk-20261012-v2",
+        "record": {
+          "status": "timeout",
+          "timeout_seconds": 180,
+          "wall_seconds": 180.10944061912596,
+          "repo": "disk",
+          "campaign": "ESA_uniform_points",
+          "algorithm": "brute_force",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "source_run": "ddim-all-three-sprk-20261012-v2",
+          "repetition": 1,
+          "dimension": 8,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "recorded_in_source_run",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795870177.875826
+        },
+        "source": {
+          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      }
+    ],
+    "chan_sss": [
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "chan_sss",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Chan (adapted)",
+          "provenance": "original search adapted for fixed-radius point-ID reporting; exact integer arithmetic",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 10.514131522038952,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 0.597154,
+            "query_seconds": 9.68334,
+            "output_contract": "point_ids_only",
+            "output_representation": "adapted_original_point_ids",
+            "membership_contract": "closed_integer_ball"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_uniform_points/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      },
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "chan_sss",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Chan (adapted)",
+          "provenance": "original search adapted for fixed-radius point-ID reporting; exact integer arithmetic",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 10.363705206196755,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 0.589428,
+            "query_seconds": 9.57215,
+            "output_contract": "point_ids_only",
+            "output_representation": "adapted_original_point_ids",
+            "membership_contract": "closed_integer_ball"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_uniform_points/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      },
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "chan_sss",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Chan (adapted)",
+          "provenance": "original search adapted for fixed-radius point-ID reporting; exact integer arithmetic",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 10.512261088006198,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 0.594349,
+            "query_seconds": 9.64043,
+            "output_contract": "point_ids_only",
+            "output_representation": "adapted_original_point_ids",
+            "membership_contract": "closed_integer_ball"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_uniform_points/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      }
+    ],
+    "esa_grid": [
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.022461034,
+          "query_seconds": 1.5650780549999999,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 4.777769618900493,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "esa_grid",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795476399.0647418
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.022494287,
+          "query_seconds": 1.572452523,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 4.766639580018818,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "esa_grid",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795468949.7150824
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.02219735,
+          "query_seconds": 1.568022616,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 4.77001661201939,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "esa_grid",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795469490.8826063
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      }
+    ],
+    "esa_kiddo": [
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.091542131,
+          "query_seconds": 0.052087985,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 3.324834269937128,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "esa_kiddo",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795469256.5700881
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.08888595,
+          "query_seconds": 0.050664696,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 3.309801765019074,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "esa_kiddo",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795472525.3908875
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.090838221,
+          "query_seconds": 0.050337162,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 3.3252433568704873,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "esa_kiddo",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795477987.926094
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      }
+    ],
+    "esa_nabo": [
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.342193669,
+          "query_seconds": 0.065187395,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 3.5765255191363394,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "esa_nabo",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "incorrect",
+          "finished_unix": 1795475186.5259752
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.349651964,
+          "query_seconds": 0.065962218,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 3.5767915879841894,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "esa_nabo",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "incorrect",
+          "finished_unix": 1795477893.3777509
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.351003247,
+          "query_seconds": 0.065492858,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 3.617207967909053,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "esa_nabo",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "incorrect",
+          "finished_unix": 1795468148.221571
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      }
+    ],
+    "esa_neighbourhood": [
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.167131921,
+          "query_seconds": 0.048045595,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 3.3768404710572213,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "esa_neighbourhood",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795478463.0346074
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.164443049,
+          "query_seconds": 0.047671113,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 3.3730456549674273,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "esa_neighbourhood",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795478266.8730052
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.165222611,
+          "query_seconds": 0.047820904,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 3.3877671391237527,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "esa_neighbourhood",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795475065.375758
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      }
+    ],
+    "esa_orthtree": [
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.025405215,
+          "query_seconds": 0.283557708,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 3.485249717021361,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "esa_orthtree",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795461973.5510182
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.025469555,
+          "query_seconds": 0.272836926,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 3.5173514168709517,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "esa_orthtree",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795468363.8996217
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.024969749,
+          "query_seconds": 0.271715654,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 3.4666484899353236,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "esa_orthtree",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795475859.7377129
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      }
+    ],
+    "esa_snn_rust": [
+      {
+        "source_run": "_queue-snn-higherdim-recovery-20261123",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 67405,
+          "build_seconds": 0.073605951,
+          "query_seconds": 0.175431302,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 3.433725609909743,
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "esa_snn_rust",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795432201.0427108
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-snn-higherdim-recovery-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-snn-higherdim-recovery-20261123",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 67405,
+          "build_seconds": 0.073665152,
+          "query_seconds": 0.17711004,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 3.4052333671133965,
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "esa_snn_rust",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795432457.32235
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-snn-higherdim-recovery-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-snn-higherdim-recovery-20261123",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 67405,
+          "build_seconds": 0.074736881,
+          "query_seconds": 0.172227345,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 3.403751529986039,
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "esa_snn_rust",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795432403.862267
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-snn-higherdim-recovery-20261123/jobs.jsonl"
+        }
+      }
+    ],
+    "esa_sprk_CHEATING_IDS_ONLY": [
+      {
+        "source_run": "_queue-disk-remaining-260-20261123",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.158774571,
+          "query_seconds": 0.051046021,
+          "output_contract": "point_ids_only",
+          "membership_contract": "expanded_f64_ball",
+          "integer_mismatch_queries": 0,
+          "returncode": 0,
+          "wall_seconds": 3.3877136788796633,
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "esa_sprk_CHEATING_IDS_ONLY",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795511382.1471198
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-remaining-260-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-remaining-260-20261123",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.160392694,
+          "query_seconds": 0.051048776,
+          "output_contract": "point_ids_only",
+          "membership_contract": "expanded_f64_ball",
+          "integer_mismatch_queries": 0,
+          "returncode": 0,
+          "wall_seconds": 3.366101795807481,
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "esa_sprk_CHEATING_IDS_ONLY",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795511045.3112147
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-remaining-260-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-remaining-260-20261123",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.159456309,
+          "query_seconds": 0.050368911,
+          "output_contract": "point_ids_only",
+          "membership_contract": "expanded_f64_ball",
+          "integer_mismatch_queries": 0,
+          "returncode": 0,
+          "wall_seconds": 3.3913500460330397,
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "esa_sprk_CHEATING_IDS_ONLY",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795511050.2201798
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-remaining-260-20261123/jobs.jsonl"
+        }
+      }
+    ],
+    "esa_sprk_RUST_EXACT_DDIM": [
+      {
+        "source_run": "_queue-measure-inexact-and-ddim-20261120",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.155363816,
+          "query_seconds": 0.051933365,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "integer_mismatch_queries": 0,
+          "wall_seconds": 3.3754047190304846,
+          "algorithm": "esa_sprk_RUST_EXACT_DDIM",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 0,
+          "correctness_admission": "success",
+          "measure_failed_correctness": true
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_queue-measure-inexact-and-ddim-20261120/ESA_uniform_points.jsonl.gz",
+          "path": "_queue-measure-inexact-and-ddim-20261120/ESA_uniform_points/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-measure-inexact-and-ddim-20261120",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.155055468,
+          "query_seconds": 0.051751594,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "integer_mismatch_queries": 0,
+          "wall_seconds": 3.364764088066295,
+          "algorithm": "esa_sprk_RUST_EXACT_DDIM",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 1,
+          "correctness_admission": "success",
+          "measure_failed_correctness": true
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_queue-measure-inexact-and-ddim-20261120/ESA_uniform_points.jsonl.gz",
+          "path": "_queue-measure-inexact-and-ddim-20261120/ESA_uniform_points/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-measure-inexact-and-ddim-20261120",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.154127618,
+          "query_seconds": 0.051607624,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "integer_mismatch_queries": 0,
+          "wall_seconds": 3.416789604816586,
+          "algorithm": "esa_sprk_RUST_EXACT_DDIM",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 2,
+          "correctness_admission": "success",
+          "measure_failed_correctness": true
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_queue-measure-inexact-and-ddim-20261120/ESA_uniform_points.jsonl.gz",
+          "path": "_queue-measure-inexact-and-ddim-20261120/ESA_uniform_points/jobs.jsonl"
+        }
+      }
+    ],
+    "esa_vptree": [
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.538230276,
+          "query_seconds": 0.472651757,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 4.19906328106299,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "esa_vptree",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795465205.535569
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.533893755,
+          "query_seconds": 0.453403547,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 4.142787744058296,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "esa_vptree",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795478630.5259564
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-version-repair-20261123",
+        "record": {
+          "status": "success",
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.534008761,
+          "query_seconds": 0.467005681,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 4.1608078218996525,
+          "adapter_version": "disk-native-repair-20261123",
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "esa_vptree",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795476861.6778104
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+        }
+      }
+    ],
+    "indexicon_kdtree_adaptive": [
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 8,
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.221332,
+          "query_seconds": 0.582052,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.9220508760772645,
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "indexicon_kdtree_adaptive",
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795403462.1610057
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 8,
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.22237,
+          "query_seconds": 0.581467,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.9228979439940304,
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "indexicon_kdtree_adaptive",
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795409694.2476182
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 8,
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.221939,
+          "query_seconds": 0.575944,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.9168568269815296,
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "indexicon_kdtree_adaptive",
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795398723.841736
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      }
+    ],
+    "indexicon_kdtree_longest_axis": [
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 8,
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.15575,
+          "query_seconds": 0.597803,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.872255319962278,
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "indexicon_kdtree_longest_axis",
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795400258.197105
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 8,
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.157144,
+          "query_seconds": 0.597331,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.8732989660929888,
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "indexicon_kdtree_longest_axis",
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795403220.5763988
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 8,
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.155408,
+          "query_seconds": 0.597408,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.8711884890217334,
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "indexicon_kdtree_longest_axis",
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795408563.4053035
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      }
+    ],
+    "indexicon_kdtree_round_robin": [
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 8,
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.159097,
+          "query_seconds": 0.599235,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.8775176771450788,
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "indexicon_kdtree_round_robin",
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795399652.9296198
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 8,
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.161048,
+          "query_seconds": 0.601718,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.8812151888851076,
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "indexicon_kdtree_round_robin",
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795409695.1416206
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 8,
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.160186,
+          "query_seconds": 0.591488,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.8715189690701663,
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "indexicon_kdtree_round_robin",
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795408204.4803116
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      }
+    ],
+    "indexicon_rtree_mbr": [
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 8,
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.202131,
+          "query_seconds": 0.616835,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.9408508059568703,
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "indexicon_rtree_mbr",
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795400691.4636185
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 8,
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.203097,
+          "query_seconds": 0.615397,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.9397975099273026,
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "indexicon_rtree_mbr",
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795404657.2056966
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 8,
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.201513,
+          "query_seconds": 0.617075,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.9400821139570326,
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "indexicon_rtree_mbr",
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795407034.2201824
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      }
+    ],
+    "indexicon_rtree_point": [
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 8,
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.172558,
+          "query_seconds": 0.540732,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.8340529708657414,
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "indexicon_rtree_point",
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795408964.6843019
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 8,
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.172613,
+          "query_seconds": 0.541405,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.8323361519724131,
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "indexicon_rtree_point",
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795397159.1605532
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-higherdim-missing-indexicon-20261122",
+        "record": {
+          "status": "success",
+          "dimension": 8,
+          "queries": 1000,
+          "answers": 14802,
+          "build_seconds": 0.171355,
+          "query_seconds": 0.545963,
+          "output_contract": "point_ids_only",
+          "output_representation": "indexicon_value_ids",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "returncode": 0,
+          "wall_seconds": 0.8353073829784989,
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "indexicon_rtree_point",
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795399578.8599272
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+        }
+      }
+    ],
+    "lsi_linear": [
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_linear",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex linear",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 21.62437478895299,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 3.75574,
+            "query_seconds": 17.566,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_libspatialindex_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_uniform_points/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_linear",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex linear",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 21.476633162004873,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 3.7893,
+            "query_seconds": 17.4205,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_libspatialindex_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_uniform_points/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_linear",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex linear",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 21.628267199965194,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 3.80816,
+            "query_seconds": 17.506,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_libspatialindex_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_uniform_points/additional-d-dim-20261022/final/state.json"
+        }
+      }
+    ],
+    "lsi_quadratic": [
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_quadratic",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex quadratic",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 13.36614119517617,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 4.54278,
+            "query_seconds": 8.61055,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_libspatialindex_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_uniform_points/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_quadratic",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex quadratic",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 13.366221374832094,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 4.49897,
+            "query_seconds": 8.57528,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_libspatialindex_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_uniform_points/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_quadratic",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex quadratic",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 13.515426061814651,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 4.53425,
+            "query_seconds": 8.69568,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_libspatialindex_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_uniform_points/additional-d-dim-20261022/final/state.json"
+        }
+      }
+    ],
+    "lsi_rstar": [
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_rstar",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex R-star",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 15.471767846960574,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 12.5013,
+            "query_seconds": 2.72974,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_libspatialindex_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_uniform_points/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_rstar",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex R-star",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 15.619434202788398,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 12.5344,
+            "query_seconds": 2.7542,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_libspatialindex_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_uniform_points/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_rstar",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex R-star",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 15.620952907949686,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 12.555,
+            "query_seconds": 2.75307,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_libspatialindex_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_uniform_points/additional-d-dim-20261022/final/state.json"
+        }
+      }
+    ],
+    "lsi_str": [
+      {
+        "source_run": "_queue-disk-remaining-260-20261123",
+        "record": {
+          "status": "skipped_after_error",
+          "wall_seconds": 0,
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "lsi_str",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 0,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795511903.7208867
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-remaining-260-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-remaining-260-20261123",
+        "record": {
+          "status": "error",
+          "detail": "free(): double free detected in tcache 2\n",
+          "returncode": -6,
+          "stderr_tail": "free(): double free detected in tcache 2\n",
+          "wall_seconds": 1.8018298919778317,
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "lsi_str",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 1,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795509940.6570392
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-remaining-260-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-disk-remaining-260-20261123",
+        "record": {
+          "status": "skipped_after_error",
+          "wall_seconds": 0,
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "algorithm": "lsi_str",
+          "dimension": 8,
+          "phase": "final",
+          "repetition": 2,
+          "cpu": 1,
+          "workers": 1,
+          "input_sha256": "88b60fa41647c2513d6298b01686c16a5c0d2f48c7030d12e64ba213aa51e6a0",
+          "measure_failed_correctness": true,
+          "correctness_admission": "success",
+          "finished_unix": 1795511041.9444513
+        },
+        "source": {
+          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
+          "path": "_queue-disk-remaining-260-20261123/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_str",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex STR",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 7.5087094800546765,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 1.86868,
+            "query_seconds": 5.3471,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_libspatialindex_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_uniform_points/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_str",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex STR",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "error",
+          "wall_seconds": 1.9534104738850147,
+          "result": null,
+          "backend_status": null,
+          "returncode": 250
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_uniform_points/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "lsi_str",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "libspatialindex STR",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 7.358861417043954,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 1.83958,
+            "query_seconds": 5.28136,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_libspatialindex_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_uniform_points/additional-d-dim-20261022/final/state.json"
+        }
+      }
+    ],
+    "morton_d_dim": [
+      {
+        "source_run": "morton-ddim-fast-20261012-d-dim",
+        "record": {
+          "algorithm": "morton_d_dim",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "MortonDDim",
+          "provenance": "local implementation",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 0.7515294520417228,
+          "result": {
+            "points": 1000000,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 0.135914,
+            "query_seconds": 0.388823
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/morton-ddim-fast-20261012-d-dim.jsonl.gz",
+          "path": "ESA_uniform_points/morton-ddim-fast-20261012-d-dim/final/state.json"
+        }
+      },
+      {
+        "source_run": "morton-ddim-fast-20261012-d-dim",
+        "record": {
+          "algorithm": "morton_d_dim",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "MortonDDim",
+          "provenance": "local implementation",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 0.751586738973856,
+          "result": {
+            "points": 1000000,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 0.136179,
+            "query_seconds": 0.387333
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/morton-ddim-fast-20261012-d-dim.jsonl.gz",
+          "path": "ESA_uniform_points/morton-ddim-fast-20261012-d-dim/final/state.json"
+        }
+      },
+      {
+        "source_run": "morton-ddim-fast-20261012-d-dim",
+        "record": {
+          "algorithm": "morton_d_dim",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "MortonDDim",
+          "provenance": "local implementation",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 0.7518339020898566,
+          "result": {
+            "points": 1000000,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 0.135686,
+            "query_seconds": 0.387899
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/morton-ddim-fast-20261012-d-dim.jsonl.gz",
+          "path": "ESA_uniform_points/morton-ddim-fast-20261012-d-dim/final/state.json"
+        }
+      },
+      {
+        "source_run": "morton-sprk-ddim-pending-20261014",
+        "record": {
+          "algorithm": "morton_d_dim",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Morton (d-dimensional)",
+          "provenance": "frozen dimensional implementation; see queue provenance",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 0.7518477370031178,
+          "result": {
+            "points": 1000000,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 0.136924,
+            "query_seconds": 0.388451
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/morton-sprk-ddim-pending-20261014.jsonl.gz",
+          "path": "ESA_uniform_points/morton-sprk-ddim-pending-20261014/final/state.json"
+        }
+      },
+      {
+        "source_run": "morton-sprk-ddim-pending-20261014",
+        "record": {
+          "algorithm": "morton_d_dim",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Morton (d-dimensional)",
+          "provenance": "frozen dimensional implementation; see queue provenance",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 0.7516560989897698,
+          "result": {
+            "points": 1000000,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 0.13595,
+            "query_seconds": 0.387957
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/morton-sprk-ddim-pending-20261014.jsonl.gz",
+          "path": "ESA_uniform_points/morton-sprk-ddim-pending-20261014/final/state.json"
+        }
+      },
+      {
+        "source_run": "morton-sprk-ddim-pending-20261014",
+        "record": {
+          "algorithm": "morton_d_dim",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Morton (d-dimensional)",
+          "provenance": "frozen dimensional implementation; see queue provenance",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "closed_integer_ball",
+          "status": "success",
+          "wall_seconds": 0.7520673389080912,
+          "result": {
+            "points": 1000000,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 0.135948,
+            "query_seconds": 0.387952
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/morton-sprk-ddim-pending-20261014.jsonl.gz",
+          "path": "ESA_uniform_points/morton-sprk-ddim-pending-20261014/final/state.json"
+        }
+      }
+    ],
+    "pgm_multidimensional": [
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "pgm_multidimensional",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Multidimensional PGM-index (adapted)",
+          "provenance": "original PGM index with coarse coordinate cells, original-ID mapping and documented iterator fixes",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.751651830971241,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 0.11895,
+            "query_seconds": 0.334812,
+            "output_contract": "point_ids_only",
+            "output_representation": "pgm_iterator_original_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_uniform_points/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      },
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "pgm_multidimensional",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Multidimensional PGM-index (adapted)",
+          "provenance": "original PGM index with coarse coordinate cells, original-ID mapping and documented iterator fixes",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.752165111945942,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 0.119059,
+            "query_seconds": 0.333867,
+            "output_contract": "point_ids_only",
+            "output_representation": "pgm_iterator_original_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_uniform_points/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      },
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "pgm_multidimensional",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "Multidimensional PGM-index (adapted)",
+          "provenance": "original PGM index with coarse coordinate cells, original-ID mapping and documented iterator fixes",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.752524625044316,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 0.119093,
+            "query_seconds": 0.333523,
+            "output_contract": "point_ids_only",
+            "output_representation": "pgm_iterator_original_ids",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_uniform_points/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      }
+    ],
+    "phtree": [
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "phtree",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PH-tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 1.502347179921344,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 0.472432,
+            "query_seconds": 0.636385,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_phtree_values",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_uniform_points/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "phtree",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PH-tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 1.6535820399876684,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 0.486857,
+            "query_seconds": 0.64382,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_phtree_values",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_uniform_points/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "phtree",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PH-tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 1.5022483740467578,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 0.486369,
+            "query_seconds": 0.645231,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_phtree_values",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_uniform_points/additional-d-dim-20261022/final/state.json"
+        }
+      }
+    ],
+    "postgres_zrange": [
+      {
+        "source_run": "postgresql-clean-d-dim-20261030",
+        "record": {
+          "algorithm": "postgres_zrange",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PostgreSQL Z-range refinement",
+          "provenance": "unmodified Sugiura-Ishikawa SQL with PostgreSQL B-tree and exact ball-filter adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_sql_refinement_with_exact_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.1303700618446,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/postgresql-clean-d-dim-20261030.jsonl.gz",
+          "path": "ESA_uniform_points/postgresql-clean-d-dim-20261030/final/state.json"
+        }
+      },
+      {
+        "source_run": "postgresql-clean-d-dim-20261030",
+        "record": {
+          "algorithm": "postgres_zrange",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PostgreSQL Z-range refinement",
+          "provenance": "unmodified Sugiura-Ishikawa SQL with PostgreSQL B-tree and exact ball-filter adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_sql_refinement_with_exact_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.3007921371609,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/postgresql-clean-d-dim-20261030.jsonl.gz",
+          "path": "ESA_uniform_points/postgresql-clean-d-dim-20261030/final/state.json"
+        }
+      },
+      {
+        "source_run": "postgresql-clean-d-dim-20261030",
+        "record": {
+          "algorithm": "postgres_zrange",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PostgreSQL Z-range refinement",
+          "provenance": "unmodified Sugiura-Ishikawa SQL with PostgreSQL B-tree and exact ball-filter adapter",
+          "source_repairs": false,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_sql_refinement_with_exact_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "timeout",
+          "wall_seconds": 180.3955281879753,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/postgresql-clean-d-dim-20261030.jsonl.gz",
+          "path": "ESA_uniform_points/postgresql-clean-d-dim-20261030/final/state.json"
+        }
+      }
+    ],
+    "psi_kd": [
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "psi_kd",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PSI k-d tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.7520650250371546,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 0.15853,
+            "query_seconds": 0.422845,
+            "output_contract": "integer_points",
+            "output_representation": "native_psi_augmented_points",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_uniform_points/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "psi_kd",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PSI k-d tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.9019557880237699,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 0.165931,
+            "query_seconds": 0.426046,
+            "output_contract": "integer_points",
+            "output_representation": "native_psi_augmented_points",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_uniform_points/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "psi_kd",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "PSI k-d tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 0.9019651550333947,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 0.159745,
+            "query_seconds": 0.418887,
+            "output_contract": "integer_points",
+            "output_representation": "native_psi_augmented_points",
+            "membership_contract": "original_box_api_with_integer_ball_filter"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_uniform_points/additional-d-dim-20261022/final/state.json"
+        }
+      }
+    ],
+    "psi_orth": [
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "psi_orth",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "P-Orth tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "excluded",
+          "status": "timeout",
+          "wall_seconds": 180.12412538495846,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_uniform_points/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "psi_orth",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "P-Orth tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "excluded",
+          "status": "timeout",
+          "wall_seconds": 180.25610926188529,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_uniform_points/additional-d-dim-20261022/final/state.json"
+        }
+      },
+      {
+        "source_run": "additional-d-dim-20261022",
+        "record": {
+          "algorithm": "psi_orth",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "P-Orth tree",
+          "provenance": "pinned unmodified upstream index with file-format and box-to-ball adapter",
+          "source_repairs": false,
+          "output_contract": "integer_points",
+          "membership_contract": "original_box_api_with_integer_ball_filter",
+          "correctness_admission": "excluded",
+          "status": "timeout",
+          "wall_seconds": 180.26233468391,
+          "result": null,
+          "backend_status": null,
+          "returncode": 1
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/additional-d-dim-20261022.jsonl.gz",
+          "path": "ESA_uniform_points/additional-d-dim-20261022/final/state.json"
+        }
+      }
+    ],
+    "stann_fr": [
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "stann_fr",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 0,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "STANN (adapted)",
+          "provenance": "original search adapted for fixed-radius point-ID reporting; exact integer arithmetic",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 3.1545440249610692,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 0.485563,
+            "query_seconds": 2.45175,
+            "output_contract": "point_ids_only",
+            "output_representation": "adapted_original_point_ids",
+            "membership_contract": "closed_integer_ball"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_uniform_points/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      },
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "stann_fr",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 1,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "STANN (adapted)",
+          "provenance": "original search adapted for fixed-radius point-ID reporting; exact integer arithmetic",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 3.1541259221266955,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 0.485434,
+            "query_seconds": 2.45547,
+            "output_contract": "point_ids_only",
+            "output_representation": "adapted_original_point_ids",
+            "membership_contract": "closed_integer_ball"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_uniform_points/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      },
+      {
+        "source_run": "reporting-adapted-d-dim-20261023",
+        "record": {
+          "algorithm": "stann_fr",
+          "case": "dist_uniform_d8_n1000000_r0.209",
+          "dimension": 8,
+          "repetition": 2,
+          "cpu": 1,
+          "execution_backend": "systemd",
+          "display_name": "STANN (adapted)",
+          "provenance": "original search adapted for fixed-radius point-ID reporting; exact integer arithmetic",
+          "source_repairs": true,
+          "output_contract": "point_ids_only",
+          "membership_contract": "closed_integer_ball",
+          "correctness_admission": "passed",
+          "status": "success",
+          "wall_seconds": 3.154612513957545,
+          "result": {
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 14802,
+            "build_seconds": 0.48515,
+            "query_seconds": 2.45814,
+            "output_contract": "point_ids_only",
+            "output_representation": "adapted_original_point_ids",
+            "membership_contract": "closed_integer_ball"
+          },
+          "backend_status": "success",
+          "returncode": 0
+        },
+        "source": {
+          "bundle": "measurements/2026-11-22/current/ESA_uniform_points/reporting-adapted-d-dim-20261023.jsonl.gz",
+          "path": "ESA_uniform_points/reporting-adapted-d-dim-20261023/final/state.json"
+        }
+      }
+    ]
+  }
+}

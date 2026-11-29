@@ -19,7 +19,7 @@ import time
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / 'tools'))
 from budget import save
-from campaign_paths import campaign_directory, theater_manifests
+from campaign_paths import campaign_directory, theater_manifests, generation_file
 from theaters import case_count
 from workloads import validate_roster
 
@@ -72,7 +72,7 @@ def preflight(campaigns, algorithms, hash_inputs):
     from backends import command as dimensional_command
     from original_runner import dependency_files
     for name in campaigns:
-        definition = campaign_directory(ROOT, name) / 'campaign.json'
+        definition = generation_file(ROOT, name)
         path = ROOT / 'data' / name / 'campaign.json'
         if not path.is_file():
             errors.append(f'{name}: prepare data/{name}/campaign.json first')
@@ -282,7 +282,7 @@ def main():
         return
     plan = list(commands(campaigns, args.run or 'FRESH_LABEL', args.backend, args.algorithms))
     for name in campaigns:
-        definition = campaign_directory(ROOT, name) / 'campaign.json'
+        definition = generation_file(ROOT, name)
         print(f'{name}: {case_count(read(definition))} instances; {definition.relative_to(ROOT)}')
     if args.check:
         print(json.dumps(preflight(campaigns, args.algorithms, True), indent=2))
@@ -296,6 +296,9 @@ def main():
 
 
 if __name__ == '__main__':
+    if any(flag in sys.argv for flag in ('--campaign','--startup-check','--input')):
+        from run_benchmark import main as paper_main
+        raise SystemExit(paper_main())
     try:
         main()
     except (RuntimeError, OSError, ValueError, KeyError) as error:

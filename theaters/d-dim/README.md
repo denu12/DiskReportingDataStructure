@@ -4,10 +4,10 @@ This theater contains the imported workload instances with dimension greater tha
 
 | Campaign | Instances | Workload |
 |---|---:|---|
-| [ESA_graph_embeddings](campaigns/ESA_graph_embeddings/README.md) | 210 | Dimensions 3â€“16. |
-| [ESA_uniform_points](campaigns/ESA_uniform_points/README.md) | 14 | Dimensions 8 and 32. |
-| [ESA_high_dimensional](campaigns/ESA_high_dimensional/README.md) | 30 | Dimensions 96, 100, 128, 784 and 960. |
-| [ESA_clustering](campaigns/ESA_clustering/README.md) | 25 | Dimensions 4, 5, 7, 13 and 34. |
+| [ESA_graph_embeddings](../../campaigns/ESA_graph_embeddings/README.md) | 210 | Dimensions 3â€“16. |
+| [ESA_uniform_points](../../campaigns/ESA_uniform_points/README.md) | 14 | Dimensions 8 and 32. |
+| [ESA_high_dimensional](../../campaigns/ESA_high_dimensional/README.md) | 30 | Dimensions 96, 100, 128, 784 and 960. |
+| [ESA_clustering](../../campaigns/ESA_clustering/README.md) | 25 | Dimensions 4, 5, 7, 13 and 34. |
 
 The default roster includes all external competitors, a scan control, dimensional
 Morton and dimensional MortonPlus. Both Morton entries support dimensions 1-16;

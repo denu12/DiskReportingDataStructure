@@ -121,7 +121,7 @@ limited to 2D/3D; its shrinking coordinate-width allowance also prevents using
 the full-width coordinates of our higher-dimensional inputs without rescaling.
 No rescaling is performed.
 
-Validation on Archie exercised dimensions 2, 3, 8, 34, 128 and 960: 724 successful
+Validation on benchmark-host exercised dimensions 2, 3, 8, 34, 128 and 960: 724 successful
 checks, 16 unsupported-input outcomes and 16 process failures. Four failures are
 PGM's previously observed empty-input queries; twelve are P-Orth in dimension 8.
 The latter remains scheduled, with its failures recorded separately from valid

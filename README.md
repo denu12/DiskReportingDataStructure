@@ -5,7 +5,7 @@ Research code and experiments for **Practical Distance Reporting by Sorting Alon
 Distance reporting asks which stored points lie within a given distance of a query location. In two dimensions, this means listing every point inside a disk. This project studies a simple index: sort integer points in Morton (Z-)order, locate short contiguous ranges of candidates, and scan those ranges while checking the actual distance. We compare construction and query costs with established spatial indexes. A separate dynamic theater studies updates in external indexes; there is no dynamic Morton implementation.
 
 For closed, axis-aligned squares in 2D and cubes in 3D, see the companion
-[SquareReportingDataStructure](https://github.com/denu12/SquareReportingDataStructure).
+[SquareReportingDataStructure](docs/COMPANION.md).
 It benchmarks native box queries with points or IDs as output. This repository
 benchmarks Euclidean distance reporting and retains the disk and ball measurements.
 
@@ -65,7 +65,7 @@ tests/examples remain part of their source files. These are source-size figures,
 not a comparison of equivalent standalone programs or of code executed per query.
 The [counting record](docs/competitor-source-counts.json) lists every counted file,
 its line count and hash, together with the scope of each total. Sources available
-only in the build environment were read from Archie's pinned dependency caches.
+only in the build environment were read from benchmark-host's pinned dependency caches.
 
 | Implementation | Source | Language | Lines of code | What it reports |
 |---|---|---|---:|---|
@@ -152,7 +152,20 @@ Build the new 3D versions with `bash tools/build_selected_3d.sh` and verify them
 with `python3 tools/check_selected_3d.py`. See [version and 3D implementation
 notes](docs/MORTONPLUS-VERSIONS.md) for the lock, APIs, and validation.
 
-## Workloads and theaters
+## Campaigns and experimental setup
+
+The experiment hierarchy follows the paper: **campaign → suite → parameter configuration → input instance → run**. Browse [campaigns/](campaigns/README.md), including the original instance IDs and retained run timings. Native search code, prepared input identities and raw measurement files are unchanged.
+
+```sh
+python run_benchmark.py --campaign static
+python run_benchmark.py --campaign static --suite normal-normal --configuration k100 --instance seed-1
+python run_benchmark.py --campaign static --suite normal-normal --configuration k100 --instance seed-1 --run paper-check --execute
+python run_benchmark.py --startup-check --dimension 2 --report build/startup-2d.json
+```
+
+The first two commands preview the selection. Execution requires the original prepared inputs and built backends. `--startup-check` uses a tiny local fixture and never produces paper measurements. The same campaign options are available through `run_theater.py`; its older CLI remains compatible.
+
+## Workload provenance and compatibility groups
 
 Some workloads are derived from:
 
@@ -160,7 +173,7 @@ Some workloads are derived from:
 
 **ESA** below refers to that European Symposium on Algorithms paper. Its [reproducibility artifact](https://github.com/wembed-pdf/rembed) supplies workload selections and several competitor implementations. We convert its floating-point inputs to a common integer grid and use our own timing and reporting protocol. These are adapted experiments, not a literal reproduction of the paper's measurements. See the [workload provenance guide](docs/ESA-WORKLOADS.md).
 
-An experiment **theater** contains campaigns. A **campaign** studies a related question; a **suite** varies a workload property; an **instance** fixes the data, queries and parameters. A measured job runs one implementation on one instance for one repetition.
+The paper hierarchy is indexed in [campaigns/](campaigns/README.md). The older **theater** names below remain command-line selection groups; they are not the top level of the experimental model.
 
 | Theater | Contents | Instances |
 |---|---|---:|
@@ -170,8 +183,8 @@ An experiment **theater** contains campaigns. A **campaign** studies a related q
 | [d-dim](theaters/d-dim/README.md) | Four imported families, restricted to dimensions above two | 279 |
 | [dynamic](theaters/dynamic/README.md) | 2D insertions, deletions and disk queries | 90 |
 
-Default rosters contain 49 2D configurations, 40 static 3D configurations,
-up to 40 higher-dimensional configurations (subject to supported dimensions), and three
+Default rosters contain 49 2D configurations, 41 static 3D configurations,
+up to 41 higher-dimensional configurations (subject to supported dimensions), and three
 dynamic Boost configurations. These totals include controls and unsupported entries.
 Static 3D includes Morton and Morton (plus).
 See [competitor rosters](docs/COMPETITORS.md) and the
@@ -295,3 +308,7 @@ measurements remain unchanged; new adapters require fresh runs.
 
 MortonSIMD and its variants were removed from source, campaign rosters and stored
 results on 29 November 2026. Morton and MortonPlus remain available.
+
+## Anonymous review
+
+Use the clean-history `anonymous-review` branch when preparing a blind review link. See [review snapshot and audit scope](docs/ANONYMOUS-REVIEW.md).

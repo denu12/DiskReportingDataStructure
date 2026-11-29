@@ -1,4 +1,4 @@
-"""Rerun the updated 2D disk adapters on the original Archie inputs."""
+"""Rerun the updated 2D disk adapters on the original benchmark-host inputs."""
 
 from collections import Counter, defaultdict
 import hashlib

@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from campaign_paths import campaign_directory, theater_manifests
+from campaign_paths import campaign_directory, theater_manifests, generation_file
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -28,7 +28,7 @@ def main():
         if args.theater and args.theater != theater['name']: continue
         campaigns = []
         for name in theater['campaigns']:
-            definition = campaign_directory(ROOT, name)/'campaign.json'
+            definition = generation_file(ROOT, name)
             spec = json.loads(definition.read_text(encoding='utf-8-sig'))
             campaigns.append(dict(name=name, instances=case_count(spec), definition=definition.relative_to(ROOT).as_posix()))
         rows.append(dict(name=theater['name'], title=theater['title'], campaigns=campaigns))

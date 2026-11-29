@@ -2,7 +2,7 @@
 
 Historical experiment: deprecated implementation/test copies have been removed. The measurements below remain historical evidence. Current implementations are in [src/morton](../src/morton/README.md).
 
-All measurements below are query time, on Archie CPU 1, using the existing frozen 2D inputs. These are controlled exploratory measurements, not a full campaign rerun.
+All measurements below are query time, on benchmark-host CPU 1, using the existing frozen 2D inputs. These are controlled exploratory measurements, not a full campaign rerun.
 
 ## Selection
 
@@ -32,7 +32,7 @@ Independent integer-oracle tests passed 12,480 queries including block boundarie
 
 ## Reproducibility
 
-Archie retains source snapshots, compiler commands, case selection, raw per-repetition measurements and logs under:
+benchmark-host retains source snapshots, compiler commands, case selection, raw per-repetition measurements and logs under:
 - `results/_morton-one-change-20261014`
 - `results/_morton-blocks-explore-20261014`
 - `results/_morton-blocks-heldout-20261014`

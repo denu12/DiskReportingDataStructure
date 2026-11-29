@@ -6,8 +6,8 @@ can be included directly in a C++20 client without the experiment harness.
 
 | Location | Purpose |
 |---|---|
-| [morton/2d/](morton/2d/README.md) | Morton, SIMD and Plus for 2D. |
-| [morton/3d/](morton/3d/README.md) | Morton, SIMD and Plus for 3D. |
+| [morton/2d/](morton/2d/README.md) | Morton and MortonPlus for 2D. |
+| [morton/3d/](morton/3d/README.md) | Morton and MortonPlus for 3D. |
 | [morton/d_dim/](morton/d_dim/README.md) | Morton and Plus for 1–16 dimensions. |
 | [morton/dynamic/](morton/dynamic/README.md) | Reserved; no active dynamic Morton. |
 | [app/](app/) | Native entry points and algorithm registration. |
@@ -20,8 +20,7 @@ can be included directly in a C++20 client without the experiment harness.
 
 Bazel builds the 2D harness. CMake, direct C++ compilation and Cargo build the
 dimensional drivers. Use the root build scripts documented in
-[RUNNING.md](../docs/RUNNING.md). The public experiment command is
-`python run_theater.py THEATER`; the standalone indexes do not run experiments.
+[RUNNING.md](../docs/RUNNING.md). The paper-facing experiment command is `python run_benchmark.py --campaign CAMPAIGN`; `run_theater.py THEATER` remains compatible. The standalone indexes do not run experiments.
 
 MortonPlus is now included as `morton/2d/mortonplus.hpp`, credited to the ESA
 authors; `runner/morton_2d_campaign.cpp` runs the retained 2D Morton variants.

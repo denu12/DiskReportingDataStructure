@@ -4,7 +4,7 @@ from pathlib import Path
 from algorithm_labels import metadata
 from algorithm_backends_2d import binary
 import numpy as np
-from campaign_paths import campaign_directory
+from campaign_paths import campaign_directory, generation_file
 from workloads import STATIC,DYNAMIC,MAX,sha,write_data
 BASE=Path(__file__).resolve().parents[1]
 def dynamic_data(path,points,events):
@@ -55,7 +55,7 @@ def fixed_radius_queries(indexed,distribution,mode,radius,count,seed,suite):
 
 def main():
  p=argparse.ArgumentParser();p.add_argument('--campaign',choices=['input_scaling', 'radius_scaling','static','dynamic-circles'],required=True);p.add_argument('--dest',type=Path,help='Fresh input directory; default data/<campaign>');p.add_argument('--smoke',action='store_true',help='Small validation workload, recorded in manifest');args=p.parse_args()
- config=json.loads((campaign_directory(BASE,args.campaign)/'campaign.json').read_text());root=args.dest.resolve() if args.dest else BASE/'data'/args.campaign
+ config=json.loads((generation_file(BASE,args.campaign)).read_text());root=args.dest.resolve() if args.dest else BASE/'data'/args.campaign
  if (root/'campaign.json').exists():raise RuntimeError('Prepared campaign exists; archive it before replacing inputs')
  root.mkdir(parents=True,exist_ok=True);cases=[]
  def add(id,suite,seed,n,path,**extra):cases.append(dict(id=id,suite=suite,seed=seed,n=n,path=path.relative_to(root).as_posix(),sha256=sha(path),**extra))
@@ -91,7 +91,7 @@ def main():
  correct=list(ordinary.values())
  roster=STATIC if args.campaign in ('input_scaling', 'radius_scaling','static') else DYNAMIC
  algorithms=[dict(name=a,mode='static' if a in STATIC else 'dynamic_updates',**metadata(a),binary=binary(a)) for a in roster]
- manifest=dict(schema=1,name=args.campaign,specification_sha256=sha(campaign_directory(BASE,args.campaign)/'campaign.json'),smoke=args.smoke,policy=json.loads((BASE/'config/execution.json').read_text()),geometry='closed circles on uint32 grid',algorithms=algorithms,cases=cases,correctness=correct)
+ manifest=dict(schema=1,name=args.campaign,specification_sha256=sha(generation_file(BASE,args.campaign)),smoke=args.smoke,policy=json.loads((BASE/'config/execution.json').read_text()),geometry='closed circles on uint32 grid',algorithms=algorithms,cases=cases,correctness=correct)
  if 'esa_sprk_CHEATING_IDS_ONLY' in roster:manifest['output_contract_exceptions']={'esa_sprk_CHEATING_IDS_ONLY':'point_ids_only'}
  (root/'campaign.json').write_text(json.dumps(manifest,indent=2)+'\n');print(len(cases),'cases prepared; no benchmarks started')
 if __name__=='__main__':main()

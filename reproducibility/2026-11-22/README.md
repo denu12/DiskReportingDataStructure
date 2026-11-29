@@ -1,4 +1,4 @@
-# Frozen Archie source collection
+# Frozen benchmark-host source collection
 
 This collection preserves source used by the later disk experiments. It contains
 the selected parity adapters, PH/PSI 2D/3D follow-up, Indexicon workspace

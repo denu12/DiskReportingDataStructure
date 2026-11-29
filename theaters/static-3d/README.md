@@ -4,9 +4,9 @@ This theater lifts the synthetic 2D scaling and fixed-size designs to three-dime
 
 | Campaign | Instances | Workload |
 |---|---:|---|
-| [input_scaling](campaigns/input_scaling/README.md) | 60 | Uniform points: n = 100k, 500k, 2m, 4m, 6m, 8m, 10m, 12m, 14m, 16m, 18m, 20m; five seeds. |
-| [radius_scaling](campaigns/radius_scaling/README.md) | 35 | Four million uniform points; seven fixed radii; five seeds; 1,000 queries per instance. |
-| [Static3D](campaigns/Static3D/README.md) | 100 | Four million points; all 20 distribution/centre/output combinations; five seeds. |
+| [input_scaling](../../campaigns/input_scaling_3d/README.md) | 60 | Uniform points: n = 100k, 500k, 2m, 4m, 6m, 8m, 10m, 12m, 14m, 16m, 18m, 20m; five seeds. |
+| [radius_scaling](../../campaigns/radius_scaling_3d/README.md) | 35 | Four million uniform points; seven fixed radii; five seeds; 1,000 queries per instance. |
+| [Static3D](../../campaigns/Static3D/README.md) | 100 | Four million points; all 20 distribution/centre/output combinations; five seeds. |
 
 Each instance has 1,000 queries. The current roster contains Morton, Morton
 (simd), Morton (plus), SPRK (original), SPRK (adapted), and three Boost variants.

@@ -1,3 +1,18 @@
+# Paper hierarchy and central runner
+
+Build the [current selected backend profiles](BUILD-CURRENT-BACKENDS.md), including frozen adapters and the precision/match-policy repairs, before running the campaign entry points.
+
+Use [campaigns/](../campaigns/README.md) to navigate campaigns, suites, parameter configurations, input instances and their recorded runs. A run builds one implementation and answers the original query list; final timing uses three repetitions. The new hierarchy retains original instance IDs, data checksums, native output formats and archived timings.
+
+```sh
+python run_benchmark.py --campaign static --suite normal-normal --configuration k100 --instance seed-1
+python run_benchmark.py --campaign static --suite normal-normal --configuration k100 --instance seed-1 --run fresh-label --execute
+python run_benchmark.py --startup-check --dimension 2 --report build/startup-2d.json
+python run_benchmark.py --startup-check --dimension 3 --report build/startup-3d.json
+```
+
+The first command previews. Execution reads existing `data/<campaign>/campaign.json` inputs and verifies their hashes; it never regenerates instances implicitly. Production uses one worker, one pinned CPU, three-minute limits and native systemd memory limits. `--backend process` is for local validation. Startup checks use tiny inputs and are not paper measurements. New native result JSON is saved byte-for-byte under `results/by-instance/<campaign>/suites/.../input-instances/.../runs/<label>/<algorithm>/`. Failures and timeouts remain explicit; subsequent algorithms continue. Older entry points remain available.
+
 ## Retained 2D backends
 
 `tools/build_arch.sh` also invokes `tools/build_selected_2d.sh` for the standalone
@@ -71,6 +86,55 @@ python run_theater.py small --run paper-small --stop
 
 Status prints the controller record, not a fabricated count of successful jobs. Inspect the campaign phase states and raw logs for outcomes. A timeout suppresses remaining repetitions of that algorithm/case pair; an incorrect answer can still be timed with its admission flag. Other cases continue after a case failure. A failed phase controller pauses its campaign while other campaigns continue, ending with `complete_with_errors`. Preserve failed results and choose a fresh run label after repairs; the public runner does not resume or overwrite partial runs.
 
+## Additional dimensional dispatches
+
+Nabo's current reporting wrapper enables `allow_self_match`: in Nabo 0.5.0,
+disabling it also suppresses nonzero squared distances up to `f32::EPSILON`.
+The native library, f32 arithmetic and strict radius boundary remain unchanged.
+The priority plan `config/nabo-reporting-repair-20261129.json` schedules all 819
+disk instances anew (2,457 final attempts), after the active timeout-repeat
+queue and the priority Kiddo f64 rerun. Duplicate/near-match fixtures must pass
+for each compiled dimension.
+The older Nabo measurements use the former exclusion setting and are superseded
+as these replacements finish. The separate dimension-extension plan omits its
+35 Nabo cases to avoid measuring that former configuration again.
+
+`config/kiddo-f64-repair-20261129.json` schedules Kiddo on all 819 disk instances
+(2,457 final attempts), ahead of Nabo. This promotes coordinates, query centres,
+tree storage and squared-radius calculation to f64 while retaining Kiddo 5.0.3,
+its native strict radius predicate and ID reporting. Each build must pass a
+fixture with distinct nearby integer coordinates that f32 merges. Historical
+f32 observations retain their original version and membership metadata. The
+later dimension-repair queue omits its 35 former f32 Kiddo cases as well.
+
+`python tools/build_runner_extensions.py` builds isolated executables under
+`build/runner-extensions/bin`; `tools/build_ddim.py` also invokes this builder.
+Use `--algorithms esa_kiddo boost_lin --dimensions 34 96` for a selected build.
+These executables extend constructor/dimension dispatch without editing native
+library searches or the timed query loop. Separate builds prevent Orthtree's
+word-size shifts from preventing unrelated Rust implementations from compiling.
+Build failures are reported individually in `build/runner-extensions/build-status.json`.
+
+The former 32D dispatch cutoff was a runner restriction for Boost's three variants,
+Kiddo, Nabo, Neighbourhood, VP-tree, Rust SNN and Grid. Their dispatch extensions
+cover the remaining prepared dimensions through 960. ParGeo is now included in
+the 3D and dimensional rosters. Original SPRK has its separate dispatch repair.
+These are supported build targets, not claims that measurements have completed.
+
+Implementation restrictions remain: Rust Orthtree shifts a 64-bit `usize` by
+the dimension; PGM uses a 64-bit Morton encoding; PSI P-Orth uses signed-int
+`1 << dimension`. The extensions therefore attempt prepared dimensions below
+64, 64 and 31 respectively. Grid and both orthant trees can still exhaust
+memory because of their native layouts. No storage redesign is applied.
+
+The benchmark-host repair plan in `config/runner-dimensions-repair-20261129.json`
+schedules three independent 180-second final attempts per new pair. It waits
+behind existing queues and holds the controller lock for compilation and
+measurement. Incorrect fixture outputs are retained as diagnostics and do not
+suppress timings; timeouts do not suppress repetitions; an individual build or
+run failure does not stop other cases. Missing or failed runs are not wins or
+losses in a head-to-head comparison: compare measurements on shared instances.
+
 ## Docker
 
 The Dockerfile builds the 2D benchmark programs in an Arch Linux base image:
@@ -83,3 +147,5 @@ docker run --rm disk-range-report:arch --help
 The default entry point is `python run_theater.py`; listing and previews do not start experiments. The imported and dimensional harnesses need native user systemd, so full static, small and dimensional theaters are not supported by the container's process backend. The synthetic-only dynamic theater can use that backend after preparation, with CPU affinity and an outer container memory/swap cap. Those limits have different semantics from native cgroups and must be labelled separately.
 
 Use `--entrypoint python` for preparation helpers, and mount writable `data/` and `results/` directories owned by the container user. The low-level `tools/run.py` interface remains available for individual synthetic campaigns. Docker is a build/environment option, not a claim of identical results across machines.
+
+The paper-facing timing entry point preserves native final-run output. It does not turn successful process exit into a correctness certificate: its run metadata says `not_checked_by_this_timing_entrypoint`. Keep the original correctness/screening controllers and recorded admission flags when reproducing the full validation protocol.

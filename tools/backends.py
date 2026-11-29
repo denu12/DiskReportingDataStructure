@@ -15,5 +15,5 @@ def command(algorithm):
     if algorithm == "esa_sprk_CHEATING_IDS_ONLY":return [str(ROOT/"build/ddim-rust/release/ddim-sprk-ids-check")]
     if algorithm == "Morton3D":return [str(ROOT/"build/dimensional/morton_3d_check")]
     if algorithm == "morton_d_dim":return [str(ROOT/"build/dimensional/morton_ddim_check")]
-    if algorithm.startswith('boost_'):return [str(ROOT/'build/dimensional/check_boost')]
+    if algorithm.startswith('boost_'):return [sys.executable,str(ROOT/'tools/original_runner.py'),'--dimensional']
     raise ValueError('Unknown dimensional backend: '+algorithm)

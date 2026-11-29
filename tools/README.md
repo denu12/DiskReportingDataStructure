@@ -1,6 +1,6 @@
 # Experiment infrastructure
 
-The public entry point is [`../run_theater.py`](../run_theater.py). The files here implement its build, preparation, execution and collection steps. They are not separate experiment theaters.
+The paper-facing entry point is [`run_benchmark.py`](../run_benchmark.py). It selects campaigns, suites, parameter configurations and input instances. [`run_theater.py`](../run_theater.py) retains older selection groups and CLI compatibility. The tools here implement preparation, dispatch and collection; they do not define another level of the experimental hierarchy.
 
 | Tools | Responsibility |
 |---|---|
@@ -8,7 +8,8 @@ The public entry point is [`../run_theater.py`](../run_theater.py). The files he
 | `prepare.py`, `prepare_synthetic_ddim.py` | Generate reproducible synthetic integer inputs. |
 | `esa/fetch.py`, `esa/prepare.py`, `esa/catalog.py` | Download, convert and describe imported workload families. |
 | `prepare_geography_large.py` | Prepare the large real-POI extension. |
-| `campaign_paths.py`, `theaters.py` | Resolve definitions and describe theater membership. |
+| `campaign_paths.py`, `benchmark_layout.py`, `theaters.py` | Resolve unchanged generator recipes, paper hierarchy and compatibility groups. |
+| `benchmark_backend.py`, `rebuild_run_index.py` | Resolve selected backend profiles and refresh run/timing views without rewriting archives. |
 | `run.py`, `esa/run.py` | Execute individual campaign phases; preserve outcomes and enforce limits. |
 | `budget.py`, `plan.py`, `worker.py` | Persistent budgets, synthetic final planning and the container process backend. |
 | `collect.py` | Export completed phase rows for analysis. |

@@ -16,7 +16,10 @@ class Rosters(unittest.TestCase):
     def test_campaigns_match_defaults(self):
         for theater, expected in [('static',STATIC),('small',STATIC),('static-3d',STATIC_3D),('d-dim',DIMENSIONAL),('dynamic',DYNAMIC)]:
             validate_roster(expected)
-            for path in (ROOT/'theaters'/theater/'campaigns').glob('*/campaign.json'):
+            from campaign_paths import campaign_directory, generation_file
+            manifest=json.loads((ROOT/'theaters'/theater/'theater.json').read_text())
+            for name in manifest['campaigns']:
+                path=generation_file(ROOT,name)
                 with self.subTest(path=path):
                     definition=json.loads(path.read_text())
                     if 'algorithms' in definition:
@@ -29,12 +32,19 @@ class Rosters(unittest.TestCase):
         for names in [['Morton','Morton'], ['esa_sprk_FAST_EXACT'], ['esa_sprk'], ['MortonPlusRust'], ['Morton','MortonPlusCPP','MortonSplit','MortonTable','MortonBlocks','MortonBlocksSIMD','MortonLookupSplit','Morton3D'], ['esa_sprk_RUST_EXACT','esa_sprk_RUST_EXACT_3D','esa_sprk_CHEATING_IDS_ONLY','esa_sprk_RUST_EXACT_NOSIMD']]:
             with self.subTest(names=names), self.assertRaises(ValueError):validate_roster(names)
     def test_dimension_boundaries(self):
-        for d in [1,2,3,4,16,17,32,34,960]:
+        from runner_dimensions import BOOST, RUST, extension_dimensions
+        for algorithm in BOOST+RUST+('pargeo','pgm_multidimensional','psi_orth'):
+            for dimension in extension_dimensions(algorithm):
+                self.assertTrue(runner.supported(algorithm,{'dimension':dimension},False),
+                                (algorithm,dimension))
+        for algorithm,dimension in [('esa_orthtree',96),('pgm_multidimensional',96),('psi_orth',32)]:
+            self.assertFalse(runner.supported(algorithm,{'dimension':dimension},False))
+        for d in [1,2,3,4,16,17,32,33,34,96,100,128,784,960,961]:
             case={'dimension':d}
             self.assertEqual(runner.supported('MortonPlusDDim',case,False),d<=16)
             self.assertEqual(runner.supported('morton_d_dim',case,False),d<=16)
             self.assertEqual(runner.supported('esa_sprk_RUST_EXACT_3D',case,False),d==3)
-            self.assertEqual(runner.supported('esa_sprk_CHEATING_IDS_ONLY',case,False),d in set(range(2,17))|{32})
+            self.assertEqual(runner.supported('esa_sprk_CHEATING_IDS_ONLY',case,False),d in set(range(2,17))|{32,34,96,100,128,784,960})
         self.assertNotIn('Morton3D',DIMENSIONAL)
         self.assertNotIn('MortonPlus3D',DIMENSIONAL)
         for name in DIMENSIONAL+STATIC_3D:self.assertTrue(command(name))

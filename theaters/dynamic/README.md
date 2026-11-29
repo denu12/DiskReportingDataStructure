@@ -4,7 +4,7 @@ This theater measures insertions, deletions and disk queries on changing sets of
 
 | Campaign | Instances | Workload |
 |---|---:|---|
-| [dynamic-circles](campaigns/dynamic-circles/README.md) | 90 | 45 phased and 45 interleaved workloads; n = 10k, 100k and 1m; update fractions 0.1, 0.5 and 0.9; five seeds. |
+| [dynamic-circles](../../campaigns/dynamic-circles/README.md) | 90 | 45 phased and 45 interleaved workloads; n = 10k, 100k and 1m; update fractions 0.1, 0.5 and 0.9; five seeds. |
 
 Every instance has 10,000 operations. Phased workloads perform updates before queries; interleaved workloads mix them. Deletion removes one occurrence. The current publication roster contains nine external dynamic configurations. The standalone Morton files are static indexes and are not dynamic competitors.
 

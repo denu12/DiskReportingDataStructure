@@ -11,11 +11,11 @@ are in the [27 November snapshot](../2026-11-27/README.md).
 
 The original capture contained **743,947 recorded files** in **308 bundles**, totaling **93.5 MB** compressed. Original phase summaries contained 333,418 rows, including historical and overlapping records; this is not a count of independent successful measurements.
 
-The primary Archie export was captured between **08:45:49 and 08:46:52 UTC**. Local historical export, tuning and validation records were added separately; the index records their capture time. See [index.json](index.json) for counts, SHA-256 hashes and phase summaries, and the [format description](../README.md) for reading bundles.
+The primary benchmark-host export was captured between **08:45:49 and 08:46:52 UTC**. Local historical export, tuning and validation records were added separately; the index records their capture time. See [index.json](index.json) for counts, SHA-256 hashes and phase summaries, and the [format description](../README.md) for reading bundles.
 
 | Source | Contents |
 |---|---|
-| `current` | Archie's result directory: campaign states, job logs, execution policies and queue/provenance records |
+| `current` | benchmark-host's result directory: campaign states, job logs, execution policies and queue/provenance records |
 | `historical` | Earlier relocated measurements, including retired algorithm variants and unsuccessful runs |
 | `earlier-export` | The retained October 12 export and its summaries; these overlap with primary records |
 | `tuning` | Historical Morton tuning measurements |

@@ -15,7 +15,7 @@ points. The Plus source remains standalone. No ISA dispatch branches were added.
 
 ## Controlled timing evidence
 
-Machine: Archie, Ryzen 5 7600X, CPU 1, one worker. Query time only. Construction
+Machine: benchmark-host, Ryzen 5 7600X, CPU 1, one worker. Query time only. Construction
 is outside timed regions. All algorithms materialize coordinates, with a compiler
 barrier observing the output. One warm pass precedes three measured repetitions
 in shuffled order. Each case uses 96 evenly selected queries from its 1,000-query
@@ -63,6 +63,6 @@ GCC/Clang with unsigned __int128 and C++20 are required.
 
 Superseded 3D source copies have been removed; historical lineage is retained. Study records are in
 `docs/evidence/morton-3d-upgrade/`; remote scratch records are under
-`results/_morton-3d-upgrade-20261015/` on Archie. Existing full-campaign results
+`results/_morton-3d-upgrade-20261015/` on benchmark-host. Existing full-campaign results
 and PDFs still describe their older 3D implementations. Fresh full-campaign
 measurements are required before relabeling those results.

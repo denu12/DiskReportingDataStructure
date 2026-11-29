@@ -17,7 +17,7 @@ DIMENSIONAL_EXTERNAL = [
  'ann_fr', 'boost_lin', 'boost_quad', 'boost_star', 'esa_kiddo',
  'esa_nabo', 'esa_neighbourhood', 'esa_vptree', 'esa_orthtree', 'esa_grid',
  'esa_sklearn_kd', 'esa_sklearn_ball', 'esa_snn', 'esa_snn_rust',
- 'esa_nanoflann', 'cgal_kd', 'brute_force']
+ 'esa_nanoflann', 'cgal_kd', 'brute_force', 'pargeo']
 STATIC_3D = ['Morton3D','MortonPlus3D','esa_sprk_CHEATING_IDS_ONLY',
              'esa_sprk_RUST_EXACT_3D'] + DIMENSIONAL_EXTERNAL
 from additional_competitors import BACKENDS as ADDITIONAL_BACKENDS

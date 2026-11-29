@@ -21,7 +21,7 @@ from catalog import ROOT, save, sha
 
 sys.path.insert(0, str(ROOT/'tools'))
 from budget import budget, policy, policy_path
-from campaign_paths import campaign_directory
+from campaign_paths import campaign_directory, generation_file
 from job_temporary import properties as temporary_properties
 from backends import command as ddim_command
 from algorithm_labels import metadata, display_name
@@ -31,6 +31,8 @@ from job_policy import PairPolicy
 from experiment_integrity import boundary_case, machine_identity, check_answer_counts, prior_phases, SCHEDULE_SEED
 
 COMPILED_DIMS = set(range(2, 17)) | {32}
+# Dispatch dimensions of our original-SPRK runner, not a limit of upstream SPRK.
+SPRK_DIMS = COMPILED_DIMS | {34, 96, 100, 128, 784, 960}
 DYNAMIC_DIMENSION = {'ann_fr', 'cgal_kd', 'esa_nanoflann', 'esa_sklearn_kd',
                      'esa_sklearn_ball', 'esa_snn', 'brute_force'}
 
@@ -41,6 +43,12 @@ def supported(algorithm, case, format2d):
     if algorithm == 'esa_sprk_RUST_EXACT_DDIM':
         return not format2d and case['dimension'] in set(range(3,17)) | {32,34,96,100,128,784,960}
     if algorithm == 'pam': return format2d or case['dimension']==2
+    from runner_dimensions import PREPARED_DIMS, RUST
+    if algorithm in RUST:
+        return format2d or (case['dimension'] in PREPARED_DIMS and
+                           (algorithm != 'esa_orthtree' or case['dimension'] < 64))
+    if algorithm in {'boost_lin','boost_quad','boost_star','pargeo'}:
+        return format2d or case['dimension'] in PREPARED_DIMS
     if algorithm == 'postgres_zrange': return format2d or 2 <= case['dimension'] <= 63
     from original_runner import UNSUPPORTED
     from additional_competitors import BACKENDS, supported as additional_supported
@@ -48,7 +56,7 @@ def supported(algorithm, case, format2d):
     if algorithm in UNSUPPORTED: return False
     if algorithm in {'chan_sss','chan_sss_ddim_MANUALLY_ADAPTED'}: return True
     if algorithm in {'stann_fr','stann_fr_ddim_MANUALLY_ADAPTED'}: return format2d or case['dimension'] in COMPILED_DIMS | {34,96,100,128,784,960}
-    if algorithm == 'esa_sprk_CHEATING_IDS_ONLY': return format2d or case['dimension'] in COMPILED_DIMS
+    if algorithm == 'esa_sprk_CHEATING_IDS_ONLY': return format2d or case['dimension'] in SPRK_DIMS
     if algorithm in {'Morton','MortonPlusCPP','esa_sprk_RUST_EXACT','esa_sprk_RUST_EXACT_NOSIMD'}: return format2d
     if algorithm in {'MortonPlus3D','esa_sprk_RUST_EXACT_3D'}: return not format2d and case['dimension']==3
     if algorithm == 'MortonPlusDDim': return not format2d and 1 <= case['dimension'] <= 16
@@ -97,7 +105,7 @@ def run_phase(args, manifest):
     if target.exists(): raise RuntimeError('Phase already exists; use a fresh run label')
     if (folder/'STOP').exists(): raise RuntimeError('This run is stopped')
     if manifest.get('status') != 'ready': raise RuntimeError('Campaign has missing data; prepare every case first')
-    if manifest.get('specification_sha256') != sha(campaign_directory(ROOT,args.campaign)/'campaign.json'):
+    if manifest.get('specification_sha256') != sha(generation_file(ROOT,args.campaign)):
         raise RuntimeError('Prepared campaign specification is stale; prepare it again')
     cases = manifest['cases']; algorithms = validate_roster(manifest['algorithms'])
     if args.campaign == 'GeographyLarge' and any(not 1000000 <= c['n'] <= 5000000 or c['queries'] != 1000 for c in cases):
@@ -294,7 +302,7 @@ def main():
     if Path(args.run).name != args.run or args.run in ['', '.', '..']: ap.error('Invalid run label')
     args.bin_dir = args.bin_dir.resolve(); args.base = ROOT
     path = ROOT/'data'/args.campaign/'campaign.json'
-    manifest = json.loads((path if path.exists() else campaign_directory(ROOT,args.campaign)/'campaign.json').read_text())
+    manifest = json.loads((path if path.exists() else generation_file(ROOT,args.campaign)).read_text())
     if args.algorithms:
         if len(set(args.algorithms)) != len(args.algorithms): ap.error('Duplicate algorithms')
         if any(a not in manifest['algorithms'] and a not in (set() if manifest.get('input_format') == 'ESA2D01' else {'morton_d_dim', 'Morton3D', 'MortonPlusDDim'}) for a in args.algorithms): ap.error('Unknown algorithm override')

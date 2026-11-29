@@ -57,11 +57,13 @@ def metadata(algorithm):
                   'unmodified upstream Boost R-tree with local geometry predicate and native point output' if algorithm.startswith('boost_') else
                   'upstream index with local adapter')
     if algorithm in RUST: provenance='unmodified ESA source modules and unpatched dependencies; native indices'
+    if algorithm == 'esa_kiddo': provenance='unpatched Kiddo native API; ESA reporting wrapper promoted to f64; native indices'
+    if algorithm == 'esa_nabo': provenance='unpatched Nabo native API; ESA reporting wrapper with self matches enabled; native indices'
     if algorithm in UNSUPPORTED: provenance='original API unsupported for range reporting; adapted implementation excluded'
     return dict(display_name=label, provenance=provenance,
                 source_repairs=False if algorithm in RUST | {'pargeo','pam'} else algorithm in PATCHED,
                 output_contract=('point_ids_only' if algorithm in RUST | PYTHON | {'ann_fr','pargeo','esa_sprk_CHEATING_IDS_ONLY'} else 'point_ids_and_distances' if algorithm=='esa_nanoflann' else 'floating_points' if algorithm=='cgal_kd' else 'integer_points'),
-                membership_contract='expanded_f64_ball' if algorithm == 'esa_sprk_CHEATING_IDS_ONLY' else 'original_f32_api' if algorithm in RUST else 'original_f64_api' if algorithm in PYTHON | {'ann_fr','esa_nanoflann','cgal_kd'} else 'original_pargeo_api' if algorithm=='pargeo' else 'original_pam_api' if algorithm=='pam' else 'closed_integer_ball')
+                membership_contract='expanded_f64_ball' if algorithm == 'esa_sprk_CHEATING_IDS_ONLY' else 'original_f64_api' if algorithm == 'esa_kiddo' else 'original_f32_api' if algorithm in RUST else 'original_f64_api' if algorithm in PYTHON | {'ann_fr','esa_nanoflann','cgal_kd'} else 'original_pargeo_api' if algorithm=='pargeo' else 'original_pam_api' if algorithm=='pam' else 'closed_integer_ball')
 
 def display_name(algorithm):
     return metadata(algorithm)['display_name']

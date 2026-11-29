@@ -72,13 +72,13 @@ The regular dimensional CMake and Cargo builds include the new programs.
 
 Validation on 14 October 2026:
 
-- MortonPlus3D: 95,603 checks per native AVX2, portable, ASan/UBSan and Archie
+- MortonPlus3D: 95,603 checks per native AVX2, portable, ASan/UBSan and benchmark-host
   native build, including full-width encoding, rank lookup, exact boundaries,
   duplicates, append behavior and concurrent queries.
-- Rust: portable 3D tests, plus full native test suites on AVX2 and Archie's
+- Rust: portable 3D tests, plus full native test suites on AVX2 and benchmark-host's
   AVX-512 CPU. The 3D oracle test covers 18,720 queries with both coordinate and
   ID outputs; direct SIMD-mask tests cover distance carry boundaries.
-- 208 runner invocations each locally and on Archie, exercising verification
+- 208 runner invocations each locally and on benchmark-host, exercising verification
   and timing protocols; wrong dimensions rejected. Verification compares full
   coordinate multisets with an independent exact scan.
 - CMake test and driver targets built; CTest passed.
@@ -127,6 +127,6 @@ runner compile successfully after removal of the instruction-set conditionals.
 The latest locked version is `2026-10-14-avx512-batch32-cutoff512`.
 It requires AVX512F/BMI2, scans 32-point batches with masked tails, and uses a
 512-point splitting cutoff. See [the release study](MORTONPLUS-AVX512.md).
-It passed 27,740 native/sanitizer checks and 252 runner checks on Archie.
+It passed 27,740 native/sanitizer checks and 252 runner checks on benchmark-host.
 The separate 26-case comparison gives 1.218x geometric-mean speedup over the
 previous locked AVX2 version. No new full campaign or PDF update is claimed.

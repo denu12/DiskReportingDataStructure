@@ -1,6 +1,6 @@
 # Experiment theaters
 
-A theater is the top-level experiment collection. Its `theater.json` lists campaign IDs; each campaign has a `campaign.json` and a README in `campaigns/<id>/` beneath that theater.
+The paper hierarchy starts at [campaigns/](../campaigns/README.md). Theater files retain older command-line selection groups. Their `theater.json` files list campaign IDs; canonical definitions now live at `campaigns/<id>/campaign.json` at the repository root.
 
 | Theater | Purpose | Instances |
 |---|---|---:|

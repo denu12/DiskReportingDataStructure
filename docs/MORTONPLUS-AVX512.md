@@ -18,7 +18,7 @@ The prefix table, cell classification, interval merging, full-cell copying, outp
 semantics, and construction algorithm are otherwise retained. Source credit and
 licence are unchanged. Compile with C++20, -O3 -mavx512f -mbmi2. The shared 2D
 campaign executable also requires this ISA; the local WSL host lacks AVX-512, so
-execution tests were performed on Archie. 3D and d-dimensional kernels are unchanged.
+execution tests were performed on benchmark-host. 3D and d-dimensional kernels are unchanged.
 
 ## Performance evidence
 
@@ -52,7 +52,7 @@ The new version is not faster on every case, and gains are specific to this CPU.
 
 ## Correctness and integration
 
-27,740 checks passed in native and ASan/UBSan builds on Archie. Coverage includes
+27,740 checks passed in native and ASan/UBSan builds on benchmark-host. Coverage includes
 all 256 lane masks, guarded output, masked tails, cutoff boundaries, duplicate
 multiplicity, full-width coordinates, 65-bit distance sums, append and buffer
 moves, concurrent queries, and rank searches. The shared runner passed all 252
@@ -60,7 +60,7 @@ verification/timing invocations against an independent integer oracle in both
 input formats. The version lock records the new header checksum and previous
 release checksum.
 
-Frozen sources, timings and plans are on Archie:
+Frozen sources, timings and plans are on benchmark-host:
 - results/_morton-plus-avx512-20261014/
 - results/_morton-plus-avx512b-20261014/
 - results/_morton-plus-avx512-heldout-20261014/

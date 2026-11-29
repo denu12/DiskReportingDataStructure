@@ -1,6 +1,6 @@
 # Publication status
 
-The repository includes the source, documented adaptations and [dated measurement snapshots](../measurements/README.md). Audit findings and validation are recorded in [audit resolution](AUDIT-RESOLUTION.md). Existing Git history is retained.
+The repository includes the source, documented adaptations and [dated measurement snapshots](../measurements/README.md). Audit findings and validation are recorded in [audit resolution](AUDIT-RESOLUTION.md). Development history is retained separately; the `anonymous-review` branch has anonymous root history. See [anonymous review](ANONYMOUS-REVIEW.md).
 
 ## Remaining source-permission question
 
@@ -15,8 +15,8 @@ See [third-party credits](THIRD_PARTY.md) and the corresponding `NOTICE.txt` fil
 ## Release contents
 
 - Eight retained standalone Morton implementations under `src/morton/2d`, `3d`, and `d_dim`; `dynamic` documents the absence of an active dynamic Morton.
-- Five documented theaters, with campaign definitions inside each theater.
-- One public orchestration entry point, `run_theater.py`.
+- Paper-facing campaigns, suites, parameter configurations, input instances and run views under `campaigns/`; theaters remain compatibility groups.
+- Central orchestration through `run_benchmark.py`; `run_theater.py` retains compatibility.
 - Explicit adapter provenance and both SPRK output contracts.
 - Arch build scripts, dependency pins, Dockerfile and upstream notices.
 
@@ -26,7 +26,7 @@ A source snapshot does not erase older source revisions from Git history.
 
 ## Validation and limits
 
-Repository checks cover Python syntax, JSON definitions, documentation links and theater previews. Native validation uses Archie's cached pinned dependencies in an isolated source workspace; this does not establish a fresh online dependency download or a clean Docker image build. Targeted correctness checks and small end-to-end runner exercises are summarized in [audit resolution](AUDIT-RESOLUTION.md).
+Repository checks cover Python syntax, JSON definitions, documentation links and theater previews. Native validation uses benchmark-host's cached pinned dependencies in an isolated source workspace; this does not establish a fresh online dependency download or a clean Docker image build. Targeted correctness checks and small end-to-end runner exercises are summarized in [audit resolution](AUDIT-RESOLUTION.md).
 
 The Dockerfile builds the 2D programs; full imported and dimensional theaters use native user systemd as documented in [RUNNING.md](RUNNING.md).
 

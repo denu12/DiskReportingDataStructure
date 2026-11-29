@@ -8,7 +8,7 @@ The expanded correctness tests are retained.
 
 ## Method
 
-Archie, CPU 1, GCC -O3 -march=native, one process at a time with the campaign lock.
+benchmark-host, CPU 1, GCC -O3 -march=native, one process at a time with the campaign lock.
 Each candidate runs three complete query repetitions. The baseline runs before
 and after candidates, giving six repetitions; its median is the denominator for
 comparison (reported speedup is baseline seconds / candidate seconds). All use
@@ -67,7 +67,7 @@ stores fully accepted batches. squares uses exact 64-bit component squares with
 
 ## Reproducibility
 
-Frozen source, case plans, per-run timings and status are on Archie under:
+Frozen source, case plans, per-run timings and status are on benchmark-host under:
 - results/_morton-plus-opt-20261014/
 - results/_morton-plus-opt2-20261014/
 - results/_morton-plus-heldout-20261014/

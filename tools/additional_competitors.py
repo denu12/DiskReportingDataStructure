@@ -31,9 +31,9 @@ def metadata(name):
 COMPILED_DIMS = set(range(2,17)) | {32,34,96,100,128,784,960}
 def supported(name, dimension):
     if name in indexicon.BACKENDS: return indexicon.supported(name, dimension)
-    if name == 'pgm_multidimensional': return dimension in set(range(2,17)) | {32}
+    if name == 'pgm_multidimensional': return dimension in COMPILED_DIMS and dimension < 64
     if name.startswith('lsi_'): return dimension >= 2
     if name == 'phtree': return dimension in COMPILED_DIMS and dimension < 64
     if name == 'psi_kd': return dimension in COMPILED_DIMS and dimension < 256
-    if name == 'psi_orth': return 2 <= dimension <= 8
+    if name == 'psi_orth': return dimension in COMPILED_DIMS and dimension < 31
     return dimension in (2,3)

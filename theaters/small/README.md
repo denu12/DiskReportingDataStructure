@@ -4,9 +4,9 @@ This theater uses only the originally two-dimensional instances from the paper c
 
 | Campaign | Instances | Workload |
 |---|---:|---|
-| [2D_ESA_graph_embeddings](campaigns/2D_ESA_graph_embeddings/README.md) | 15 | Graph vertices embedded in two dimensions. |
-| [2D_ESA_uniform_points](campaigns/2D_ESA_uniform_points/README.md) | 7 | Uniform datasets, n = 10k through 10 million. |
-| [2D_ESA_geographical](campaigns/2D_ESA_geographical/README.md) | 28 | Seven original POI/query pairs, each at four radii. |
+| [2D_ESA_graph_embeddings](../../campaigns/2D_ESA_graph_embeddings/README.md) | 15 | Graph vertices embedded in two dimensions. |
+| [2D_ESA_uniform_points](../../campaigns/2D_ESA_uniform_points/README.md) | 7 | Uniform datasets, n = 10k through 10 million. |
+| [2D_ESA_geographical](../../campaigns/2D_ESA_geographical/README.md) | 28 | Seven original POI/query pairs, each at four radii. |
 
 These 50 instances use their complete original query lists and the common integer-grid conversion. Input size varies by dataset; small is a theater name, not a size guarantee. Use GeographyLarge in the static theater for the 1–5 million POI extension.
 

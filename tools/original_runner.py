@@ -17,11 +17,12 @@ FOREIGN = {'ann_fr':'ann','esa_nanoflann':'nano','cgal_kd':'cgal','pargeo':'parg
 from additional_competitors import BACKENDS
 FOREIGN.update(BACKENDS)
 FOREIGN.update({name: 'reporting' for name in REPORTING})
+FOREIGN.update({name: 'boost' for name in ('boost_lin','boost_quad','boost_star')})
 TWO_D = RUST | PYTHON | REPORTING | UNSUPPORTED | {'ann_fr','esa_nanoflann','pargeo','pam','cgal_kd'}
 POSTGRES = {'postgres_zrange'}
 TWO_D |= set(BACKENDS) | POSTGRES
 
-def dependency_files(algorithm):
+def _base_dependency_files(algorithm):
     if algorithm in POSTGRES:
         import importlib.util
         path=ROOT/'src/runner/dimensional/postgres_check.py'
@@ -35,6 +36,14 @@ def dependency_files(algorithm):
     if algorithm in PYTHON:return [ROOT/'src/runner/dimensional/python_check.py']
     if algorithm in FOREIGN:return [ROOT/'build/dimensional'/('check_'+FOREIGN[algorithm])]
     return []
+
+def dependency_files(algorithm):
+    from runner_dimensions import extension_dimensions, extension_backend
+    extensions = [ROOT/'build/runner-extensions/bin'/
+                  (extension_backend(algorithm)+'-d'+str(d))
+                  for d in extension_dimensions(algorithm)]
+    return _base_dependency_files(algorithm) + [p for p in extensions if p.is_file()]
+
 
 def main():
     dimensional = sys.argv[1] == '--dimensional'
@@ -71,6 +80,12 @@ def main():
             command = [sys.executable, str(ROOT/'src/runner/dimensional/python_check.py')]
         else:
             command = [str(ROOT/'build/dimensional'/('check_'+FOREIGN[algorithm]))]
+        from runner_dimensions import extension_dimensions, extension_backend
+        with path.open('rb') as source:
+            dimension = struct.unpack('<I', source.read(4))[0]
+        if (dimensional or algorithm in ('esa_kiddo','esa_nabo')) and dimension in extension_dimensions(algorithm):
+            command = [str(ROOT/'build/runner-extensions/bin'/
+                           (extension_backend(algorithm)+'-d'+str(dimension)))]
         result = subprocess.run([*command, str(path), algorithm, *(['--bench'] if bench else [])], text=True, capture_output=True)
         if destination and result.stdout.strip():
             try:

@@ -6,7 +6,7 @@ from pathlib import Path
 import struct
 import time
 import numpy as np
-from campaign_paths import campaign_directory
+from campaign_paths import campaign_directory, generation_file
 from algorithm_labels import metadata
 from prepare import points,query_modes,calibrated_queries,fixed_radius_queries
 from workloads import MAX, sha
@@ -20,7 +20,7 @@ def save(path, value):
     temporary.replace(path)
 
 def prepare(name, destination, smoke):
-    definition = campaign_directory(ROOT, name)/'campaign.json'
+    definition = generation_file(ROOT, name)
     spec = json.loads(definition.read_text(encoding='utf-8-sig'))
     d = spec['dimension']
     if d != 3 or spec['input_format'] != 'ddim-u32':
