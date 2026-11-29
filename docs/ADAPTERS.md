@@ -37,7 +37,6 @@ Local adapter corrections from the audit are recorded below; upstream limitation
 | Machine ID | Display name | Provenance |
 |---|---|---|
 | `Morton` | Morton | local implementation |
-| `MortonSIMD` | MortonSIMD | local implementation |
 | `Morton3D` | Morton3D | local implementation |
 | `morton_d_dim` | MortonDDim | local implementation |
 | `naive` | Brute force | local implementation |

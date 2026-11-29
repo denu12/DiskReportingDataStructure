@@ -42,7 +42,7 @@ handling. The [repository audit](docs/REPOSITORY-AUDIT-2026-11-22.md) records th
 
 ## Checked-in algorithm rosters
 
-The checked-in 2D roster has 50 entries and the 3D roster has 41, including controls and
+The checked-in 2D roster has 49 entries and the 3D roster has 40, including controls and
 entries with explicit unsupported outcomes. All implementations are listed below; native-output policy is described in
 [the original-API campaign](docs/ORIGINAL-CAMPAIGN.md).
 The October additions, their output types and validation limitations are listed
@@ -70,10 +70,8 @@ only in the build environment were read from Archie's pinned dependency caches.
 | Implementation | Source | Language | Lines of code | What it reports |
 |---|---|---|---:|---|
 | Morton (2D) | [This repository](src/morton/2d/morton.cc) | C++ | 159 | Integer points |
-| Morton (simd, 2D) | [This repository](src/morton/2d/mortonSIMD.cc) | C++ | 259 | Integer points |
 | Morton (plus, 2D) | [Local C++ implementation of ESA MortonPlus](src/morton/2d/mortonplus.hpp) | C++ | 294 | Integer points |
 | Morton (3D) | [This repository](src/morton/3d/morton3D.cc) | C++ | 94 | Integer points |
-| Morton (simd, 3D) | [This repository](src/morton/3d/mortonSIMD3D.hpp) | C++ | 269 | Integer points |
 | Morton (plus, 3D) | [Local C++ implementation of ESA MortonPlus](src/morton/3d/mortonplus3d.hpp) | C++ | 271 | Integer points |
 | Morton (d-dimensional) | [This repository](src/morton/d_dim/morton_d_dim.cc) | C++ | 324 | Integer points |
 | Morton (plus, d-dimensional) | [Local C++ implementation of ESA MortonPlus](src/morton/d_dim/mortonplus_d_dim.hpp) | C++ | 348 | Integer points |
@@ -130,10 +128,10 @@ completed `MortonAutoSIMD` campaign to the new Morton name. Older `Morton`
 measurements describe the previous scalar version and must not be mixed with it.
 
 Three-dimensional and d-dimensional defaults also include the external competitors
-listed in their campaign definitions. The 3D roster contains compiler-vectorized Morton, explicit AVX-512 Morton
-(simd), and AVX-512 Morton (plus). The adapted no-SIMD SPRK configuration is
+listed in their campaign definitions. The 3D roster contains compiler-vectorized Morton
+and AVX-512 Morton (plus). The adapted no-SIMD SPRK configuration is
 currently a 2D implementation. Dynamic
-defaults retain the three Boost variants. Completed campaigns remain unchanged.
+defaults retain the three Boost variants. Retained observations keep their original campaign versions.
 Original SPRK reports IDs with relaxed floating-point membership; adapted SPRK
 reports exact integer coordinates. Both contracts remain explicit in reports.
 
@@ -172,10 +170,10 @@ An experiment **theater** contains campaigns. A **campaign** studies a related q
 | [d-dim](theaters/d-dim/README.md) | Four imported families, restricted to dimensions above two | 279 |
 | [dynamic](theaters/dynamic/README.md) | 2D insertions, deletions and disk queries | 90 |
 
-Default rosters contain 50 2D configurations, 41 static 3D configurations,
+Default rosters contain 49 2D configurations, 40 static 3D configurations,
 up to 40 higher-dimensional configurations (subject to supported dimensions), and three
 dynamic Boost configurations. These totals include controls and unsupported entries.
-Static 3D includes Morton, Morton (simd) and Morton (plus).
+Static 3D includes Morton and Morton (plus).
 See [competitor rosters](docs/COMPETITORS.md) and the
 [3D upgrade evidence](docs/MORTON-3D-UPGRADE.md).
 
@@ -287,10 +285,13 @@ An experimental standalone d-dimensional Plus header is available at
 Morton license text is supplied in `src/morton/LICENSE` rather than embedded
 in the implementation files.
 
-The current 2D Morton (plus), Morton (simd), and Morton (blocks+simd) require AVX512F/BMI2.
+The current 2D Morton (plus) requires AVX512F/BMI2.
 See [the optimization study](docs/MORTONPLUS-AVX512.md) for measured gains and
 validation; historical PDF results retain their frozen implementation versions.
 
 The minimally adapted Chan, STANN and Multidimensional PGM entries are documented
 in [reporting adaptations](docs/REPORTING-ADAPTATIONS.md). Earlier original-only
 measurements remain unchanged; new adapters require fresh runs.
+
+MortonSIMD and its variants were removed from source, campaign rosters and stored
+results on 29 November 2026. Morton and MortonPlus remain available.

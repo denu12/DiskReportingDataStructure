@@ -39,3 +39,8 @@ python tools/export_measurements.py --source current=results --source historical
 ```
 
 The exporter reads sources without modifying them and excludes inputs, build workspaces and binaries. Files are captured over an interval; this is not an atomic snapshot of a live campaign. Check the capture timestamps and each phase status before treating a run as complete. Do not mix runs with different source revisions, contracts or workload definitions into an unlabeled aggregate.
+
+MortonSIMD and its 2D/3D and blocks+SIMD variants were removed from all published
+observations on 29 November 2026. Morton and MortonPlus remain. The exporter
+filters this retired family from future captures. Earlier aggregate capture
+counts are historical; use the updated index and verification for retained data.

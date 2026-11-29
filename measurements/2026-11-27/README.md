@@ -1,5 +1,7 @@
 # Disk results captured on 27 November 2026
 
+Retained after the 29 November family removal: **50 files in 15 bundles**. The updated index and verification describe these filtered contents; capture-time totals below are historical.
+
 This incremental snapshot contains **50 result/metadata files in 15 bundles**
 (2.73 MB compressed), with **41,637 recorded job rows** and
 **28,469 successful final repetitions**. These are observations,

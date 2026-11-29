@@ -1,5 +1,7 @@
 # Disk results captured on 29 November 2026
 
+Retained after the 29 November family removal: **10 files in 1 bundles**. The updated index and verification describe these filtered contents; capture-time totals below are historical.
+
 This incremental snapshot records **2,662 of 2,847 timeout-follow-up attempts**:
 
 - **536 successful**

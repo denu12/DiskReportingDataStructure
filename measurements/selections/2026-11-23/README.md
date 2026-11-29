@@ -1,7 +1,7 @@
 # Selected current disk results, 23 November 2026
 
-`disk-2d.json.gz` contains the explicit reviewed 2D selection: 17,250 supported
-algorithm/workload pairs, with 16,566 complete three-repeat measurements and
+`disk-2d.json.gz` contains the explicit reviewed 2D selection: 16,905 supported
+algorithm/workload pairs, with 16,221 complete three-repeat measurements and
 684 terminal timeout outcomes. It includes the completed newer native-output
 2D measurements that were not yet present in the 22 November capture. Each
 case retains its selected run, version, contracts, correctness admission and

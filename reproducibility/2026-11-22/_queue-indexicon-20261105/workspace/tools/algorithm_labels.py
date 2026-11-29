@@ -1,7 +1,6 @@
 """Canonical publication labels; machine IDs remain stable for provenance."""
 LABELS = {
- 'Morton': 'Morton', 'MortonSIMD': 'Morton (simd)', 'MortonPlusCPP': 'Morton (plus)', 'MortonPlus3D': 'Morton (plus)', 'Morton3D': 'Morton', 'MortonSIMD3D': 'Morton (simd)',
- 'MortonPlusDDim': 'Morton (plus, d-dimensional)', 'morton_d_dim': 'MortonDDim', 'naive': 'Brute force', 'brute_force': 'Brute force',
+ 'Morton': 'Morton', 'MortonPlusCPP': 'Morton (plus)', 'MortonPlus3D': 'Morton (plus)', 'Morton3D': 'Morton', 'MortonPlusDDim': 'Morton (plus, d-dimensional)', 'morton_d_dim': 'MortonDDim', 'naive': 'Brute force', 'brute_force': 'Brute force',
  'boost_lin': 'Boost linear', 'boost_quad': 'Boost quadratic', 'boost_star': 'Boost R-star',
  'cgal_rt': 'CGAL range tree', 'cgal_kd': 'CGAL k-d tree',
  'thst_quad': 'THST quadtree', 'thst_rtree': 'THST R-tree',
@@ -23,7 +22,7 @@ LABELS = {
 from additional_competitors import LABELS as ADDITIONAL_LABELS, metadata as additional_metadata
 LABELS.update(ADDITIONAL_LABELS)
 LABELS['postgres_zrange']='PostgreSQL Z-range refinement'
-LOCAL = {'Morton','MortonSIMD','MortonSIMD3D','Morton3D','morton_d_dim','naive','brute_force'}
+LOCAL = {'Morton','Morton3D','morton_d_dim','naive','brute_force'}
 REIMPLEMENTED = {'chan_sss','chan_sss_ddim_MANUALLY_ADAPTED','chan_sss_dyn_ADAPTED_DYNAMIC'}
 MODIFIED = {'pargeo','stann_fr','stann_fr_ddim_MANUALLY_ADAPTED',
             'esa_sprk_RUST_EXACT','esa_kiddo','esa_grid','esa_neighbourhood'}

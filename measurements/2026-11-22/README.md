@@ -1,5 +1,7 @@
 # Measurements captured on 22 November 2026
 
+Retained after the 29 November family removal: **726,539 files in 350 bundles**. The updated index and verification describe these filtered contents; capture-time totals below are historical.
+
 Updated on 27 November after campaign-scoped cleanup: **756,591 retained files
 in 352 bundles (81.65 MB compressed)**. Phase-state rows: 245,169. The historical capture description below records the original capture.
 Superseded observations were removed only for exact campaign/algorithm/case

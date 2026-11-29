@@ -16,12 +16,8 @@
   "Morton3D": {
     "implementation": "readable compiler-vectorized 3D Morton",
     "version": "2026-10-15",
-    "warning": "Earlier Morton3D measurements are the handwritten AVX2 predecessor of current MortonSIMD3D; do not pool old and new series.",
+    "warning": "Earlier Morton3D measurements use the retired handwritten AVX2 implementation; do not pool old and new series.",
     "previous_source_removed": "archive/2026-10-15-morton-3d/morton3D.cc"
-  },
-  "MortonSIMD3D": {
-    "implementation": "AVX-512 rank search, filtering and compacted xyz output",
-    "version": "2026-10-15"
   },
   "MortonPlus3D": {
     "implementation": "AVX-512 rank/filter/output; 512-point split cutoff",

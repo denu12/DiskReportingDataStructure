@@ -3,7 +3,7 @@ import hashlib
 import struct
 import numpy as np
 
-STATIC = ['Morton','MortonSIMD','MortonPlusCPP',
+STATIC = ['Morton','MortonPlusCPP',
  'boost_lin','boost_quad','boost_star','cgal_rt','cgal_kd','thst_quad','thst_rtree',
  'pargeo','pam','pkd','naive','chan_sss','ann_fr','stann_fr','esa_sprk_RUST_EXACT','esa_sprk_RUST_EXACT_NOSIMD'] + ['esa_'+n for n in
  ['sprk_CHEATING_IDS_ONLY','kiddo','nabo','neighbourhood','vptree','orthtree','grid','sklearn_kd','sklearn_ball','snn','nanoflann']]
@@ -18,7 +18,7 @@ DIMENSIONAL_EXTERNAL = [
  'esa_nabo', 'esa_neighbourhood', 'esa_vptree', 'esa_orthtree', 'esa_grid',
  'esa_sklearn_kd', 'esa_sklearn_ball', 'esa_snn', 'esa_snn_rust',
  'esa_nanoflann', 'cgal_kd', 'brute_force']
-STATIC_3D = ['Morton3D','MortonSIMD3D','MortonPlus3D','esa_sprk_CHEATING_IDS_ONLY',
+STATIC_3D = ['Morton3D','MortonPlus3D','esa_sprk_CHEATING_IDS_ONLY',
              'esa_sprk_RUST_EXACT_3D'] + DIMENSIONAL_EXTERNAL
 from additional_competitors import BACKENDS as ADDITIONAL_BACKENDS
 from indexicon_competitors import VARIANTS as INDEXICON, supported as indexicon_supported

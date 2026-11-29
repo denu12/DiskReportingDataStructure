@@ -36,6 +36,8 @@ DYNAMIC_DIMENSION = {'ann_fr', 'cgal_kd', 'esa_nanoflann', 'esa_sklearn_kd',
 
 
 def supported(algorithm, case, format2d):
+    from retire_algorithm_data import retired
+    if retired(algorithm):return False
     if algorithm == 'esa_sprk_RUST_EXACT_DDIM':
         return not format2d and case['dimension'] in set(range(3,17)) | {32,34,96,100,128,784,960}
     if algorithm == 'pam': return format2d or case['dimension']==2
@@ -47,10 +49,10 @@ def supported(algorithm, case, format2d):
     if algorithm in {'chan_sss','chan_sss_ddim_MANUALLY_ADAPTED'}: return True
     if algorithm in {'stann_fr','stann_fr_ddim_MANUALLY_ADAPTED'}: return format2d or case['dimension'] in COMPILED_DIMS | {34,96,100,128,784,960}
     if algorithm == 'esa_sprk_CHEATING_IDS_ONLY': return format2d or case['dimension'] in COMPILED_DIMS
-    if algorithm in {'Morton','MortonSIMD','MortonPlusCPP','esa_sprk_RUST_EXACT','esa_sprk_RUST_EXACT_NOSIMD'}: return format2d
+    if algorithm in {'Morton','MortonPlusCPP','esa_sprk_RUST_EXACT','esa_sprk_RUST_EXACT_NOSIMD'}: return format2d
     if algorithm in {'MortonPlus3D','esa_sprk_RUST_EXACT_3D'}: return not format2d and case['dimension']==3
     if algorithm == 'MortonPlusDDim': return not format2d and 1 <= case['dimension'] <= 16
-    if algorithm in {'Morton3D','MortonSIMD3D'}: return not format2d and case['dimension'] == 3
+    if algorithm in {'Morton3D'}: return not format2d and case['dimension'] == 3
     if algorithm == 'morton_d_dim': return not format2d and 1 <= case['dimension'] <= 16
     return format2d or algorithm in DYNAMIC_DIMENSION or case['dimension'] in COMPILED_DIMS
 

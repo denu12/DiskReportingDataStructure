@@ -3,7 +3,7 @@ import hashlib
 import struct
 import numpy as np
 
-STATIC = ['Morton','MortonSIMD','MortonPlusCPP','MortonSplit','MortonTable','MortonBlocks','MortonLookupSplit', 'MortonBlocksSIMD',
+STATIC = ['Morton','MortonPlusCPP','MortonSplit','MortonTable','MortonBlocks','MortonLookupSplit', 'MortonBlocksSIMD',
  'boost_lin','boost_quad','boost_star','cgal_rt','cgal_kd','thst_quad','thst_rtree',
  'pargeo','pam','pkd','naive','chan_sss','ann_fr','stann_fr','esa_sprk_RUST_EXACT'] + ['esa_'+n for n in
  ['sprk_CHEATING_IDS_ONLY','kiddo','nabo','neighbourhood','vptree','orthtree','grid','sklearn_kd','sklearn_ball','snn','nanoflann']]
