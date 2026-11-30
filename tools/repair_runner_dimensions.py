@@ -160,6 +160,7 @@ def cpp_command(args, unit, backend, output):
         dep = args.project/'results/_queue-indexicon-20261105/workspace'
         if not dep.is_dir():dep=args.project
     third = dep/'src/third_party'
+    restored = getattr(args,'queue',args.project/'build/runner-extensions')/'dependencies'
     base = ['g++','-std=c++20','-O3','-march=native','-DNDEBUG','-ftemplate-depth=4096']
     if backend == 'boost':
         base += ['-DBACKEND_BOOST']
@@ -179,7 +180,8 @@ def cpp_command(args, unit, backend, output):
         base += ['-DBACKEND_PARGEO','-DPARLAY_SEQUENTIAL','-mcx16','-I'+str(include)]
     elif backend == 'pgm_multidimensional':
         # Use already prepared PGM headers, including the disclosed iterator fix.
-        candidates = [dep/'build/pgm-reporting/include', args.project/'build/pgm-reporting/include',
+        candidates = [restored/'pgm/build/pgm-reporting/include',
+                      dep/'build/pgm-reporting/include', args.project/'build/pgm-reporting/include',
                       args.project/'results/_queue-disk-adapters-parity-20261115/pgm-reporting/include']
         include = next((p for p in candidates if (p/'pgm/pgm_index_variants.hpp').is_file()), None)
         if include is None:
@@ -192,8 +194,15 @@ def cpp_command(args, unit, backend, output):
         base += ['-DBACKEND_ADDITIONAL','-DADDITIONAL_PGM','-mbmi2','-I'+str(include)]
     elif backend == 'psi_orth':
         base += ['-DBACKEND_ADDITIONAL','-DADDITIONAL_PSI','-DPARLAY_SEQUENTIAL','-mcx16']
-        base += ['-I'+str(third/'space-tree-lib'/p) for p in
-                 ('include','include/parlaylib/include','include/libmorton/include')]
+        candidates = [restored/'space-tree-lib/include', third/'space-tree-lib/include',
+                      args.project/'src/third_party/space-tree-lib/include']
+        include = next((p for p in candidates if (p/'psi/kd_tree.h').is_file()
+                        and (p/'parlaylib/include/parlay/primitives.h').is_file()
+                        and (p/'libmorton/include/libmorton/morton.h').is_file()), None)
+        if include is None:
+            raise FileNotFoundError('Complete pinned PSI, Parlay and libmorton headers are required')
+        base += ['-I'+str(include/p) for p in
+                 ('','parlaylib/include','libmorton/include')]
     else:
         raise ValueError(backend)
     return base + [str(unit/'foreign_check.cpp'),'-o',str(output)]
@@ -245,19 +254,35 @@ def execute(args, plan):
         env=dict(os.environ,RUSTUP_TOOLCHAIN='stable',RUSTFLAGS='-C target-cpu=native',
                  CARGO_HOME=str(tools/'cargo'),RUSTUP_HOME=str(tools/'rustup'))
         env['PATH']=str(tools/'cargo/bin')+':'+env.get('PATH','')
+        compiler_tmp=q/'compiler-tmp'
+        compiler_tmp.mkdir(exist_ok=True)
+        env['TMPDIR']=str(compiler_tmp.resolve())
         (q/'bin').mkdir(exist_ok=True)
         builds={}
         diagnostics={}
+        resume_path=q/'resume-builds.json'
+        reusable=json.loads(resume_path.read_text()) if resume_path.exists() else {}
         for item in plan['units']:
             backend,d=item['backend'],item['dimension'];name=backend+'-d'+str(d)
             unit=q/'drivers'/name;binary=q/'bin'/name
             status('building_isolated_dispatch',unit=name,completed=len(builds),total=len(plan['units']))
+            if backend=='psi_orth' and d>8:
+                builds[name]=dict(status='unsupported_dimension',
+                    detail='PSI orthant-tree default configuration supports dimensions 2 through 8; no constructor override permitted')
+                save(q/'build-status.json',builds)
+                continue
             try:
+                cached=reusable.get(name,{})
+                if cached.get('status')=='success' and binary.is_file() and sha(binary)==cached.get('sha256'):
+                    builds[name]=dict(cached,reused_verified_binary=True)
+                    if getattr(args,'validate_binary',None):args.validate_binary(binary,backend,d,m)
+                    save(q/'build-status.json',builds)
+                    continue
                 if backend in RUST:
                     cmd=[str(tools/'cargo/bin/cargo'),'build','--release','--locked','--offline',
                          '--manifest-path',str(unit/'Cargo.toml'),'--target-dir',str(q/'target'),'-j','1']
                 else:cmd=cpp_command(args,unit,backend,binary)
-                save(unit/'build-command.json',dict(command=cmd))
+                save(unit/'build-command.json',dict(command=cmd,compiler_tmp=env['TMPDIR']))
                 with (unit/'build.log').open('a') as log:
                     m.CHILD=subprocess.Popen(cmd,env=env,stdout=log,stderr=subprocess.STDOUT,
                                              start_new_session=True,preexec_fn=m.limits)
@@ -299,7 +324,7 @@ def execute(args, plan):
                 status('final',completed=len(rows),total_jobs=plan['scheduled_final_runs'],
                        algorithm=pair['algorithm'],case=pair['case'],repetition=repetition)
                 if builds[name]['status']!='success':
-                    result=dict(status='build_failed',detail=builds[name]['detail'],wall_seconds=0)
+                    result=dict(status=builds[name]['status'],detail=builds[name]['detail'],wall_seconds=0)
                 else:
                     try:result=m.run_job([str(q/'bin'/name),pair['path'],pair['algorithm'],'--bench'],180)
                     except OSError as exc:result=dict(status='error',detail=repr(exc),wall_seconds=0)

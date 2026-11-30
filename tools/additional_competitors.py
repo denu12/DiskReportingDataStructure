@@ -35,5 +35,5 @@ def supported(name, dimension):
     if name.startswith('lsi_'): return dimension >= 2
     if name == 'phtree': return dimension in COMPILED_DIMS and dimension < 64
     if name == 'psi_kd': return dimension in COMPILED_DIMS and dimension < 256
-    if name == 'psi_orth': return dimension in COMPILED_DIMS and dimension < 31
+    if name == 'psi_orth': return dimension in COMPILED_DIMS and dimension <= 8
     return dimension in (2,3)

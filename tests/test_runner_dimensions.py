@@ -35,7 +35,7 @@ class DimensionExtensions(unittest.TestCase):
     def test_native_integer_encoding_boundaries(self):
         self.assertEqual(extension_dimensions('esa_orthtree'),(34,))
         self.assertEqual(extension_dimensions('pgm_multidimensional'),(34,))
-        self.assertEqual(extension_dimensions('psi_orth'),tuple(range(9,17)))
+        self.assertEqual(extension_dimensions('psi_orth'),())
         self.assertIn(960,extension_dimensions('esa_grid'))
         self.assertIn(960,extension_dimensions('esa_snn_rust'))
 
@@ -62,7 +62,13 @@ class DimensionExtensions(unittest.TestCase):
             if backend not in ('boost','pargeo'):
                 self.assertEqual(header[:header.index('#if !defined(ADDITIONAL_SPATIALINDEX)')],
                                  hpp[:hpp.rindex('Query create(')])
-            self.assertIn('<'+str(dimension)+'>',cpp if backend in ('boost','pargeo') else hpp)
+            self.assertRegex(cpp if backend in ('boost','pargeo') else hpp,'<'+str(dimension)+'[,>]')
+
+    def test_psi_default_dimension_limit(self):
+        from additional_competitors import supported
+        self.assertTrue(supported('psi_orth',8))
+        self.assertFalse(supported('psi_orth',9))
+        self.assertFalse(supported('psi_orth',16))
 
 
 if __name__=='__main__':unittest.main()

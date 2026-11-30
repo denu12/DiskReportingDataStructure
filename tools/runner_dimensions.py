@@ -21,8 +21,8 @@ def extension_dimensions(algorithm):
         # Its native Morton encoding needs at least one of 64 bits per axis.
         return (34,)
     if algorithm == 'psi_orth':
-        # Native `1 << D` uses signed int, in addition to exponential storage.
-        return tuple(d for d in PREPARED_DIMS if 8 < d < 31)
+        # Its native default skeleton-height lookup ends at D=8.
+        return ()
     return ()
 
 

@@ -9672,8 +9672,9 @@
   "implementation_limits": {
     "esa_orthtree": "D < 64: unchanged usize orthant bit mask; storage is exponential",
     "pgm_multidimensional": "D < 64: existing 64-bit Morton/coarse-cell encoding",
-    "psi_orth": "D < 31: unchanged signed-int 1 << D; storage is exponential"
+    "psi_orth": "Native default constructor supports D <= 8; higher dimensions are unsupported, without constructor overrides"
   },
   "nabo_replaced_by": "_queue-nabo-reporting-20261129",
-  "kiddo_replaced_by": "_queue-kiddo-f64-20261129"
+  "kiddo_replaced_by": "_queue-kiddo-f64-20261129",
+  "unsupported_default_policy": "Record unsupported_dimension; do not compile or time a non-default constructor"
 }

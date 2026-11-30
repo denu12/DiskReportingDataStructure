@@ -122,10 +122,16 @@ the 3D and dimensional rosters. Original SPRK has its separate dispatch repair.
 These are supported build targets, not claims that measurements have completed.
 
 Implementation restrictions remain: Rust Orthtree shifts a 64-bit `usize` by
-the dimension; PGM uses a 64-bit Morton encoding; PSI P-Orth uses signed-int
-`1 << dimension`. The extensions therefore attempt prepared dimensions below
-64, 64 and 31 respectively. Grid and both orthant trees can still exhaust
+the dimension; PGM uses a 64-bit Morton encoding. Their extensions attempt
+prepared dimensions below 64. PSI P-Orth's native default skeleton-height
+lookup ends at 8D. Grid and both orthant trees can still exhaust
 memory because of their native layouts. No storage redesign is applied.
+
+PSI's default orthant-tree skeleton-height lookup covers only dimensions 2–8.
+All higher-dimensional PSI orthant-tree cases are recorded as
+`unsupported_dimension`, without compiling, timing or overriding constructor
+parameters. Attempts made with a non-default constructor during build diagnosis
+are excluded from final measurements and retained only in maintenance records.
 
 The benchmark-host repair plan in `config/runner-dimensions-repair-20261129.json`
 schedules three independent 180-second final attempts per new pair. It waits
@@ -134,6 +140,21 @@ measurement. Incorrect fixture outputs are retained as diagnostics and do not
 suppress timings; timeouts do not suppress repetitions; an individual build or
 run failure does not stop other cases. Missing or failed runs are not wins or
 losses in a head-to-head comparison: compare measurements on shared instances.
+
+Compilers use a `compiler-tmp/` directory on the queue's filesystem instead of
+the shared `/tmp` filesystem. Restored pinned dependencies can live under
+`dependencies/pgm/build/pgm-reporting/include` and
+`dependencies/space-tree-lib/include` inside the queue. The PSI tree must include
+its Parlay and libmorton headers. Restoring these headers changes no library
+searches, query loops, workload inputs or compiler optimisation flags.
+
+After repairing a build environment, retain failed-build records in a separate
+maintenance archive and return those zero-timing attempts to the queue. Preserve
+completed timings, timeouts and runtime failures. An interrupted attempt without
+a recorded result is retried. An optional `resume-builds.json` maps build-unit
+names to previously successful `build-status.json` entries; a cached executable
+is reused only when its SHA-256 matches, after the frozen driver source checks.
+This avoids repeating successful builds while repairing failed ones.
 
 ## Docker
 

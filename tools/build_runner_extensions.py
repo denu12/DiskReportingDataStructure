@@ -51,6 +51,8 @@ def main():
                 (unit/'foreign_check.cpp').write_text(cpp);(unit/'additional_indexes.h').write_text(hpp)
                 cmd=cpp_command(args,unit,backend,binary)
             env=dict(os.environ,RUSTFLAGS=os.environ.get('RUSTFLAGS','-C target-cpu=native'))
+            compiler_tmp=stage/'compiler-tmp';compiler_tmp.mkdir(exist_ok=True)
+            env['TMPDIR']=str(compiler_tmp.resolve())
             with (unit/'build.log').open('w') as log:
                 subprocess.run(cmd,env=env,stdout=log,stderr=subprocess.STDOUT,check=True)
             if backend.startswith('esa_'):
