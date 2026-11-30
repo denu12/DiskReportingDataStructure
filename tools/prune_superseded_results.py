@@ -10,8 +10,12 @@ from pathlib import Path
 import re
 import shutil
 import time
+from measurement_bundles import read_bundle
 
-RANKS = [('_queue-disk-remaining-',200),('_queue-disk-version-repair-',190),('_queue-snn-higherdim-recovery-',180),
+RANKS = [('_queue-kiddo-f64-',300),('_queue-nabo-reporting-',300),
+ ('_queue-sprk-original-highdim-',280),('_queue-runner-dimensions-',270),
+ ('_queue-timeout-repeats-',10),
+ ('_queue-disk-remaining-',200),('_queue-disk-version-repair-',190),('_queue-snn-higherdim-recovery-',180),
  ('_queue-higherdim-missing-indexicon-',170),('_queue-measure-inexact-',160),
  ('_queue-ph-psi-',150),('_queue-disk-adapters-parity-',140),('_queue-disk-adapters-2d-',130),
  ('indexicon-l2-',120),('coverage-completion-',90),('original-all-',60),
@@ -55,7 +59,9 @@ def obsolete(row,campaign,run,selected):
     algorithm=row.get('algorithm')
     if GEOMETRY=='square':algorithm={'pgm_multidimensional':'pgm'}.get(algorithm,algorithm)
     newer=selected.get((row.get('campaign',campaign),algorithm,row.get('case')))
-    return newer and 0<rank(run)<rank(newer) and row.get('geometry',GEOMETRY)==GEOMETRY
+    effective_run=row.get('source_run') or run
+    return (newer and 0<rank(effective_run)<rank(newer)
+            and row.get('geometry',GEOMETRY)==GEOMETRY and row.get('repo',GEOMETRY)==GEOMETRY)
 
 
 def filter_content(content,campaign,run,selected,path):
@@ -129,11 +135,12 @@ def live(base,selected,apply):
 
 def snapshot(base,selected,apply):
     index=json.loads((base/'index.json').read_text());stats=Counter();phases=[]
+    campaigns={key[0] for key in selected}
     # Case labels can be reused in different dimensions. Only exact campaign,
     # algorithm and case identities authorize deleting an older observation.
     for bundle in index['bundles']:
         path=base/bundle['path']
-        with gzip.open(path,'rt') as f:records=[json.loads(line) for line in f]
+        records=[json.loads(line) for line in read_bundle(base,bundle).decode('utf-8').splitlines() if line.strip()]
         drops=set();changed=False
         for record in records:
             parts=Path(record['path']).parts
@@ -141,6 +148,7 @@ def snapshot(base,selected,apply):
             campaign,run=parts[:2]
             if campaign.startswith(('_queue-','square-full-','square-rectangle-followup-')):
                 run=campaign;campaign=parts[1]
+            campaign=next((part for part in parts if part in campaigns),campaign)
             if not rank(run):
                 if bundle['path'].split('/')[0] not in ('historical','earlier-export','archived-validation'):continue
                 run='archived-export-20261001'
@@ -171,11 +179,15 @@ def snapshot(base,selected,apply):
                 with temporary.open('wb') as raw,gzip.GzipFile(filename='',mode='wb',fileobj=raw,mtime=0,compresslevel=6) as out:
                     for record in kept:out.write((json.dumps(record,separators=(',',':'),ensure_ascii=False)+'\n').encode())
                 temporary.replace(path)
+                for part in bundle.pop('parts',[]):
+                    oldpart=(base/part['path']).resolve()
+                    assert oldpart.is_relative_to(base.resolve())
+                    oldpart.unlink()
                 bundle.update(sha256=hashlib.sha256(path.read_bytes()).hexdigest(),files=len(kept),source_bytes=sum(r['original_bytes'] for r in kept),compressed_bytes=path.stat().st_size)
     if apply:
         index['phases']=phases;index['total_files']=sum(x['files'] for x in index['bundles']);index['total_phase_rows']=sum(x['rows'] for x in phases)
         index['superseded_results_pruned_unix']=time.time()
-        index.setdefault('notes',[]).append('Superseded disk measurements removed at user request. Edited records have content_sha256 and superseded_rows_deleted; original_sha256 remains the pre-redaction, pre-pruning source identity.')
+        index.setdefault('notes',[]).append(f'Superseded {GEOMETRY} measurements removed at user request. Edited records have content_sha256 and superseded_rows_deleted; original_sha256 remains the pre-redaction, pre-pruning source identity.')
         (base/'index.json').write_text(json.dumps(index,indent=2)+'\n')
     return dict(stats=stats)
 

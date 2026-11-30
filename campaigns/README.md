@@ -50,3 +50,5 @@ Refresh the derived run view after importing result archives with `python tools/
 
 Theater files remain compatibility groups for older commands; they are not an
 additional level in the paper's experimental hierarchy.
+
+The [30 November capture](../measurements/2026-11-30/README.md) updates the run views. Where present, `current_profiles` selects only the declared implementation and labels incomplete or unsupported cases explicitly. Captures of the same repetition are not additional runs.

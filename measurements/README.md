@@ -1,5 +1,7 @@
 # Recorded measurements
 
+- [30 November 2026](2026-11-30/README.md): completed Kiddo f64 and Nabo, original SPRK dispatch repair, completed timeout follow-up and a partial dimension-repair capture.
+
 - [29 November 2026](2026-11-29/README.md): partial timeout-repeat follow-up, with 2,662 attempts captured. This overlaps the same run's earlier capture and does not add independent repetitions.
 
 - [27 November 2026](2026-11-27/README.md): completed repair/follow-up results and a partial capture of the running timeout-repeat campaign. This incremental capture complements the older snapshots.

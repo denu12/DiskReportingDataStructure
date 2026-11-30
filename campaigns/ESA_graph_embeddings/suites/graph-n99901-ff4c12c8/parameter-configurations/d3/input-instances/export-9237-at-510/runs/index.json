@@ -551,6 +551,33 @@
         "record": {
           "status": "timeout",
           "timeout_seconds": 180,
+          "wall_seconds": 180.1041967868805,
+          "repo": "disk",
+          "campaign": "ESA_graph_embeddings",
+          "algorithm": "brute_force",
+          "case": "embedding_result_9237@510_dim-3",
+          "source_run": "coverage-completion-d-dim-20261030",
+          "repetition": 0,
+          "dimension": 3,
+          "input_sha256": "bf298a4a1b0717d820a8a084e5d99d905fbbfa35717952d3172950f358cbe785",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "passed",
+          "phase": "final",
+          "cpu": 1,
+          "workers": 1,
+          "timeout_suppression": false,
+          "finished_unix": 1795973442.2592027
+        },
+        "source": {
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "coverage-completion-d-dim-20261030",
+        "record": {
+          "status": "timeout",
+          "timeout_seconds": 180,
           "wall_seconds": 180.10519367503002,
           "repo": "disk",
           "campaign": "ESA_graph_embeddings",
@@ -569,7 +596,7 @@
           "finished_unix": 1795856597.2595675
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
@@ -596,7 +623,7 @@
           "finished_unix": 1795893060.7920272
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
@@ -1055,191 +1082,227 @@
     ],
     "esa_kiddo": [
       {
-        "source_run": "_queue-disk-version-repair-20261123",
+        "source_run": "_queue-kiddo-f64-20261129",
         "record": {
           "status": "success",
           "queries": 11101,
           "answers": 2292499,
-          "build_seconds": 0.005790116,
-          "query_seconds": 0.021118958,
+          "build_seconds": 0.006620073,
+          "query_seconds": 0.021242359,
           "output_contract": "point_ids_only",
-          "membership_contract": "original_f32_api",
+          "membership_contract": "original_f64_api",
           "returncode": 0,
-          "wall_seconds": 0.1710481639020145,
-          "adapter_version": "disk-native-repair-20261123",
+          "wall_seconds": 0.1729155546054244,
+          "repo": "disk",
           "campaign": "ESA_graph_embeddings",
           "case": "embedding_result_9237@510_dim-3",
           "algorithm": "esa_kiddo",
           "dimension": 3,
+          "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_9237@510_dim-3.bin",
+          "input_sha256": "bf298a4a1b0717d820a8a084e5d99d905fbbfa35717952d3172950f358cbe785",
+          "n": 99901,
+          "input_format": "ddim-u32",
           "phase": "final",
           "repetition": 0,
+          "source_run": "_queue-kiddo-f64-20261129",
+          "adapter_version": "kiddo-f64-20261129",
           "cpu": 1,
           "workers": 1,
-          "input_sha256": "bf298a4a1b0717d820a8a084e5d99d905fbbfa35717952d3172950f358cbe785",
-          "measure_failed_correctness": true,
-          "correctness_admission": "success",
-          "finished_unix": 1795468358.5937366
+          "finished_unix": 1795975104.8039038,
+          "timeout_suppression": false,
+          "binary_sha256": "7597023d3a23ba8064447ec7c065ec769626833bc785209bea83b77281da2865",
+          "correctness_admission": "success"
         },
         "source": {
-          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
-          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
+          "path": "_queue-kiddo-f64-20261129/jobs.jsonl"
         }
       },
       {
-        "source_run": "_queue-disk-version-repair-20261123",
+        "source_run": "_queue-kiddo-f64-20261129",
         "record": {
           "status": "success",
           "queries": 11101,
           "answers": 2292499,
-          "build_seconds": 0.005587797,
-          "query_seconds": 0.021170915,
+          "build_seconds": 0.006746229,
+          "query_seconds": 0.021219837,
           "output_contract": "point_ids_only",
-          "membership_contract": "original_f32_api",
+          "membership_contract": "original_f64_api",
           "returncode": 0,
-          "wall_seconds": 0.1705986810848117,
-          "adapter_version": "disk-native-repair-20261123",
+          "wall_seconds": 0.17234638798981905,
+          "repo": "disk",
           "campaign": "ESA_graph_embeddings",
           "case": "embedding_result_9237@510_dim-3",
           "algorithm": "esa_kiddo",
           "dimension": 3,
+          "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_9237@510_dim-3.bin",
+          "input_sha256": "bf298a4a1b0717d820a8a084e5d99d905fbbfa35717952d3172950f358cbe785",
+          "n": 99901,
+          "input_format": "ddim-u32",
           "phase": "final",
           "repetition": 1,
+          "source_run": "_queue-kiddo-f64-20261129",
+          "adapter_version": "kiddo-f64-20261129",
           "cpu": 1,
           "workers": 1,
-          "input_sha256": "bf298a4a1b0717d820a8a084e5d99d905fbbfa35717952d3172950f358cbe785",
-          "measure_failed_correctness": true,
-          "correctness_admission": "success",
-          "finished_unix": 1795473040.1189518
+          "finished_unix": 1795983696.0463595,
+          "timeout_suppression": false,
+          "binary_sha256": "7597023d3a23ba8064447ec7c065ec769626833bc785209bea83b77281da2865",
+          "correctness_admission": "success"
         },
         "source": {
-          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
-          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
+          "path": "_queue-kiddo-f64-20261129/jobs.jsonl"
         }
       },
       {
-        "source_run": "_queue-disk-version-repair-20261123",
+        "source_run": "_queue-kiddo-f64-20261129",
         "record": {
           "status": "success",
           "queries": 11101,
           "answers": 2292499,
-          "build_seconds": 0.005569613,
-          "query_seconds": 0.021077119,
+          "build_seconds": 0.006737653,
+          "query_seconds": 0.021195001,
           "output_contract": "point_ids_only",
-          "membership_contract": "original_f32_api",
+          "membership_contract": "original_f64_api",
           "returncode": 0,
-          "wall_seconds": 0.17084175604395568,
-          "adapter_version": "disk-native-repair-20261123",
+          "wall_seconds": 0.17212775722146034,
+          "repo": "disk",
           "campaign": "ESA_graph_embeddings",
           "case": "embedding_result_9237@510_dim-3",
           "algorithm": "esa_kiddo",
           "dimension": 3,
+          "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_9237@510_dim-3.bin",
+          "input_sha256": "bf298a4a1b0717d820a8a084e5d99d905fbbfa35717952d3172950f358cbe785",
+          "n": 99901,
+          "input_format": "ddim-u32",
           "phase": "final",
           "repetition": 2,
+          "source_run": "_queue-kiddo-f64-20261129",
+          "adapter_version": "kiddo-f64-20261129",
           "cpu": 1,
           "workers": 1,
-          "input_sha256": "bf298a4a1b0717d820a8a084e5d99d905fbbfa35717952d3172950f358cbe785",
-          "measure_failed_correctness": true,
-          "correctness_admission": "success",
-          "finished_unix": 1795477642.7653997
+          "finished_unix": 1795992300.2637002,
+          "timeout_suppression": false,
+          "binary_sha256": "7597023d3a23ba8064447ec7c065ec769626833bc785209bea83b77281da2865",
+          "correctness_admission": "success"
         },
         "source": {
-          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
-          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
+          "path": "_queue-kiddo-f64-20261129/jobs.jsonl"
         }
       }
     ],
     "esa_nabo": [
       {
-        "source_run": "_queue-disk-version-repair-20261123",
+        "source_run": "_queue-nabo-reporting-20261129",
         "record": {
           "status": "success",
           "queries": 11101,
-          "answers": 2281289,
-          "build_seconds": 0.016908242,
-          "query_seconds": 0.061681122,
+          "answers": 2292499,
+          "build_seconds": 0.016193523,
+          "query_seconds": 0.061325795,
           "output_contract": "point_ids_only",
           "membership_contract": "original_f32_api",
           "returncode": 0,
-          "wall_seconds": 0.22184480680152774,
-          "adapter_version": "disk-native-repair-20261123",
+          "wall_seconds": 0.22121720016002655,
+          "repo": "disk",
           "campaign": "ESA_graph_embeddings",
           "case": "embedding_result_9237@510_dim-3",
           "algorithm": "esa_nabo",
           "dimension": 3,
+          "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_9237@510_dim-3.bin",
+          "input_sha256": "bf298a4a1b0717d820a8a084e5d99d905fbbfa35717952d3172950f358cbe785",
+          "n": 99901,
+          "input_format": "ddim-u32",
           "phase": "final",
           "repetition": 0,
+          "source_run": "_queue-nabo-reporting-20261129",
+          "adapter_version": "nabo-allow-self-match-20261129",
           "cpu": 1,
           "workers": 1,
-          "input_sha256": "bf298a4a1b0717d820a8a084e5d99d905fbbfa35717952d3172950f358cbe785",
-          "measure_failed_correctness": true,
-          "correctness_admission": "incorrect",
-          "finished_unix": 1795476925.6953757
+          "finished_unix": 1796000866.633086,
+          "timeout_suppression": false,
+          "binary_sha256": "530c0b450fe6c21fc063fb9cad848bcb1599839fb11f349f51caad9119450627",
+          "correctness_admission": "success"
         },
         "source": {
-          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
-          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
+          "path": "_queue-nabo-reporting-20261129/jobs.jsonl"
         }
       },
       {
-        "source_run": "_queue-disk-version-repair-20261123",
+        "source_run": "_queue-nabo-reporting-20261129",
         "record": {
           "status": "success",
           "queries": 11101,
-          "answers": 2281289,
-          "build_seconds": 0.017285019,
-          "query_seconds": 0.061756783,
+          "answers": 2292499,
+          "build_seconds": 0.016291987,
+          "query_seconds": 0.06125314,
           "output_contract": "point_ids_only",
           "membership_contract": "original_f32_api",
           "returncode": 0,
-          "wall_seconds": 0.22314324090257287,
-          "adapter_version": "disk-native-repair-20261123",
+          "wall_seconds": 0.2217726018279791,
+          "repo": "disk",
           "campaign": "ESA_graph_embeddings",
           "case": "embedding_result_9237@510_dim-3",
           "algorithm": "esa_nabo",
           "dimension": 3,
+          "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_9237@510_dim-3.bin",
+          "input_sha256": "bf298a4a1b0717d820a8a084e5d99d905fbbfa35717952d3172950f358cbe785",
+          "n": 99901,
+          "input_format": "ddim-u32",
           "phase": "final",
           "repetition": 1,
+          "source_run": "_queue-nabo-reporting-20261129",
+          "adapter_version": "nabo-allow-self-match-20261129",
           "cpu": 1,
           "workers": 1,
-          "input_sha256": "bf298a4a1b0717d820a8a084e5d99d905fbbfa35717952d3172950f358cbe785",
-          "measure_failed_correctness": true,
-          "correctness_admission": "incorrect",
-          "finished_unix": 1795475898.7665155
+          "finished_unix": 1796009386.5989442,
+          "timeout_suppression": false,
+          "binary_sha256": "530c0b450fe6c21fc063fb9cad848bcb1599839fb11f349f51caad9119450627",
+          "correctness_admission": "success"
         },
         "source": {
-          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
-          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
+          "path": "_queue-nabo-reporting-20261129/jobs.jsonl"
         }
       },
       {
-        "source_run": "_queue-disk-version-repair-20261123",
+        "source_run": "_queue-nabo-reporting-20261129",
         "record": {
           "status": "success",
           "queries": 11101,
-          "answers": 2281289,
-          "build_seconds": 0.016923542,
-          "query_seconds": 0.061638121,
+          "answers": 2292499,
+          "build_seconds": 0.016253345,
+          "query_seconds": 0.061144455,
           "output_contract": "point_ids_only",
           "membership_contract": "original_f32_api",
           "returncode": 0,
-          "wall_seconds": 0.22456671996042132,
-          "adapter_version": "disk-native-repair-20261123",
+          "wall_seconds": 0.22105744993314147,
+          "repo": "disk",
           "campaign": "ESA_graph_embeddings",
           "case": "embedding_result_9237@510_dim-3",
           "algorithm": "esa_nabo",
           "dimension": 3,
+          "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_9237@510_dim-3.bin",
+          "input_sha256": "bf298a4a1b0717d820a8a084e5d99d905fbbfa35717952d3172950f358cbe785",
+          "n": 99901,
+          "input_format": "ddim-u32",
           "phase": "final",
           "repetition": 2,
+          "source_run": "_queue-nabo-reporting-20261129",
+          "adapter_version": "nabo-allow-self-match-20261129",
           "cpu": 1,
           "workers": 1,
-          "input_sha256": "bf298a4a1b0717d820a8a084e5d99d905fbbfa35717952d3172950f358cbe785",
-          "measure_failed_correctness": true,
-          "correctness_admission": "incorrect",
-          "finished_unix": 1795470511.5255935
+          "finished_unix": 1796017905.0306826,
+          "timeout_suppression": false,
+          "binary_sha256": "530c0b450fe6c21fc063fb9cad848bcb1599839fb11f349f51caad9119450627",
+          "correctness_admission": "success"
         },
         "source": {
-          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
-          "path": "_queue-disk-version-repair-20261123/jobs.jsonl"
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
+          "path": "_queue-nabo-reporting-20261129/jobs.jsonl"
         }
       }
     ],
@@ -4586,5 +4649,39 @@
         }
       }
     ]
-  }
+  },
+  "current_profiles": {
+    "esa_kiddo": {
+      "source_run": "_queue-kiddo-f64-20261129",
+      "adapter_version": "kiddo-f64-20261129",
+      "expected_repetitions": 3,
+      "recorded_repetitions": 3,
+      "timed_repetitions": 3,
+      "correctness_admissions": [
+        "success"
+      ],
+      "status": "complete"
+    },
+    "esa_nabo": {
+      "source_run": "_queue-nabo-reporting-20261129",
+      "adapter_version": "nabo-allow-self-match-20261129",
+      "expected_repetitions": 3,
+      "recorded_repetitions": 3,
+      "timed_repetitions": 3,
+      "correctness_admissions": [
+        "success"
+      ],
+      "status": "complete"
+    },
+    "pargeo": {
+      "source_run": "_queue-runner-dimensions-20261129",
+      "adapter_version": "runner-dimensions-20261129",
+      "expected_repetitions": 3,
+      "recorded_repetitions": 0,
+      "timed_repetitions": 0,
+      "correctness_admissions": [],
+      "status": "pending"
+    }
+  },
+  "current_profile_policy": "Use only the declared source_run; older versions are historical. Never backfill pending, timeout or unsupported outcomes."
 }

@@ -4,11 +4,15 @@ Do not fill a failed newer adapter run with timings from an older adapter or
 combine repetitions from different versions. A terminal timeout has no numeric
 score, even when an older version completed that workload.
 
+## Current capture and profiles
+
+[The 30 November capture](../measurements/2026-11-30/README.md) publishes completed Kiddo f64 and corrected Nabo measurements on all 819 disk instances, the completed original-SPRK dimension repair, and the partial runner-dimension repair. [Current profiles](../config/current-result-profiles.json) explicitly name replacement versions, including pending cases; instance run indexes contain `current_profiles` metadata. No fallback to an older adapter is allowed. PSI orthant-tree cases above 8D are unsupported without constructor overrides.
+
 ## Reviewed 2D disk selection
 
 [The 23 November selection index](../config/result-selection-2d-20261123.json)
-lists the frozen run profiles for all 17,250 supported algorithm/workload pairs
-across seven 2D campaigns: 16,566 cases have three final timings and 684 have a
+lists the frozen run profiles, refreshed on 30 November for 690 Kiddo/Nabo pairs, for all 16,905 supported algorithm/workload pairs
+across seven 2D campaigns: 16,221 cases have three final timings and 684 have a
 terminal timeout. The finished replacement adapter/native-output runs are used
 where available; unchanged baselines retain their original versions.
 
@@ -27,7 +31,7 @@ version labels. The IDs-only SPRK diagnostic remains distinct from exact SPRK.
 ## Native Rust dispatch
 
 Build with `python3 tools/build_native_rust.py`. The isolated versioned target
-supports dimensions 2–16 and 32. The entire generic search/reporting function is
+supports dimensions 2–16 and 32. Current Kiddo f64 and corrected Nabo use isolated per-dimension drivers through 960D; see [running](RUNNING.md). The entire generic search/reporting function is
 preserved; only module paths and dimension dispatch change. Source, function
 and binary hashes are recorded, dependencies stay pinned, and Cargo uses one
 build job. Both 2D and dimensional routing use this target without falling back

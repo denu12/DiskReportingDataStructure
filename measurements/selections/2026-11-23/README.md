@@ -27,3 +27,5 @@ At the user's request, superseded older observations were removed from the
 current 22 November snapshot as replacements became available. Git history
 retains earlier commits; no history rewrite was performed. Raw states and
 per-job records overlap, so record counts are not independent experiments.
+
+Refreshed on **30 November 2026**: the 690 planar Kiddo/Nabo pairs now use the completed f64/corrected-match runs. Their published and original-source row hashes, version labels and compressed artifact hashes are refreshed. The unchanged compatibility path does not imply that these replacement measurements were taken on 23 November.

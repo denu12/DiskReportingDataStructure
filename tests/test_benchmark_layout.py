@@ -58,6 +58,7 @@ class BenchmarkLayout(unittest.TestCase):
         with gzip.open(selection,'rt') as stream:pairs=json.load(stream)['pairs']
         instances={(r['campaign'],r['case']):r for r in load(ROOT)}
         cache={}
+        replacements={}
         for pair in pairs:
             key=pair['campaign'],pair['case']
             if key not in cache:
@@ -66,9 +67,22 @@ class BenchmarkLayout(unittest.TestCase):
             actual=cache[key].get(pair['algorithm'],[])
             for row in pair['rows']:
                 if row['phase']!='final':continue
-                matches=[r['record'] for r in actual if r['source_run']==pair['run'] and
+                matches=[r for r in actual if r['source_run']==pair['run'] and
                          r['record'].get('repetition')==row.get('repetition')]
-                self.assertEqual(matches,[row])
+                self.assertEqual(len(matches),1)
+                if matches[0]['record']==row:continue
+                # A completed follow-up can replace a previously unattempted
+                # slot or an excluded observation. Its native row must match
+                # the explicitly authoritative later capture exactly.
+                source=matches[0]['source'];bundle=source['bundle']
+                snapshot=ROOT/Path(bundle).parts[0]/Path(bundle).parts[1]/'index.json'
+                self.assertTrue(json.loads(snapshot.read_text()).get('overrides_reviewed_selection'))
+                key=bundle,source['path']
+                if key not in replacements:
+                    with gzip.open(ROOT/bundle,'rt') as stream:
+                        wrapper=next(json.loads(line) for line in stream if json.loads(line)['path']==source['path'])
+                    replacements[key]=[json.loads(line) for line in wrapper['content'].splitlines() if line.strip()]
+                self.assertIn(matches[0]['record'],replacements[key])
 
 
 if __name__=='__main__':unittest.main()

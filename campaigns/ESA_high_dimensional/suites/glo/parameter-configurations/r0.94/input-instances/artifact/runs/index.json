@@ -92,7 +92,7 @@
           "finished_unix": 1795781557.868205
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
@@ -126,7 +126,7 @@
           "finished_unix": 1795627347.43049
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
@@ -160,7 +160,7 @@
           "finished_unix": 1795723960.847047
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       }
@@ -189,31 +189,35 @@
           "finished_unix": 1795604792.9144943
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
       {
         "source_run": "_queue-disk-remaining-260-20261123",
         "record": {
-          "status": "skipped_after_timeout",
-          "wall_seconds": 0,
+          "status": "timeout",
+          "timeout_seconds": 180,
+          "wall_seconds": 180.10772973997518,
+          "repo": "disk",
           "campaign": "ESA_high_dimensional",
-          "case": "glo_r0.94",
           "algorithm": "brute_force",
-          "dimension": 100,
-          "phase": "final",
+          "case": "glo_r0.94",
+          "source_run": "_queue-disk-remaining-260-20261123",
           "repetition": 1,
+          "dimension": 100,
+          "input_sha256": "1d230a0db2928079f762ca22566b71792fbbce95dfc1eb41f5fccca59b95a97b",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "success",
+          "phase": "final",
           "cpu": 1,
           "workers": 1,
-          "input_sha256": "1d230a0db2928079f762ca22566b71792fbbce95dfc1eb41f5fccca59b95a97b",
-          "measure_failed_correctness": true,
-          "correctness_admission": "success",
-          "finished_unix": 1795511052.330364
+          "timeout_suppression": false,
+          "finished_unix": 1795967696.620359
         },
         "source": {
-          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
-          "path": "_queue-disk-remaining-260-20261123/jobs.jsonl"
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
       {
@@ -239,7 +243,7 @@
           "finished_unix": 1795904759.090324
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       }
@@ -275,7 +279,7 @@
           "finished_unix": 1795937780.6077216
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
@@ -309,7 +313,7 @@
           "finished_unix": 1795634891.3990114
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
@@ -343,7 +347,7 @@
           "finished_unix": 1795905207.4165125
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       }
@@ -428,6 +432,217 @@
         }
       }
     ],
+    "esa_kiddo": [
+      {
+        "source_run": "_queue-kiddo-f64-20261129",
+        "record": {
+          "status": "timeout",
+          "timeout_seconds": 180,
+          "wall_seconds": 180.11615549912676,
+          "repo": "disk",
+          "campaign": "ESA_high_dimensional",
+          "case": "glo_r0.94",
+          "algorithm": "esa_kiddo",
+          "dimension": 100,
+          "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_high_dimensional/prepared/glo_r0.94.bin",
+          "input_sha256": "1d230a0db2928079f762ca22566b71792fbbce95dfc1eb41f5fccca59b95a97b",
+          "n": 1183514,
+          "queries": 10000,
+          "input_format": "ddim-u32",
+          "phase": "final",
+          "repetition": 0,
+          "source_run": "_queue-kiddo-f64-20261129",
+          "adapter_version": "kiddo-f64-20261129",
+          "cpu": 1,
+          "workers": 1,
+          "finished_unix": 1795978888.892453,
+          "timeout_suppression": false,
+          "binary_sha256": "1e024a8beae3b18b588aaee6691a7a521bc2744be66d39575b5a97c6c6c6e306",
+          "correctness_admission": "success"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
+          "path": "_queue-kiddo-f64-20261129/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-kiddo-f64-20261129",
+        "record": {
+          "status": "timeout",
+          "timeout_seconds": 180,
+          "wall_seconds": 180.15431777294725,
+          "repo": "disk",
+          "campaign": "ESA_high_dimensional",
+          "case": "glo_r0.94",
+          "algorithm": "esa_kiddo",
+          "dimension": 100,
+          "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_high_dimensional/prepared/glo_r0.94.bin",
+          "input_sha256": "1d230a0db2928079f762ca22566b71792fbbce95dfc1eb41f5fccca59b95a97b",
+          "n": 1183514,
+          "queries": 10000,
+          "input_format": "ddim-u32",
+          "phase": "final",
+          "repetition": 1,
+          "source_run": "_queue-kiddo-f64-20261129",
+          "adapter_version": "kiddo-f64-20261129",
+          "cpu": 1,
+          "workers": 1,
+          "finished_unix": 1795987493.9578483,
+          "timeout_suppression": false,
+          "binary_sha256": "1e024a8beae3b18b588aaee6691a7a521bc2744be66d39575b5a97c6c6c6e306",
+          "correctness_admission": "success"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
+          "path": "_queue-kiddo-f64-20261129/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-kiddo-f64-20261129",
+        "record": {
+          "status": "timeout",
+          "timeout_seconds": 180,
+          "wall_seconds": 180.12411835882813,
+          "repo": "disk",
+          "campaign": "ESA_high_dimensional",
+          "case": "glo_r0.94",
+          "algorithm": "esa_kiddo",
+          "dimension": 100,
+          "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_high_dimensional/prepared/glo_r0.94.bin",
+          "input_sha256": "1d230a0db2928079f762ca22566b71792fbbce95dfc1eb41f5fccca59b95a97b",
+          "n": 1183514,
+          "queries": 10000,
+          "input_format": "ddim-u32",
+          "phase": "final",
+          "repetition": 2,
+          "source_run": "_queue-kiddo-f64-20261129",
+          "adapter_version": "kiddo-f64-20261129",
+          "cpu": 1,
+          "workers": 1,
+          "finished_unix": 1795996096.5947702,
+          "timeout_suppression": false,
+          "binary_sha256": "1e024a8beae3b18b588aaee6691a7a521bc2744be66d39575b5a97c6c6c6e306",
+          "correctness_admission": "success"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
+          "path": "_queue-kiddo-f64-20261129/jobs.jsonl"
+        }
+      }
+    ],
+    "esa_nabo": [
+      {
+        "source_run": "_queue-nabo-reporting-20261129",
+        "record": {
+          "status": "success",
+          "queries": 10000,
+          "answers": 66,
+          "build_seconds": 5.817338069,
+          "query_seconds": 91.490600615,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 143.56373313302174,
+          "repo": "disk",
+          "campaign": "ESA_high_dimensional",
+          "case": "glo_r0.94",
+          "algorithm": "esa_nabo",
+          "dimension": 100,
+          "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_high_dimensional/prepared/glo_r0.94.bin",
+          "input_sha256": "1d230a0db2928079f762ca22566b71792fbbce95dfc1eb41f5fccca59b95a97b",
+          "n": 1183514,
+          "input_format": "ddim-u32",
+          "phase": "final",
+          "repetition": 0,
+          "source_run": "_queue-nabo-reporting-20261129",
+          "adapter_version": "nabo-allow-self-match-20261129",
+          "cpu": 1,
+          "workers": 1,
+          "finished_unix": 1796004233.4271042,
+          "timeout_suppression": false,
+          "binary_sha256": "610d4d8fe062e0df81c6e91dd486accf7ef012f0e5a70b0dd1032d1cdef3c491",
+          "correctness_admission": "success"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
+          "path": "_queue-nabo-reporting-20261129/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-nabo-reporting-20261129",
+        "record": {
+          "status": "success",
+          "queries": 10000,
+          "answers": 66,
+          "build_seconds": 5.843458094,
+          "query_seconds": 91.951071393,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 144.19139161612839,
+          "repo": "disk",
+          "campaign": "ESA_high_dimensional",
+          "case": "glo_r0.94",
+          "algorithm": "esa_nabo",
+          "dimension": 100,
+          "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_high_dimensional/prepared/glo_r0.94.bin",
+          "input_sha256": "1d230a0db2928079f762ca22566b71792fbbce95dfc1eb41f5fccca59b95a97b",
+          "n": 1183514,
+          "input_format": "ddim-u32",
+          "phase": "final",
+          "repetition": 1,
+          "source_run": "_queue-nabo-reporting-20261129",
+          "adapter_version": "nabo-allow-self-match-20261129",
+          "cpu": 1,
+          "workers": 1,
+          "finished_unix": 1796012753.544736,
+          "timeout_suppression": false,
+          "binary_sha256": "610d4d8fe062e0df81c6e91dd486accf7ef012f0e5a70b0dd1032d1cdef3c491",
+          "correctness_admission": "success"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
+          "path": "_queue-nabo-reporting-20261129/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-nabo-reporting-20261129",
+        "record": {
+          "status": "success",
+          "queries": 10000,
+          "answers": 66,
+          "build_seconds": 5.783890325,
+          "query_seconds": 91.507457672,
+          "output_contract": "point_ids_only",
+          "membership_contract": "original_f32_api",
+          "returncode": 0,
+          "wall_seconds": 143.60722980787978,
+          "repo": "disk",
+          "campaign": "ESA_high_dimensional",
+          "case": "glo_r0.94",
+          "algorithm": "esa_nabo",
+          "dimension": 100,
+          "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_high_dimensional/prepared/glo_r0.94.bin",
+          "input_sha256": "1d230a0db2928079f762ca22566b71792fbbce95dfc1eb41f5fccca59b95a97b",
+          "n": 1183514,
+          "input_format": "ddim-u32",
+          "phase": "final",
+          "repetition": 2,
+          "source_run": "_queue-nabo-reporting-20261129",
+          "adapter_version": "nabo-allow-self-match-20261129",
+          "cpu": 1,
+          "workers": 1,
+          "finished_unix": 1796021271.2525463,
+          "timeout_suppression": false,
+          "binary_sha256": "610d4d8fe062e0df81c6e91dd486accf7ef012f0e5a70b0dd1032d1cdef3c491",
+          "correctness_admission": "success"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
+          "path": "_queue-nabo-reporting-20261129/jobs.jsonl"
+        }
+      }
+    ],
     "esa_nanoflann": [
       {
         "source_run": "_queue-higherdim-missing-indexicon-20261122",
@@ -459,7 +674,7 @@
           "finished_unix": 1795943645.2592041
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
@@ -493,7 +708,7 @@
           "finished_unix": 1795929023.6324615
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
@@ -527,7 +742,7 @@
           "finished_unix": 1795848421.7639318
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       }
@@ -556,7 +771,7 @@
           "finished_unix": 1795846910.353511
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
@@ -583,7 +798,7 @@
           "finished_unix": 1795797093.4544938
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
@@ -610,7 +825,7 @@
           "finished_unix": 1795867178.758528
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       }
@@ -639,7 +854,7 @@
           "finished_unix": 1795730690.557785
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
@@ -666,7 +881,7 @@
           "finished_unix": 1795657218.3417892
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
@@ -693,7 +908,7 @@
           "finished_unix": 1795747685.0696492
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       }
@@ -702,24 +917,28 @@
       {
         "source_run": "_queue-disk-remaining-260-20261123",
         "record": {
-          "status": "skipped_after_timeout",
-          "wall_seconds": 0,
+          "status": "timeout",
+          "timeout_seconds": 180,
+          "wall_seconds": 180.11090454412624,
+          "repo": "disk",
           "campaign": "ESA_high_dimensional",
-          "case": "glo_r0.94",
           "algorithm": "esa_snn",
-          "dimension": 100,
-          "phase": "final",
+          "case": "glo_r0.94",
+          "source_run": "_queue-disk-remaining-260-20261123",
           "repetition": 0,
+          "dimension": 100,
+          "input_sha256": "1d230a0db2928079f762ca22566b71792fbbce95dfc1eb41f5fccca59b95a97b",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "success",
+          "phase": "final",
           "cpu": 1,
           "workers": 1,
-          "input_sha256": "1d230a0db2928079f762ca22566b71792fbbce95dfc1eb41f5fccca59b95a97b",
-          "measure_failed_correctness": true,
-          "correctness_admission": "success",
-          "finished_unix": 1795510038.7986162
+          "timeout_suppression": false,
+          "finished_unix": 1795952416.630279
         },
         "source": {
-          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
-          "path": "_queue-disk-remaining-260-20261123/jobs.jsonl"
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
       {
@@ -745,7 +964,7 @@
           "finished_unix": 1795913794.625018
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
@@ -772,8 +991,121 @@
           "finished_unix": 1795935672.4820812
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
+        }
+      }
+    ],
+    "esa_sprk_CHEATING_IDS_ONLY": [
+      {
+        "source_run": "_queue-sprk-original-highdim-20261129",
+        "record": {
+          "status": "success",
+          "queries": 10000,
+          "answers": 66,
+          "build_seconds": 2.263699063,
+          "query_seconds": 20.60979303,
+          "output_contract": "point_ids_only",
+          "membership_contract": "expanded_f64_ball",
+          "integer_mismatch_queries": 0,
+          "returncode": 0,
+          "wall_seconds": 70.36932255607098,
+          "campaign": "ESA_high_dimensional",
+          "case": "glo_r0.94",
+          "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_high_dimensional/prepared/glo_r0.94.bin",
+          "dimension": 100,
+          "algorithm": "esa_sprk_CHEATING_IDS_ONLY",
+          "input_sha256": "1d230a0db2928079f762ca22566b71792fbbce95dfc1eb41f5fccca59b95a97b",
+          "n": 1183514,
+          "repo": "disk",
+          "phase": "final",
+          "repetition": 0,
+          "source_run": "_queue-sprk-original-highdim-20261129",
+          "adapter_version": "original-sprk-dispatch-20261129",
+          "cpu": 1,
+          "workers": 1,
+          "finished_unix": 1796028970.4163232,
+          "timeout_suppression": false,
+          "binary_sha256": "201bc44dd1d6bc04106936adfe9a05a5b45ffc7e6cbfcfa4df2251985c1ad484",
+          "correctness_admission": "success"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
+          "path": "_queue-sprk-original-highdim-20261129/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-sprk-original-highdim-20261129",
+        "record": {
+          "status": "success",
+          "queries": 10000,
+          "answers": 66,
+          "build_seconds": 2.033592084,
+          "query_seconds": 19.78034885,
+          "output_contract": "point_ids_only",
+          "membership_contract": "expanded_f64_ball",
+          "integer_mismatch_queries": 0,
+          "returncode": 0,
+          "wall_seconds": 69.36617593606934,
+          "campaign": "ESA_high_dimensional",
+          "case": "glo_r0.94",
+          "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_high_dimensional/prepared/glo_r0.94.bin",
+          "dimension": 100,
+          "algorithm": "esa_sprk_CHEATING_IDS_ONLY",
+          "input_sha256": "1d230a0db2928079f762ca22566b71792fbbce95dfc1eb41f5fccca59b95a97b",
+          "n": 1183514,
+          "repo": "disk",
+          "phase": "final",
+          "repetition": 1,
+          "source_run": "_queue-sprk-original-highdim-20261129",
+          "adapter_version": "original-sprk-dispatch-20261129",
+          "cpu": 1,
+          "workers": 1,
+          "finished_unix": 1796031521.1191804,
+          "timeout_suppression": false,
+          "binary_sha256": "201bc44dd1d6bc04106936adfe9a05a5b45ffc7e6cbfcfa4df2251985c1ad484",
+          "correctness_admission": "success"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
+          "path": "_queue-sprk-original-highdim-20261129/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-sprk-original-highdim-20261129",
+        "record": {
+          "status": "success",
+          "queries": 10000,
+          "answers": 66,
+          "build_seconds": 2.042276197,
+          "query_seconds": 19.624982731,
+          "output_contract": "point_ids_only",
+          "membership_contract": "expanded_f64_ball",
+          "integer_mismatch_queries": 0,
+          "returncode": 0,
+          "wall_seconds": 69.25282559497282,
+          "campaign": "ESA_high_dimensional",
+          "case": "glo_r0.94",
+          "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_high_dimensional/prepared/glo_r0.94.bin",
+          "dimension": 100,
+          "algorithm": "esa_sprk_CHEATING_IDS_ONLY",
+          "input_sha256": "1d230a0db2928079f762ca22566b71792fbbce95dfc1eb41f5fccca59b95a97b",
+          "n": 1183514,
+          "repo": "disk",
+          "phase": "final",
+          "repetition": 2,
+          "source_run": "_queue-sprk-original-highdim-20261129",
+          "adapter_version": "original-sprk-dispatch-20261129",
+          "cpu": 1,
+          "workers": 1,
+          "finished_unix": 1796034069.732065,
+          "timeout_suppression": false,
+          "binary_sha256": "201bc44dd1d6bc04106936adfe9a05a5b45ffc7e6cbfcfa4df2251985c1ad484",
+          "correctness_admission": "success"
+        },
+        "source": {
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
+          "path": "_queue-sprk-original-highdim-20261129/jobs.jsonl"
         }
       }
     ],
@@ -858,24 +1190,28 @@
       {
         "source_run": "_queue-higherdim-missing-indexicon-20261122",
         "record": {
-          "status": "skipped_after_timeout",
-          "wall_seconds": 0,
+          "status": "timeout",
+          "timeout_seconds": 180,
+          "wall_seconds": 180.18264061794616,
+          "repo": "disk",
           "campaign": "ESA_high_dimensional",
-          "case": "glo_r0.94",
           "algorithm": "indexicon_kdtree_adaptive",
-          "dimension": 100,
-          "phase": "final",
+          "case": "glo_r0.94",
+          "source_run": "_queue-higherdim-missing-indexicon-20261122",
           "repetition": 0,
+          "dimension": 100,
+          "input_sha256": "1d230a0db2928079f762ca22566b71792fbbce95dfc1eb41f5fccca59b95a97b",
+          "correctness_admission": "not_rechecked_in_timeout_followup",
+          "source_correctness_admission": "success",
+          "phase": "final",
           "cpu": 1,
           "workers": 1,
-          "input_sha256": "1d230a0db2928079f762ca22566b71792fbbce95dfc1eb41f5fccca59b95a97b",
-          "measure_failed_correctness": true,
-          "correctness_admission": "success",
-          "finished_unix": 1795412755.0403597
+          "timeout_suppression": false,
+          "finished_unix": 1795949448.1419764
         },
         "source": {
-          "bundle": "measurements/2026-11-27/current/_metadata.jsonl.gz",
-          "path": "_queue-higherdim-missing-indexicon-20261122/jobs.jsonl"
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
+          "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
       {
@@ -901,7 +1237,7 @@
           "finished_unix": 1795669672.5982313
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
@@ -928,7 +1264,7 @@
           "finished_unix": 1795650589.3810618
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       }
@@ -957,7 +1293,7 @@
           "finished_unix": 1795663258.95288
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
@@ -984,7 +1320,7 @@
           "finished_unix": 1795568816.5524182
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
@@ -1011,7 +1347,7 @@
           "finished_unix": 1795697313.244101
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       }
@@ -1040,7 +1376,7 @@
           "finished_unix": 1795547729.6515923
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
@@ -1067,7 +1403,7 @@
           "finished_unix": 1795792588.4809682
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
@@ -1094,7 +1430,7 @@
           "finished_unix": 1795810762.3280983
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       }
@@ -1123,7 +1459,7 @@
           "finished_unix": 1795905089.6629848
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
@@ -1150,7 +1486,7 @@
           "finished_unix": 1795934182.3130522
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
@@ -1177,7 +1513,7 @@
           "finished_unix": 1795684022.029441
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       }
@@ -1206,7 +1542,7 @@
           "finished_unix": 1795888945.2741115
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
@@ -1233,7 +1569,7 @@
           "finished_unix": 1795595233.54187
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       },
@@ -1260,7 +1596,7 @@
           "finished_unix": 1795685067.7320573
         },
         "source": {
-          "bundle": "measurements/2026-11-29/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-11-30/current/_metadata.jsonl.gz",
           "path": "_queue-timeout-repeats-20261124/jobs.jsonl"
         }
       }
@@ -1879,5 +2215,122 @@
         }
       }
     ]
-  }
+  },
+  "current_profiles": {
+    "boost_lin": {
+      "source_run": "_queue-runner-dimensions-20261129",
+      "adapter_version": "runner-dimensions-20261129",
+      "expected_repetitions": 3,
+      "recorded_repetitions": 0,
+      "timed_repetitions": 0,
+      "correctness_admissions": [],
+      "status": "pending"
+    },
+    "boost_quad": {
+      "source_run": "_queue-runner-dimensions-20261129",
+      "adapter_version": "runner-dimensions-20261129",
+      "expected_repetitions": 3,
+      "recorded_repetitions": 0,
+      "timed_repetitions": 0,
+      "correctness_admissions": [],
+      "status": "pending"
+    },
+    "boost_star": {
+      "source_run": "_queue-runner-dimensions-20261129",
+      "adapter_version": "runner-dimensions-20261129",
+      "expected_repetitions": 3,
+      "recorded_repetitions": 0,
+      "timed_repetitions": 0,
+      "correctness_admissions": [],
+      "status": "pending"
+    },
+    "esa_grid": {
+      "source_run": "_queue-runner-dimensions-20261129",
+      "adapter_version": "runner-dimensions-20261129",
+      "expected_repetitions": 3,
+      "recorded_repetitions": 0,
+      "timed_repetitions": 0,
+      "correctness_admissions": [],
+      "status": "pending"
+    },
+    "esa_kiddo": {
+      "source_run": "_queue-kiddo-f64-20261129",
+      "adapter_version": "kiddo-f64-20261129",
+      "expected_repetitions": 3,
+      "recorded_repetitions": 3,
+      "timed_repetitions": 0,
+      "correctness_admissions": [
+        "success"
+      ],
+      "status": "complete_with_timeouts"
+    },
+    "esa_nabo": {
+      "source_run": "_queue-nabo-reporting-20261129",
+      "adapter_version": "nabo-allow-self-match-20261129",
+      "expected_repetitions": 3,
+      "recorded_repetitions": 3,
+      "timed_repetitions": 3,
+      "correctness_admissions": [
+        "success"
+      ],
+      "status": "complete"
+    },
+    "esa_neighbourhood": {
+      "source_run": "_queue-runner-dimensions-20261129",
+      "adapter_version": "runner-dimensions-20261129",
+      "expected_repetitions": 3,
+      "recorded_repetitions": 0,
+      "timed_repetitions": 0,
+      "correctness_admissions": [],
+      "status": "pending"
+    },
+    "esa_snn_rust": {
+      "source_run": "_queue-runner-dimensions-20261129",
+      "adapter_version": "runner-dimensions-20261129",
+      "expected_repetitions": 3,
+      "recorded_repetitions": 0,
+      "timed_repetitions": 0,
+      "correctness_admissions": [],
+      "status": "pending"
+    },
+    "esa_sprk_CHEATING_IDS_ONLY": {
+      "source_run": "_queue-sprk-original-highdim-20261129",
+      "adapter_version": "original-sprk-dispatch-20261129",
+      "expected_repetitions": 3,
+      "recorded_repetitions": 3,
+      "timed_repetitions": 3,
+      "correctness_admissions": [
+        "success"
+      ],
+      "status": "complete"
+    },
+    "esa_vptree": {
+      "source_run": "_queue-runner-dimensions-20261129",
+      "adapter_version": "runner-dimensions-20261129",
+      "expected_repetitions": 3,
+      "recorded_repetitions": 0,
+      "timed_repetitions": 0,
+      "correctness_admissions": [],
+      "status": "pending"
+    },
+    "pargeo": {
+      "source_run": "_queue-runner-dimensions-20261129",
+      "adapter_version": "runner-dimensions-20261129",
+      "expected_repetitions": 3,
+      "recorded_repetitions": 0,
+      "timed_repetitions": 0,
+      "correctness_admissions": [],
+      "status": "pending"
+    },
+    "psi_orth": {
+      "unsupported_dimension": true,
+      "reason": "Native default constructor supports dimensions 2 through 8; no overrides",
+      "expected_repetitions": 0,
+      "recorded_repetitions": 0,
+      "timed_repetitions": 0,
+      "correctness_admissions": [],
+      "status": "unsupported_dimension"
+    }
+  },
+  "current_profile_policy": "Use only the declared source_run; older versions are historical. Never backfill pending, timeout or unsupported outcomes."
 }
