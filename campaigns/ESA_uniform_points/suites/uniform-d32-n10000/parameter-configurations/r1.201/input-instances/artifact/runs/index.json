@@ -2142,7 +2142,7 @@
           "correctness_admission": "incorrect"
         },
         "source": {
-          "bundle": "measurements/2026-12-01/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-12-01-final/current/_metadata.jsonl.gz",
           "path": "_queue-runner-dimensions-20261129/jobs.jsonl"
         }
       },
@@ -2179,7 +2179,44 @@
           "correctness_admission": "incorrect"
         },
         "source": {
-          "bundle": "measurements/2026-12-01/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-12-01-final/current/_metadata.jsonl.gz",
+          "path": "_queue-runner-dimensions-20261129/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-runner-dimensions-20261129",
+        "record": {
+          "status": "success",
+          "dimension": 32,
+          "queries": 1000,
+          "answers": 10000000,
+          "build_seconds": 0.00480672,
+          "query_seconds": 0.0159745,
+          "output_contract": "point_ids_only",
+          "output_representation": "native_pargeo_indices",
+          "membership_contract": "original_pargeo_api",
+          "returncode": 0,
+          "wall_seconds": 0.029761592857539654,
+          "repo": "disk",
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d32_n10000_r1.201",
+          "algorithm": "pargeo",
+          "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_uniform_points/prepared/dist_uniform_d32_n10000_r1.201.bin",
+          "input_sha256": "ab319e745f5069c2ac89fb6e99bdf6ad2f0f2eed6ce4bdf5b28f0e9617dd8e1a",
+          "n": 10000,
+          "phase": "final",
+          "repetition": 2,
+          "source_run": "_queue-runner-dimensions-20261129",
+          "adapter_version": "runner-dimensions-20261129",
+          "cpu": 1,
+          "workers": 1,
+          "finished_unix": 1796134470.1746593,
+          "timeout_suppression": false,
+          "binary_sha256": "45d7f91e8eba846f301ccf6f285d97cd20f4535e78ac8418d54313cef1b97add",
+          "correctness_admission": "incorrect"
+        },
+        "source": {
+          "bundle": "measurements/2026-12-01-final/current/_metadata.jsonl.gz",
           "path": "_queue-runner-dimensions-20261129/jobs.jsonl"
         }
       }
@@ -2827,12 +2864,12 @@
       "source_run": "_queue-runner-dimensions-20261129",
       "adapter_version": "runner-dimensions-20261129",
       "expected_repetitions": 3,
-      "recorded_repetitions": 2,
-      "timed_repetitions": 2,
+      "recorded_repetitions": 3,
+      "timed_repetitions": 3,
       "correctness_admissions": [
         "incorrect"
       ],
-      "status": "partial"
+      "status": "complete"
     },
     "psi_orth": {
       "unsupported_dimension": true,

@@ -4492,7 +4492,7 @@
           "correctness_admission": "success"
         },
         "source": {
-          "bundle": "measurements/2026-12-01/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-12-01-final/current/_metadata.jsonl.gz",
           "path": "_queue-runner-dimensions-20261129/jobs.jsonl"
         }
       },
@@ -4529,7 +4529,44 @@
           "correctness_admission": "success"
         },
         "source": {
-          "bundle": "measurements/2026-12-01/current/_metadata.jsonl.gz",
+          "bundle": "measurements/2026-12-01-final/current/_metadata.jsonl.gz",
+          "path": "_queue-runner-dimensions-20261129/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "_queue-runner-dimensions-20261129",
+        "record": {
+          "status": "success",
+          "dimension": 3,
+          "queries": 1000,
+          "answers": 1155724,
+          "build_seconds": 0.0111499,
+          "query_seconds": 0.0130524,
+          "output_contract": "point_ids_only",
+          "output_representation": "native_pargeo_indices",
+          "membership_contract": "original_pargeo_api",
+          "returncode": 0,
+          "wall_seconds": 0.03586637880653143,
+          "repo": "disk",
+          "campaign": "input_scaling_3d",
+          "case": "input_scaling/uniform-n100000-k1000-uniform-s5",
+          "algorithm": "pargeo",
+          "path": "<HOME>/Projects/DiskRangeReport/results/_queue-scaling-four-20261011/workspace/data/input_scaling_3d/prepared/input_scaling/uniform-n100000-k1000-uniform-s5.bin",
+          "input_sha256": "cdea723beaa5a5f70ab5712f8a8900f6303237c9d8f2312ee5abf7ead63ce15c",
+          "n": 100000,
+          "phase": "final",
+          "repetition": 2,
+          "source_run": "_queue-runner-dimensions-20261129",
+          "adapter_version": "runner-dimensions-20261129",
+          "cpu": 1,
+          "workers": 1,
+          "finished_unix": 1796134612.9114475,
+          "timeout_suppression": false,
+          "binary_sha256": "0d1a2410ce28264d92a6155ff5981bd9215bb013edfb106ae3fd1920273ee386",
+          "correctness_admission": "success"
+        },
+        "source": {
+          "bundle": "measurements/2026-12-01-final/current/_metadata.jsonl.gz",
           "path": "_queue-runner-dimensions-20261129/jobs.jsonl"
         }
       }
@@ -5333,12 +5370,12 @@
       "source_run": "_queue-runner-dimensions-20261129",
       "adapter_version": "runner-dimensions-20261129",
       "expected_repetitions": 3,
-      "recorded_repetitions": 2,
-      "timed_repetitions": 2,
+      "recorded_repetitions": 3,
+      "timed_repetitions": 3,
       "correctness_admissions": [
         "success"
       ],
-      "status": "partial"
+      "status": "complete"
     }
   },
   "current_profile_policy": "Use only the declared source_run; older versions are historical. Never backfill pending, timeout or unsupported outcomes."

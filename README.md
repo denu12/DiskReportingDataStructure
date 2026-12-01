@@ -23,7 +23,7 @@ are recorded in [publication status](docs/PUBLICATION.md).
 
 ## Recorded measurements
 
-The latest [1 December 2026 snapshot](measurements/2026-12-01/README.md) includes 2,169 recorded dimension-repair slots and the completed Kiddo f64, corrected Nabo, original SPRK dispatch-repair, and timeout-follow-up logs. The queue is still running. Earlier snapshots overlap these captures; they are not additional repetitions. Current result indexes select the declared implementation version and never backfill pending cases from older adapters.
+The latest [completed 1 December 2026 snapshot](measurements/2026-12-01-final/README.md) records all 2,562 dimension-repair slots. Together with the [morning capture](measurements/2026-12-01/README.md), it includes the completed Kiddo f64, corrected Nabo, original SPRK dispatch-repair, and timeout-follow-up logs. Overlapping captures are not additional repetitions. Current result indexes select the declared implementation version and never backfill cases from older adapters.
 
 Indexicon and the native f64 exact higher-dimensional SPRK bridge are integrated.
 
