@@ -1,5 +1,6 @@
 # Recorded measurements
 
+- [1 December 2026](2026-12-01/README.md): partial dimension repair with 2,169 recorded slots; completed Kiddo f64, Nabo, SPRK and timeout-follow-up logs recaptured.
 - [30 November 2026](2026-11-30/README.md): completed Kiddo f64 and Nabo, original SPRK dispatch repair, completed timeout follow-up and a partial dimension-repair capture.
 
 - [29 November 2026](2026-11-29/README.md): partial timeout-repeat follow-up, with 2,662 attempts captured. This overlaps the same run's earlier capture and does not add independent repetitions.

@@ -23,7 +23,7 @@ are recorded in [publication status](docs/PUBLICATION.md).
 
 ## Recorded measurements
 
-The latest [29 November 2026 snapshot](measurements/2026-11-29/README.md) updates the still-running timeout-repeat campaign. The [27 November capture](measurements/2026-11-27/README.md) includes the completed repair queues and complements the retained [22 November](measurements/2026-11-22/README.md) and [3 November](measurements/2026-11-03/README.md) observations. Reporting contracts, source revisions and workloads differ between runs; preserve their versions and avoid counting overlapping captures as independent measurements.
+The latest [1 December 2026 snapshot](measurements/2026-12-01/README.md) includes 2,169 recorded dimension-repair slots and the completed Kiddo f64, corrected Nabo, original SPRK dispatch-repair, and timeout-follow-up logs. The queue is still running. Earlier snapshots overlap these captures; they are not additional repetitions. Current result indexes select the declared implementation version and never backfill pending cases from older adapters.
 
 Indexicon and the native f64 exact higher-dimensional SPRK bridge are integrated.
 
