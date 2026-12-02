@@ -15,10 +15,15 @@ checks = 0
 with tempfile.TemporaryDirectory(prefix='native-boost-') as folder:
     case = Path(folder)/'case.bin'
     for dimension in [*range(2, 17), 32]:
-        for size in [0, 1, 65]:
+        for size in ([0, 1, 65, 1024] if dimension == 3 else [0, 1, 65]):
             points = [tuple(rng.randrange(2**32) for _ in range(dimension)) for _ in range(size)]
             if size == 65:
                 points[:5] = [(0,)*dimension]*2 + [(2**32-1,)*dimension]*2 + [(3,)*dimension]
+            if size == 1024:
+                # Clusters span multiple tree levels. Query radii below include
+                # exact box contacts, mixed leaves, and fully enclosed subtrees.
+                points = [(x, y, z) for x in range(8) for y in range(8) for z in range(8)]
+                points += [tuple(2**32-1-v for v in p) for p in points]
             queries = []
             for center in [(0,)*dimension, (2**32-1,)*dimension]:
                 for radius in [0, 9*dimension-1, 9*dimension, 9*dimension+1, 2**64-1, 2**64, dimension*(2**32-1)**2]:

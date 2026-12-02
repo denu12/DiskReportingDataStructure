@@ -26,8 +26,9 @@ The diagnostic label refers to a local difference in reporting contract, not mis
 
 Retained non-SPRK runners use native reporting output. Morton returns points.
 Boost writes its native point objects directly into a reusable vector, using
-`rtree::query` with the exact sphere predicate; conversion for the oracle occurs
-after timing. SPRK configurations are unchanged; see the current
+a ball traversal with subtree acceptance and pruning in 3D, and `rtree::query`
+with an exact ball predicate in other dimensions. Oracle conversion occurs after timing.
+SPRK configurations are unchanged; see the current
 [reporting contract](../../../docs/REPORTING.md) and root README output table.
 Validate Boost with `python tools/check_native_boost.py`.
 # Source integration, November 2026

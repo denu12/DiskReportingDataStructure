@@ -84,10 +84,12 @@ Local adapter corrections from the audit are recorded below; upstream limitation
 - Dimensional nanoflann (adapted) builds once, retains query buffers, requests
   unsorted radius hits and gathers coordinates directly into the final output.
   A conservative radius and exact integer post-filter enforce the common closed-sphere contract. Coordinate access uses flat pre-normalized storage.
-- Dimensional Boost variants store point coordinates directly. The native query
-  combines box pruning with our exact sphere predicate on the stored point;
-  accepted coordinates are written directly to the final output. There is no
-  bounding-box hit vector, intermediate ID vector or input-array lookup.
+- All three static 3D Boost variants (linear, quadratic, and R-star) prune a
+  subtree when its nearest box point lies outside the closed query ball and
+  report its points directly when its farthest corner lies inside. At partially
+  intersected leaves they test each point exactly. Other dimensional Boost
+  queries use box pruning and an exact sphere predicate. Both paths write
+  native Boost points into the reusable output vector.
 - SPRK (adapted) uses their f32 tree to select leaf ranges, then exact integer tests and bulk coordinate output directly from stored leaf blocks. SPRK (original) uses the historical f64 floating-point search, writes IDs only, and omits the exact integer filter.
 - 2D SPRK (adapted) uses its Rust coordinate vector as the final result. Every
   coordinate is explicitly written during the timed query in the standalone

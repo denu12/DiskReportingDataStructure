@@ -38,22 +38,104 @@ bool verify_ids(const Data& d,std::size_t q,std::vector<std::size_t> ids){std::v
 const char* output_contract="integer_points";const char* output_representation="native_boost_points";const char* membership_contract="closed_integer_ball";
 #include <boost/geometry.hpp>
 #include <boost/geometry/index/rtree.hpp>
+#include <boost/geometry/index/detail/rtree/utilities/view.hpp>
 namespace bg=boost::geometry;namespace bi=bg::index;
+namespace rtree = bi::detail::rtree;
+
+template<class Tree>
+class BoostBall3D : public rtree::utilities::view<Tree>::members_holder::visitor_const {
+    using Members = typename rtree::utilities::view<Tree>::members_holder;
+    using P = typename Tree::value_type;
+    using Box = typename rtree::utilities::view<Tree>::box_type;
+
+    P center;
+    Wide radius_squared;
+    std::vector<P>& hits;
+
+    static std::uint64_t distance(std::uint32_t a, std::uint32_t b) {
+        return a >= b ? a - b : b - a;
+    }
+
+    bool within(std::uint64_t x, std::uint64_t y, std::uint64_t z) const {
+        // Each square fits in 64 bits, but their sum may require 66.
+        return Wide(x*x) + y*y + z*z <= radius_squared;
+    }
+
+    template<unsigned Axis, bool Farthest>
+    std::uint64_t box_delta(const Box& box) const {
+        auto c = bg::get<Axis>(center);
+        auto lo = bg::get<bg::min_corner, Axis>(box);
+        auto hi = bg::get<bg::max_corner, Axis>(box);
+        if constexpr (Farthest)
+            return std::max(distance(c, lo), distance(c, hi));
+        return distance(c, std::clamp(c, lo, hi));
+    }
+
+    template<bool Farthest>
+    bool box_within(const Box& box) const {
+        return within(box_delta<0,Farthest>(box), box_delta<1,Farthest>(box),
+                      box_delta<2,Farthest>(box));
+    }
+
+    struct Collect : Members::visitor_const {
+        std::vector<P>& hits;
+        explicit Collect(std::vector<P>& out) : hits(out) {}
+        void operator()(const typename Members::internal_node& node) {
+            for (const auto& child : rtree::elements(node))
+                rtree::apply_visitor(*this, *child.second);
+        }
+        void operator()(const typename Members::leaf& node) {
+            const auto& points = rtree::elements(node);
+            hits.insert(hits.end(), points.begin(), points.end());
+        }
+    };
+
+public:
+    BoostBall3D(P c, Wide r2, std::vector<P>& out)
+        : center(c), radius_squared(r2), hits(out) {}
+
+    void operator()(const typename Members::internal_node& node) {
+        for (const auto& child : rtree::elements(node)) {
+            if (!box_within<false>(child.first)) continue;
+            if (box_within<true>(child.first)) {
+                Collect collect(hits);
+                rtree::apply_visitor(collect, *child.second);
+            } else {
+                rtree::apply_visitor(*this, *child.second);
+            }
+        }
+    }
+    void operator()(const typename Members::leaf& node) {
+        for (const auto& p : rtree::elements(node)) {
+            if (within(distance(bg::get<0>(p), bg::get<0>(center)),
+                       distance(bg::get<1>(p), bg::get<1>(center)),
+                       distance(bg::get<2>(p), bg::get<2>(center))))
+                hits.push_back(p);
+        }
+    }
+};
+
 template<unsigned D,class Policy> Query boost_index(Data& data){
  using P=bg::model::point<std::uint32_t,D,bg::cs::cartesian>;using Tree=bi::rtree<P,Policy>;
  auto point=[](const Point& p){P result;[&]<std::size_t... A>(std::index_sequence<A...>){(bg::set<A>(result,p[A]),...);}(std::make_index_sequence<D>{});return result;};
  std::vector<P> entries;entries.reserve(data.points.size());for(const auto& p:data.points)entries.push_back(point(p));
  auto tree=std::make_shared<Tree>(entries.begin(),entries.end());
  auto hits=std::make_shared<std::vector<P>>();
- auto report=[&,tree,point,hits](std::size_t q){hits->clear();std::uint64_t low=0,high=UINT64_MAX;while(low<high){auto m=low+(high-low)/2;if(Wide(m)*m<data.radii[q])low=m+1;else high=m;}
- Point lo(D),hi(D);for(unsigned a=0;a<D;++a){auto c=data.centers[q][a];lo[a]=low>c?0:c-low;hi[a]=low>UINT32_MAX-c?UINT32_MAX:c+low;}
- auto inside=[&](const P& p){Wide sum=0;
-  [&]<std::size_t... A>(std::index_sequence<A...>){
-   auto add=[&](auto axis){auto delta=std::int64_t(bg::get<decltype(axis)::value>(p))-data.centers[q][axis];auto magnitude=std::uint64_t(delta<0?-delta:delta);sum+=Wide(magnitude)*magnitude;};
-   (add(std::integral_constant<std::size_t,A>{}),...);
-  }(std::make_index_sequence<D>{});return sum<=data.radii[q];};
- auto predicate=bi::intersects(bg::model::box<P>(point(lo),point(hi))) && bi::satisfies(inside);
- tree->query(predicate,std::back_inserter(*hits));
+ auto report=[&,tree,point,hits](std::size_t q){hits->clear();
+ if constexpr (D == 3) {
+     BoostBall3D<Tree> visitor(point(data.centers[q]), data.radii[q], *hits);
+     rtree::utilities::view<Tree>(*tree).apply_visitor(visitor);
+ } else {
+     std::uint64_t low=0,high=UINT64_MAX;while(low<high){auto m=low+(high-low)/2;if(Wide(m)*m<data.radii[q])low=m+1;else high=m;}
+     Point lo(D),hi(D);for(unsigned a=0;a<D;++a){auto c=data.centers[q][a];lo[a]=low>c?0:c-low;hi[a]=low>UINT32_MAX-c?UINT32_MAX:c+low;}
+     auto inside=[&](const P& p){Wide sum=0;
+      [&]<std::size_t... A>(std::index_sequence<A...>){
+       auto add=[&](auto axis){auto delta=std::int64_t(bg::get<decltype(axis)::value>(p))-data.centers[q][axis];auto magnitude=std::uint64_t(delta<0?-delta:delta);sum+=Wide(magnitude)*magnitude;};
+       (add(std::integral_constant<std::size_t,A>{}),...);
+      }(std::make_index_sequence<D>{});return sum<=data.radii[q];};
+     auto predicate=bi::intersects(bg::model::box<P>(point(lo),point(hi))) && bi::satisfies(inside);
+     tree->query(predicate,std::back_inserter(*hits));
+ }
  asm volatile("" : : "r"(hits->data()), "r"(hits->size()) : "memory");
  };
  auto correct=[&,hits](std::size_t q){
