@@ -23,7 +23,7 @@ def supported(name, dimension):
 
 
 def metadata(name):
-    if name in ('indexicon_octree', 'indexicon_rtree_point'):
+    if name in ('indexicon_octree', 'indexicon_rtree_point', 'indexicon_rtree_mbr'):
         return dict(display_name=LABELS[name],
                     provenance='Indexicon ' + REVISION + '; exact ball traversal in 3D with subtree acceptance and pruning; box filtering in other supported dimensions',
                     source_repairs=False, output_contract='point_ids_only',

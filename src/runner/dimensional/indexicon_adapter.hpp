@@ -19,7 +19,7 @@
 
 const char* output_contract = "point_ids_only";
 const char* output_representation = "indexicon_value_ids";
-#if defined(INDEXICON_RTREE_POINT) || defined(INDEXICON_OCTREE)
+#if defined(INDEXICON_RTREE_POINT) || defined(INDEXICON_RTREE_MBR) || defined(INDEXICON_OCTREE)
 const char* membership_contract = "closed_integer_ball";
 #else
 const char* membership_contract = "original_box_api_with_integer_ball_filter";
@@ -74,7 +74,7 @@ struct DiskOutput {
     }
 };
 
-#if defined(INDEXICON_RTREE_POINT) || defined(INDEXICON_OCTREE)
+#if defined(INDEXICON_RTREE_POINT) || defined(INDEXICON_RTREE_MBR) || defined(INDEXICON_OCTREE)
 enum class BallRelation { outside, inside, partial };
 
 BallRelation classify_box(const Coord* lower, const Coord* upper, const DiskOutput<3>& ball) {
@@ -184,7 +184,7 @@ Query make(Data& data, Entry entry, Box box) {
                 std::array<std::uint32_t,D> center;
                 std::copy_n(data.centers[q].begin(), D, center.begin());
                 DiskOutput<D> ball{*hits, center, data.radii[q]};
-#if defined(INDEXICON_RTREE_POINT) || defined(INDEXICON_OCTREE)
+#if defined(INDEXICON_RTREE_POINT) || defined(INDEXICON_RTREE_MBR) || defined(INDEXICON_OCTREE)
                 if constexpr (D == 3) {
                     query_ball(*tree, ball);
                 } else

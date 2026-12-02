@@ -21,7 +21,7 @@ All variants bulk-load the unchanged input points and use upstream default
 node capacities. The two MBR indexes represent each input point by a box with
 equal lower and upper corners. Binary scaling preserves all uint32 coordinates
 exactly. In 2D and 3D, each payload carries its original integer coordinates
-alongside its ID. In 3D the octree and point R-tree traverse the native nodes.
+alongside its ID. In 3D the octree and both R-tree variants traverse the native nodes.
 They skip a subtree if its nearest box point is outside the closed query ball,
 emit all its IDs if its farthest corner is inside, and test individual points
 at partially intersected leaves. For the other box-query adapters the output iterator applies the exact squared-distance test
