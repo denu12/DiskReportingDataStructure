@@ -23,7 +23,9 @@ are recorded in [publication status](docs/PUBLICATION.md).
 
 ## Recorded measurements
 
-The latest [completed 1 December 2026 snapshot](measurements/2026-12-01-final/README.md) records all 2,562 dimension-repair slots. Together with the [morning capture](measurements/2026-12-01/README.md), it includes the completed Kiddo f64, corrected Nabo, original SPRK dispatch-repair, and timeout-follow-up logs. Overlapping captures are not additional repetitions. Current result indexes select the declared implementation version and never backfill cases from older adapters.
+The latest [completed 3 December 2026 snapshot](measurements/2026-12-03/README.md) adds all 3,150 final runs for the updated 3D Boost variants and Indexicon octree/point R-tree. All runs succeeded, with matching batch counts. Current profiles and instance indexes select these versions across all 210 3D instances.
+
+The [completed 1 December 2026 snapshot](measurements/2026-12-01-final/README.md) records all 2,562 dimension-repair slots. Together with the [morning capture](measurements/2026-12-01/README.md), it includes the completed Kiddo f64, corrected Nabo, original SPRK dispatch-repair, and timeout-follow-up logs. Overlapping captures are not additional repetitions. Current result indexes select the declared implementation version and never backfill cases from older adapters.
 
 Indexicon and the native f64 exact higher-dimensional SPRK bridge are integrated.
 

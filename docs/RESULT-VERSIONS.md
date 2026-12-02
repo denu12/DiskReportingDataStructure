@@ -6,6 +6,8 @@ score, even when an older version completed that workload.
 
 ## Current capture and profiles
 
+The [3 December 3D reruns](../measurements/2026-12-03/README.md) replace the selected 3D results for Boost linear/quadratic/R-star and Indexicon octree/point R-tree on all 210 primary 3D instances. Their 1,050 current profiles each have three successful final repetitions. The measured source/version is explicit; previous observations remain historical, and no older timing is used as a fallback.
+
 [The 30 November capture](../measurements/2026-11-30/README.md) publishes completed Kiddo f64 and corrected Nabo measurements on all 819 disk instances, the completed original-SPRK dimension repair, and the partial runner-dimension repair. [Current profiles](../config/current-result-profiles.json) explicitly name replacement versions, including pending cases; instance run indexes contain `current_profiles` metadata. No fallback to an older adapter is allowed. PSI orthant-tree cases above 8D are unsupported without constructor overrides.
 
 ## Reviewed 2D disk selection
