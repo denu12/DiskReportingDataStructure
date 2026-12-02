@@ -23,6 +23,11 @@ def supported(name, dimension):
 
 
 def metadata(name):
+    if name in ('indexicon_octree', 'indexicon_rtree_point'):
+        return dict(display_name=LABELS[name],
+                    provenance='Indexicon ' + REVISION + '; exact ball traversal in 3D with subtree acceptance and pruning; box filtering in other supported dimensions',
+                    source_repairs=False, output_contract='point_ids_only',
+                    membership_contract='closed_integer_ball')
     return dict(display_name=LABELS[name],
                 provenance='Indexicon ' + REVISION + '; original box API, exact L2 filter (inline coordinates in 2D/3D)',
                 source_repairs=False, output_contract='point_ids_only',

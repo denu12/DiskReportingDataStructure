@@ -19,7 +19,11 @@
 
 const char* output_contract = "point_ids_only";
 const char* output_representation = "indexicon_value_ids";
+#if defined(INDEXICON_RTREE_POINT) || defined(INDEXICON_OCTREE)
+const char* membership_contract = "closed_integer_ball";
+#else
 const char* membership_contract = "original_box_api_with_integer_ball_filter";
+#endif
 
 namespace indexicon_adapter {
 using Id = std::size_t;
@@ -70,6 +74,77 @@ struct DiskOutput {
     }
 };
 
+#if defined(INDEXICON_RTREE_POINT) || defined(INDEXICON_OCTREE)
+enum class BallRelation { outside, inside, partial };
+
+BallRelation classify_box(const Coord* lower, const Coord* upper, const DiskOutput<3>& ball) {
+    Wide nearest = 0, farthest = 0;
+    for (Id axis = 0; axis < 3; ++axis) {
+        // Octree splits may fall between grid points. Rounding both bounds
+        // down encloses every integer point that the original cell contains.
+        const auto lo = std::uint64_t(lower[axis] * 0x1p32);
+        const auto hi = std::uint64_t(upper[axis] * 0x1p32);
+        const std::uint64_t c = ball.center[axis];
+        const auto near_delta = c < lo ? lo - c : c > hi ? c - hi : 0;
+        const auto far_delta = std::max(c < lo ? lo - c : c - lo,
+                                        c < hi ? hi - c : c - hi);
+        nearest += near_delta * near_delta;
+        farthest += far_delta * far_delta;
+    }
+    if (nearest > ball.radius2) return BallRelation::outside;
+    if (farthest <= ball.radius2) return BallRelation::inside;
+    return BallRelation::partial;
+}
+
+// The native subtree collectors emit payloads. Accepted points need only
+// their original IDs, including a separate ID for each duplicate.
+struct AcceptedIds {
+    std::vector<Id>& hits;
+    AcceptedIds& operator*() { return *this; }
+    AcceptedIds& operator++(int) { return *this; }
+    void operator=(const Candidate<3>& candidate) { hits.push_back(candidate.id); }
+};
+
+#if defined(INDEXICON_OCTREE)
+using Octree3D = OctreeNode<Coord, Candidate<3>>;
+void query_ball(const Octree3D& node, DiskOutput<3>& ball) {
+    if (node.isLeaf() && node.data.empty()) return;
+    auto relation = classify_box(node.bounds.data(), node.bounds.data() + 3, ball);
+    if (relation == BallRelation::outside) return;
+    if (relation == BallRelation::inside) {
+        AcceptedIds out{ball.hits};
+        node.queryDumpAll(out);
+    } else if (node.isLeaf()) {
+        for (const auto& point : node.data) ball = point.id;
+    } else {
+        for (const auto* child : node.children)
+            if (child) query_ball(*child, ball);
+    }
+}
+#else
+using RTree3D = RTree<Candidate<3>, Coord, 3>;
+void query_node(const RTree3D& tree, const RTree3D::NodeType& node, DiskOutput<3>& ball) {
+    const auto& box = node.bounds;
+    auto relation = classify_box(box.minCorner.coords.data(), box.maxCorner.coords.data(), ball);
+    if (relation == BallRelation::outside) return;
+    if (relation == BallRelation::inside) {
+        AcceptedIds out{ball.hits};
+        tree.queryDumpAll(&node, out);
+    } else if (node.isLeaf) {
+        for (const auto& item : static_cast<const RTree3D::LeafType&>(node).elements)
+            ball = item.second;
+    } else {
+        for (const auto& child : static_cast<const RTree3D::InternalType&>(node).children)
+            query_node(tree, *child.second, ball);
+    }
+}
+
+void query_ball(const RTree3D& tree, DiskOutput<3>& ball) {
+    query_node(tree, *tree.root, ball);
+}
+#endif
+#endif
+
 template<std::size_t D>
 auto bounds(const Data& data, Id q) {
     constexpr auto max = std::uint64_t(UINT32_MAX);
@@ -105,12 +180,21 @@ Query make(Data& data, Entry entry, Box box) {
         [&, tree, hits, box](Id q) {
             hits->clear();
             if (!tree) return;
-            auto [lo, hi] = bounds<D>(data, q);
             if constexpr (D <= 3) {
                 std::array<std::uint32_t,D> center;
                 std::copy_n(data.centers[q].begin(), D, center.begin());
-                tree->query(box(lo, hi), DiskOutput<D>{*hits, center, data.radii[q]});
+                DiskOutput<D> ball{*hits, center, data.radii[q]};
+#if defined(INDEXICON_RTREE_POINT) || defined(INDEXICON_OCTREE)
+                if constexpr (D == 3) {
+                    query_ball(*tree, ball);
+                } else
+#endif
+                {
+                    auto [lo, hi] = bounds<D>(data, q);
+                    tree->query(box(lo, hi), ball);
+                }
             } else {
+                auto [lo, hi] = bounds<D>(data, q);
                 tree->query(box(lo, hi), std::back_inserter(*hits));
                 std::erase_if(*hits, [&](Id id) { return !data.contains(id, q); });
             }

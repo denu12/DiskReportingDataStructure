@@ -2,7 +2,7 @@
 
 The Indexicon headers are vendored unchanged at revision
 [`69da8a3`](https://github.com/psimatis/Indexicon-Spatial-Library/tree/69da8a364f3437a1110d89b9ebeb99473dc25807),
-with the upstream MIT license. All ten variants use the native C++ range query.
+with the upstream MIT license.
 
 | Index | Variants | Upstream dimensions | Indexed data |
 | --- | ---: | --- | --- |
@@ -13,7 +13,7 @@ with the upstream MIT license. All ten variants use the native C++ range query.
 | Octree | 1 | 3D | Points |
 
 The five arbitrary-dimensional variants are instantiated for every dimension in
-the current workloads: 2–16, 32, 34, 96, 100, 128, 784, and 960. A 2D workload
+the current workloads: 2â€“16, 32, 34, 96, 100, 128, 784, and 960. A 2D workload
 can use nine variants; a 3D workload can use six. Other supported dimensions
 use five. These are static reporting competitors.
 
@@ -21,7 +21,10 @@ All variants bulk-load the unchanged input points and use upstream default
 node capacities. The two MBR indexes represent each input point by a box with
 equal lower and upper corners. Binary scaling preserves all uint32 coordinates
 exactly. In 2D and 3D, each payload carries its original integer coordinates
-alongside its ID. The output iterator applies the exact squared-distance test
+alongside its ID. In 3D the octree and point R-tree traverse the native nodes.
+They skip a subtree if its nearest box point is outside the closed query ball,
+emit all its IDs if its farthest corner is inside, and test individual points
+at partially intersected leaves. For the other box-query adapters the output iterator applies the exact squared-distance test
 as the native box traversal emits candidates, avoiding a second pass and random
 lookups in the input array. Higher dimensions use the ID-based post-filter.
 The output is a materialized vector of original point IDs, with distinct IDs

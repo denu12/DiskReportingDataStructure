@@ -32,6 +32,12 @@ def fixture(d):
     queries = [(zero,0),(zero,25),(zero,24),(high,0),(mid,0),(zero,MAX**2*d),
                (high,MAX**2*d-1),(mid,MAX**2//16)]
     queries += [(points[rng.randrange(len(points))],rng.randrange(1<<63)) for _ in range(9)]
+    if d == 3:
+        # The root splits halfway between these adjacent integer coordinates.
+        # Probe both sides with closed balls touching faces, edges and corners.
+        half = MAX // 2
+        points += [(half+x,half+y,half+z) for x in (0,1) for y in (0,1) for z in (0,1)]
+        queries += [((half+i,)*3,r2) for i in (0,1) for r2 in (0,1,2,3)]
     return points,queries
 
 
