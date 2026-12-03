@@ -23,7 +23,9 @@ are recorded in [publication status](docs/PUBLICATION.md).
 
 ## Recorded measurements
 
-The latest [completed 3 December 2026 snapshot](measurements/2026-12-03/README.md) adds all 3,150 final runs for the updated 3D Boost variants and Indexicon octree/point R-tree. All runs succeeded, with matching batch counts. Current profiles and instance indexes select these versions across all 210 3D instances.
+The latest [full 3D Indexicon MBR R-tree rerun](measurements/2026-12-03-mbr-3d/README.md) adds 630 successful final runs across all 210 primary 3D instances. Current profiles and instance indexes select the updated MBR version, with three final repetitions per instance.
+
+The [completed 3 December 2026 snapshot](measurements/2026-12-03/README.md) adds all 3,150 final runs for the updated 3D Boost variants and Indexicon octree/point R-tree. All runs succeeded, with matching batch counts. Current profiles and instance indexes select these versions across all 210 3D instances.
 
 The [completed 1 December 2026 snapshot](measurements/2026-12-01-final/README.md) records all 2,562 dimension-repair slots. Together with the [morning capture](measurements/2026-12-01/README.md), it includes the completed Kiddo f64, corrected Nabo, original SPRK dispatch-repair, and timeout-follow-up logs. Overlapping captures are not additional repetitions. Current result indexes select the declared implementation version and never backfill cases from older adapters.
 
