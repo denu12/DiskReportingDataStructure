@@ -85,7 +85,7 @@ package pins in the active `.venv`; do not install the two requirement sets
 over each other. The output must be absent or empty. Read `reproduction-report.json`,
 `unresolved-selection.json`, the selected-run/source provenance and the figure
 manifest before calling the output complete. Default `current_native` mode
-currently identifies 1,543 algorithm-instance pairs without complete eligible
+currently identifies 1,454 algorithm-instance pairs without complete eligible
 current-version measurements and exits 2. Source-version gaps and unresolved
 source selections are explicit; generated partial products do not make a complete
 reproduction. `--allow-unresolved` is an explicitly partial diagnostic, not a way

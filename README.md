@@ -28,7 +28,7 @@ python3 tools/audit_startup_coverage.py --disk . --square ../square --plan "$aud
 
 Prepare inputs first using [input acquisition and identities](docs/INPUT-REPRODUCTION.md).
 The default analysis requires current native-reporting adapter versions. It
-currently exits 2 with 1,543 missing current-version pairs, preserving partial
+currently exits 2 with 1,454 missing current-version pairs, preserving partial
 products and a gap ledger. The explicit historical mode reproduces the older
 as-written archive selection and labels its outputs accordingly; it does not
 certify those timings as measurements of current adapters.
@@ -77,6 +77,8 @@ are recorded in [publication status](docs/PUBLICATION.md).
 - **Understand the comparison:** [reporting contract and adaptations](docs/REPORTING.md), [experimental protocol](docs/EXPERIMENTS.md), and [third-party credits](docs/THIRD_PARTY.md).
 
 ## Recorded measurements
+
+The [completed3D native-reporting repair](measurements/2026-12-03-native-reporting-3d/README.md) publishes267 successful final runs across89 disk implementation–instance pairs. All3D current-version provenance gaps are repaired;1,454 higher-dimensional pairs remain queued. This shared disk snapshot preserves geometry and does not replace square timings.
 
 The latest [full 3D Indexicon MBR R-tree rerun](measurements/2026-12-03-mbr-3d/README.md) adds 630 successful final runs across all 210 primary 3D instances. Current profiles and instance indexes select the updated MBR version, with three final repetitions per instance.
 
