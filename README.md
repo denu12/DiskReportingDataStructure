@@ -2,6 +2,20 @@
 
 Research code and experiments for **Practical Distance Reporting by Sorting Along a Space-Filling Curve**.
 
+## Result tables
+
+[Read the complete results (PDF)](results.pdf) or use the [editable LaTeX source](results.tex).
+The report includes complete and partial final results. Historical-protocol values are marked V and kept separate from current-native comparisons. The compiler-only SPRK variant is excluded.
+
+Regenerate from the published archives without launching experiments:
+
+```sh
+python3 tools/results_report.py --output results.tex
+pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error results.tex
+pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error results.tex
+```
+
+LaTeX requires the standard geometry, booktabs, caption, hyperref and Latin Modern packages. The report's data snapshot time and source manifest are recorded in `docs/results-report-manifest.json`.
 ## Reproduce the paper
 
 Start with the [complete reproduction guide](docs/REPRODUCING.md). Use sibling

@@ -526,6 +526,68 @@
     ],
     "cgal_kd": [
       {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n31623_r0.322",
+          "algorithm": "cgal_kd",
+          "repetition": 1,
+          "dimension": 8,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796283973.9937987,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "14b64fd86f2b23aa339fe1fdacc0b52e502ad1a09c8746a10415993a5bef5963",
+          "expected_output_contract": "floating_points",
+          "output_contract": "floating_points",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/bin/check_cgal",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_uniform_points/prepared/dist_uniform_d8_n31623_r0.322.bin",
+            "cgal_kd",
+            "--bench"
+          ],
+          "program_sha256": "6d6ac50204e0e749b2c5e2a4af37b0b3bc1d994f7debfce65f45b4fa2310724b",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 15568,
+            "build_seconds": 0.00867467,
+            "query_seconds": 0.23625,
+            "output_contract": "floating_points",
+            "output_representation": "native_cgal_points",
+            "membership_contract": "original_f64_api"
+          },
+          "wall_seconds": 0.25220589293166995,
+          "native_output_path": "ESA_uniform_points/native/cgal_kd/9818baa48d8e82009b2abc75.json",
+          "native_output_sha256": "83fab9d4f5157c15a79bee9882da9422c4f25f30c84e01266d479de2621dc2b5",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_uniform_points/prepared/dist_uniform_d8_n31623_r0.322.bin",
+            "sha256": "14b64fd86f2b23aa339fe1fdacc0b52e502ad1a09c8746a10415993a5bef5963",
+            "dimension": 8,
+            "n": 31623,
+            "queries": 1000,
+            "inode": 6396635,
+            "size": 1059956,
+            "mtime_ns": 1791392281109747184,
+            "error": null
+          },
+          "finished_unix": 1796283974.246266
+        },
+        "source": {
+          "bundle": "measurements/2026-12-03-native-reporting-progress-084047/current/_queue-native-reporting-repair-20261203/ESA_uniform_points.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_uniform_points/jobs.jsonl"
+        }
+      },
+      {
         "source_run": "publication-remaining-20261007",
         "record": {
           "algorithm": "cgal_kd",
@@ -1104,6 +1166,68 @@
       }
     ],
     "esa_nanoflann": [
+      {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d8_n31623_r0.322",
+          "algorithm": "esa_nanoflann",
+          "repetition": 0,
+          "dimension": 8,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796286304.4348826,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "14b64fd86f2b23aa339fe1fdacc0b52e502ad1a09c8746a10415993a5bef5963",
+          "expected_output_contract": "point_ids_and_distances",
+          "output_contract": "point_ids_and_distances",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/bin/check_nano",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_uniform_points/prepared/dist_uniform_d8_n31623_r0.322.bin",
+            "esa_nanoflann",
+            "--bench"
+          ],
+          "program_sha256": "82c1e1bac3486e0b0c675d50e648876d256756d572d7e20bd309cda17d70ad24",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "dimension": 8,
+            "queries": 1000,
+            "answers": 15568,
+            "build_seconds": 0.00457231,
+            "query_seconds": 0.0603843,
+            "output_contract": "point_ids_and_distances",
+            "output_representation": "native_nanoflann_hits",
+            "membership_contract": "original_f64_api"
+          },
+          "wall_seconds": 0.07071123318746686,
+          "native_output_path": "ESA_uniform_points/native/esa_nanoflann/a906bc86cabbf8af175d9c3a.json",
+          "native_output_sha256": "881e00023431b60765559841828837c6dc5184798953197f650940ca74614540",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_uniform_points/prepared/dist_uniform_d8_n31623_r0.322.bin",
+            "sha256": "14b64fd86f2b23aa339fe1fdacc0b52e502ad1a09c8746a10415993a5bef5963",
+            "dimension": 8,
+            "n": 31623,
+            "queries": 1000,
+            "inode": 6396635,
+            "size": 1059956,
+            "mtime_ns": 1791392281109747184,
+            "error": null
+          },
+          "finished_unix": 1796286304.5058446
+        },
+        "source": {
+          "bundle": "measurements/2026-12-03-native-reporting-progress-084047/current/_queue-native-reporting-repair-20261203/ESA_uniform_points.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_uniform_points/jobs.jsonl"
+        }
+      },
       {
         "source_run": "publication-remaining-20261007",
         "record": {

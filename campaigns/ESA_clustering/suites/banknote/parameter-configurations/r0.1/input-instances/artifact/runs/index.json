@@ -158,6 +158,68 @@
     ],
     "boost_lin": [
       {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_clustering",
+          "case": "banknote_r0.1",
+          "algorithm": "boost_lin",
+          "repetition": 1,
+          "dimension": 4,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796286045.306359,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "ca127ba60f70ab344b03f1e38e859d5d369a884185e4587e02d478b98cc2b2b2",
+          "expected_output_contract": "integer_points",
+          "output_contract": "integer_points",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/bin/check_boost",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_clustering/prepared/banknote_r0.1.bin",
+            "boost_lin",
+            "--bench"
+          ],
+          "program_sha256": "4b3b0472e989b3942a351563ec5fb96be1e43b1fe6444ecba755434438763083",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "dimension": 4,
+            "queries": 1372,
+            "answers": 2342,
+            "build_seconds": 0.000104917,
+            "query_seconds": 0.000389059,
+            "output_contract": "integer_points",
+            "output_representation": "native_boost_points",
+            "membership_contract": "closed_integer_ball"
+          },
+          "wall_seconds": 0.003062301781028509,
+          "native_output_path": "ESA_clustering/native/boost_lin/c81b3d25f815f8145c184b69.json",
+          "native_output_sha256": "f39e65c7baafcd11829fc4a0cfb24027e5320ade5f099aa3a4c346b73fa45192",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_clustering/prepared/banknote_r0.1.bin",
+            "sha256": "ca127ba60f70ab344b03f1e38e859d5d369a884185e4587e02d478b98cc2b2b2",
+            "dimension": 4,
+            "n": 1372,
+            "queries": 1372,
+            "inode": 6217246,
+            "size": 65876,
+            "mtime_ns": 1791384079328479307,
+            "error": null
+          },
+          "finished_unix": 1796286045.3104308
+        },
+        "source": {
+          "bundle": "measurements/2026-12-03-native-reporting-progress-084047/current/_queue-native-reporting-repair-20261203/ESA_clustering.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_clustering/jobs.jsonl"
+        }
+      },
+      {
         "source_run": "publication-remaining-20261007",
         "record": {
           "algorithm": "boost_lin",
@@ -1388,6 +1450,67 @@
       }
     ],
     "esa_sklearn_kd": [
+      {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_clustering",
+          "case": "banknote_r0.1",
+          "algorithm": "esa_sklearn_kd",
+          "repetition": 0,
+          "dimension": 4,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796283807.152839,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "ca127ba60f70ab344b03f1e38e859d5d369a884185e4587e02d478b98cc2b2b2",
+          "expected_output_contract": "point_ids_only",
+          "output_contract": "point_ids_only",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/SFC-Index/toolchains/esa-python/bin/python",
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/source/src/runner/dimensional/python_check.py",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_clustering/prepared/banknote_r0.1.bin",
+            "esa_sklearn_kd",
+            "--bench"
+          ],
+          "program_sha256": "1915c5af77ee77ad156196d8b9a13d3f2292182a81510c42f9fae1746a47935f",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "queries": 1372,
+            "answers": 2342,
+            "build_seconds": 0.0009715422056615353,
+            "query_seconds": 0.04671330703422427,
+            "output_contract": "point_ids_only",
+            "membership_contract": "original_f64_api"
+          },
+          "wall_seconds": 0.6019958560355008,
+          "native_output_path": "ESA_clustering/native/esa_sklearn_kd/4cba568f9a73f2e480649d20.json",
+          "native_output_sha256": "858c3e2fdc6b5da6398fd6c055ba685837d548a15f6bacc204a600672fcd7d37",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_clustering/prepared/banknote_r0.1.bin",
+            "sha256": "ca127ba60f70ab344b03f1e38e859d5d369a884185e4587e02d478b98cc2b2b2",
+            "dimension": 4,
+            "n": 1372,
+            "queries": 1372,
+            "inode": 6217246,
+            "size": 65876,
+            "mtime_ns": 1791384079328479307,
+            "error": null
+          },
+          "finished_unix": 1796283807.755155
+        },
+        "source": {
+          "bundle": "measurements/2026-12-03-native-reporting-progress-084047/current/_queue-native-reporting-repair-20261203/ESA_clustering.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_clustering/jobs.jsonl"
+        }
+      },
       {
         "source_run": "publication-remaining-20261007",
         "record": {

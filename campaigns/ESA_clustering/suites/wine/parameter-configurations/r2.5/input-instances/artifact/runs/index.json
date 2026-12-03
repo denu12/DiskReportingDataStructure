@@ -84,6 +84,68 @@
     ],
     "ann_fr": [
       {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_clustering",
+          "case": "wine_r2.5",
+          "algorithm": "ann_fr",
+          "repetition": 1,
+          "dimension": 13,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796284289.435304,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "17171dd61479d7b7293f7fc4c94d3223508768103f781218703b9e7a503737bc",
+          "expected_output_contract": "point_ids_only",
+          "output_contract": "point_ids_only",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/bin/check_ann",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_clustering/prepared/wine_r2.5.bin",
+            "ann_fr",
+            "--bench"
+          ],
+          "program_sha256": "87bd0f7d1a3167371fe86e1182d1d5e320870e43bab6d472a23a66b8d1163210",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "dimension": 13,
+            "queries": 178,
+            "answers": 1752,
+            "build_seconds": 5.4132e-05,
+            "query_seconds": 0.000889518,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_ann_indices",
+            "membership_contract": "original_f64_api"
+          },
+          "wall_seconds": 0.003302181139588356,
+          "native_output_path": "ESA_clustering/native/ann_fr/26c278223508eb2a8ab95603.json",
+          "native_output_sha256": "854ebbe9105f89dc7c34c16a9bb27a2fcf113104d99e54020902815ff17f9cff",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_clustering/prepared/wine_r2.5.bin",
+            "sha256": "17171dd61479d7b7293f7fc4c94d3223508768103f781218703b9e7a503737bc",
+            "dimension": 13,
+            "n": 178,
+            "queries": 178,
+            "inode": 6217293,
+            "size": 21380,
+            "mtime_ns": 1791384079500479292,
+            "error": null
+          },
+          "finished_unix": 1796284289.4389257
+        },
+        "source": {
+          "bundle": "measurements/2026-12-03-native-reporting-progress-084047/current/_queue-native-reporting-repair-20261203/ESA_clustering.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_clustering/jobs.jsonl"
+        }
+      },
+      {
         "source_run": "publication-remaining-20261007",
         "record": {
           "algorithm": "ann_fr",
@@ -158,6 +220,130 @@
     ],
     "boost_lin": [
       {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_clustering",
+          "case": "wine_r2.5",
+          "algorithm": "boost_lin",
+          "repetition": 1,
+          "dimension": 13,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796283871.587134,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "17171dd61479d7b7293f7fc4c94d3223508768103f781218703b9e7a503737bc",
+          "expected_output_contract": "integer_points",
+          "output_contract": "integer_points",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/bin/check_boost",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_clustering/prepared/wine_r2.5.bin",
+            "boost_lin",
+            "--bench"
+          ],
+          "program_sha256": "4b3b0472e989b3942a351563ec5fb96be1e43b1fe6444ecba755434438763083",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "dimension": 13,
+            "queries": 178,
+            "answers": 1752,
+            "build_seconds": 3.3373e-05,
+            "query_seconds": 0.000334026,
+            "output_contract": "integer_points",
+            "output_representation": "native_boost_points",
+            "membership_contract": "closed_integer_ball"
+          },
+          "wall_seconds": 0.0027067549526691437,
+          "native_output_path": "ESA_clustering/native/boost_lin/56d954f1d771bcb971c54a0e.json",
+          "native_output_sha256": "fe3cc4e63228bb67bafaeff8895bb6b3df336c12a6389f48402afa4734fe0803",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_clustering/prepared/wine_r2.5.bin",
+            "sha256": "17171dd61479d7b7293f7fc4c94d3223508768103f781218703b9e7a503737bc",
+            "dimension": 13,
+            "n": 178,
+            "queries": 178,
+            "inode": 6217293,
+            "size": 21380,
+            "mtime_ns": 1791384079500479292,
+            "error": null
+          },
+          "finished_unix": 1796283871.5908463
+        },
+        "source": {
+          "bundle": "measurements/2026-12-03-native-reporting-progress-084047/current/_queue-native-reporting-repair-20261203/ESA_clustering.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_clustering/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_clustering",
+          "case": "wine_r2.5",
+          "algorithm": "boost_lin",
+          "repetition": 2,
+          "dimension": 13,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796284664.3259,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "17171dd61479d7b7293f7fc4c94d3223508768103f781218703b9e7a503737bc",
+          "expected_output_contract": "integer_points",
+          "output_contract": "integer_points",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/bin/check_boost",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_clustering/prepared/wine_r2.5.bin",
+            "boost_lin",
+            "--bench"
+          ],
+          "program_sha256": "4b3b0472e989b3942a351563ec5fb96be1e43b1fe6444ecba755434438763083",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "dimension": 13,
+            "queries": 178,
+            "answers": 1752,
+            "build_seconds": 3.3042e-05,
+            "query_seconds": 0.000325631,
+            "output_contract": "integer_points",
+            "output_representation": "native_boost_points",
+            "membership_contract": "closed_integer_ball"
+          },
+          "wall_seconds": 0.0027084886096417904,
+          "native_output_path": "ESA_clustering/native/boost_lin/f908d149bb0cfa2f5bf20076.json",
+          "native_output_sha256": "039c99c5ba22447f52d2912555b835b03de48825acb4dc0b223e955bf841f186",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_clustering/prepared/wine_r2.5.bin",
+            "sha256": "17171dd61479d7b7293f7fc4c94d3223508768103f781218703b9e7a503737bc",
+            "dimension": 13,
+            "n": 178,
+            "queries": 178,
+            "inode": 6217293,
+            "size": 21380,
+            "mtime_ns": 1791384079500479292,
+            "error": null
+          },
+          "finished_unix": 1796284664.329645
+        },
+        "source": {
+          "bundle": "measurements/2026-12-03-native-reporting-progress-084047/current/_queue-native-reporting-repair-20261203/ESA_clustering.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_clustering/jobs.jsonl"
+        }
+      },
+      {
         "source_run": "publication-remaining-20261007",
         "record": {
           "algorithm": "boost_lin",
@@ -231,6 +417,68 @@
       }
     ],
     "boost_quad": [
+      {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_clustering",
+          "case": "wine_r2.5",
+          "algorithm": "boost_quad",
+          "repetition": 2,
+          "dimension": 13,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796283829.9559972,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "17171dd61479d7b7293f7fc4c94d3223508768103f781218703b9e7a503737bc",
+          "expected_output_contract": "integer_points",
+          "output_contract": "integer_points",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/bin/check_boost",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_clustering/prepared/wine_r2.5.bin",
+            "boost_quad",
+            "--bench"
+          ],
+          "program_sha256": "4b3b0472e989b3942a351563ec5fb96be1e43b1fe6444ecba755434438763083",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "dimension": 13,
+            "queries": 178,
+            "answers": 1752,
+            "build_seconds": 2.9285e-05,
+            "query_seconds": 0.000320952,
+            "output_contract": "integer_points",
+            "output_representation": "native_boost_points",
+            "membership_contract": "closed_integer_ball"
+          },
+          "wall_seconds": 0.002490660175681114,
+          "native_output_path": "ESA_clustering/native/boost_quad/1589fdcf187fa052e22ea81d.json",
+          "native_output_sha256": "eac1eea45a0319a7f106c57b9db7b3b25cdd8ff67b3eec81773a2d6201415cff",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_clustering/prepared/wine_r2.5.bin",
+            "sha256": "17171dd61479d7b7293f7fc4c94d3223508768103f781218703b9e7a503737bc",
+            "dimension": 13,
+            "n": 178,
+            "queries": 178,
+            "inode": 6217293,
+            "size": 21380,
+            "mtime_ns": 1791384079500479292,
+            "error": null
+          },
+          "finished_unix": 1796283829.95948
+        },
+        "source": {
+          "bundle": "measurements/2026-12-03-native-reporting-progress-084047/current/_queue-native-reporting-repair-20261203/ESA_clustering.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_clustering/jobs.jsonl"
+        }
+      },
       {
         "source_run": "publication-remaining-20261007",
         "record": {
@@ -1315,6 +1563,67 @@
     ],
     "esa_sklearn_ball": [
       {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_clustering",
+          "case": "wine_r2.5",
+          "algorithm": "esa_sklearn_ball",
+          "repetition": 1,
+          "dimension": 13,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796283984.681244,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "17171dd61479d7b7293f7fc4c94d3223508768103f781218703b9e7a503737bc",
+          "expected_output_contract": "point_ids_only",
+          "output_contract": "point_ids_only",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/SFC-Index/toolchains/esa-python/bin/python",
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/source/src/runner/dimensional/python_check.py",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_clustering/prepared/wine_r2.5.bin",
+            "esa_sklearn_ball",
+            "--bench"
+          ],
+          "program_sha256": "1915c5af77ee77ad156196d8b9a13d3f2292182a81510c42f9fae1746a47935f",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "queries": 178,
+            "answers": 1752,
+            "build_seconds": 0.0007944190874695778,
+            "query_seconds": 0.0062434058636426926,
+            "output_contract": "point_ids_only",
+            "membership_contract": "original_f64_api"
+          },
+          "wall_seconds": 0.5568872578442097,
+          "native_output_path": "ESA_clustering/native/esa_sklearn_ball/2a6bcf47ac1a30552db83271.json",
+          "native_output_sha256": "5cb7a4fe5edc721ddfbd081c4f035834176d6d638480af19d00714bab7dcefa9",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_clustering/prepared/wine_r2.5.bin",
+            "sha256": "17171dd61479d7b7293f7fc4c94d3223508768103f781218703b9e7a503737bc",
+            "dimension": 13,
+            "n": 178,
+            "queries": 178,
+            "inode": 6217293,
+            "size": 21380,
+            "mtime_ns": 1791384079500479292,
+            "error": null
+          },
+          "finished_unix": 1796283985.2384663
+        },
+        "source": {
+          "bundle": "measurements/2026-12-03-native-reporting-progress-084047/current/_queue-native-reporting-repair-20261203/ESA_clustering.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_clustering/jobs.jsonl"
+        }
+      },
+      {
         "source_run": "publication-remaining-20261007",
         "record": {
           "algorithm": "esa_sklearn_ball",
@@ -1388,6 +1697,67 @@
       }
     ],
     "esa_sklearn_kd": [
+      {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_clustering",
+          "case": "wine_r2.5",
+          "algorithm": "esa_sklearn_kd",
+          "repetition": 2,
+          "dimension": 13,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796286058.6737714,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "17171dd61479d7b7293f7fc4c94d3223508768103f781218703b9e7a503737bc",
+          "expected_output_contract": "point_ids_only",
+          "output_contract": "point_ids_only",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/SFC-Index/toolchains/esa-python/bin/python",
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/source/src/runner/dimensional/python_check.py",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_clustering/prepared/wine_r2.5.bin",
+            "esa_sklearn_kd",
+            "--bench"
+          ],
+          "program_sha256": "1915c5af77ee77ad156196d8b9a13d3f2292182a81510c42f9fae1746a47935f",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "queries": 178,
+            "answers": 1752,
+            "build_seconds": 0.0007977262139320374,
+            "query_seconds": 0.006342723034322262,
+            "output_contract": "point_ids_only",
+            "membership_contract": "original_f64_api"
+          },
+          "wall_seconds": 0.5605255896225572,
+          "native_output_path": "ESA_clustering/native/esa_sklearn_kd/fa39a8e86d05d304efb0cfb9.json",
+          "native_output_sha256": "ac1eef8f7923a98a1b4d71e03b8e933a78cb8d21921df56db46f61c3791f14f4",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_clustering/prepared/wine_r2.5.bin",
+            "sha256": "17171dd61479d7b7293f7fc4c94d3223508768103f781218703b9e7a503737bc",
+            "dimension": 13,
+            "n": 178,
+            "queries": 178,
+            "inode": 6217293,
+            "size": 21380,
+            "mtime_ns": 1791384079500479292,
+            "error": null
+          },
+          "finished_unix": 1796286059.234626
+        },
+        "source": {
+          "bundle": "measurements/2026-12-03-native-reporting-progress-084047/current/_queue-native-reporting-repair-20261203/ESA_clustering.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_clustering/jobs.jsonl"
+        }
+      },
       {
         "source_run": "publication-remaining-20261007",
         "record": {

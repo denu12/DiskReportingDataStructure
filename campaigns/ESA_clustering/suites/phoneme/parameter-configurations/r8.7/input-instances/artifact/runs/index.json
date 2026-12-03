@@ -158,6 +158,68 @@
     ],
     "boost_lin": [
       {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_clustering",
+          "case": "phoneme_r8.7",
+          "algorithm": "boost_lin",
+          "repetition": 1,
+          "dimension": 5,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796286159.8166175,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "4da65f57c6bd228c24810dc501f3d1f031c1eb88808b4ee9b2f42b00d1f6d563",
+          "expected_output_contract": "integer_points",
+          "output_contract": "integer_points",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/bin/check_boost",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_clustering/prepared/phoneme_r8.7.bin",
+            "boost_lin",
+            "--bench"
+          ],
+          "program_sha256": "4b3b0472e989b3942a351563ec5fb96be1e43b1fe6444ecba755434438763083",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "dimension": 5,
+            "queries": 5404,
+            "answers": 29203216,
+            "build_seconds": 0.000489849,
+            "query_seconds": 0.146536,
+            "output_contract": "integer_points",
+            "output_representation": "native_boost_points",
+            "membership_contract": "closed_integer_ball"
+          },
+          "wall_seconds": 0.15039631072431803,
+          "native_output_path": "ESA_clustering/native/boost_lin/4e7c698e09b2bd3f3c9bcd09.json",
+          "native_output_sha256": "8dfe23ab634990ef494c3d2ee11fb9e9970cc5ef355899c9f30d25920a229fa9",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_clustering/prepared/phoneme_r8.7.bin",
+            "sha256": "4da65f57c6bd228c24810dc501f3d1f031c1eb88808b4ee9b2f42b00d1f6d563",
+            "dimension": 5,
+            "n": 5404,
+            "queries": 5404,
+            "inode": 6217281,
+            "size": 302644,
+            "mtime_ns": 1791384079453479296,
+            "error": null
+          },
+          "finished_unix": 1796286159.9680088
+        },
+        "source": {
+          "bundle": "measurements/2026-12-03-native-reporting-progress-084047/current/_queue-native-reporting-repair-20261203/ESA_clustering.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_clustering/jobs.jsonl"
+        }
+      },
+      {
         "source_run": "publication-remaining-20261007",
         "record": {
           "algorithm": "boost_lin",

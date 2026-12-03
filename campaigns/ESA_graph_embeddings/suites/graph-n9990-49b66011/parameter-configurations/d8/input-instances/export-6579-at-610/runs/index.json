@@ -1098,6 +1098,68 @@
         }
       },
       {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_6579@610_dim-8",
+          "algorithm": "cgal_kd",
+          "repetition": 1,
+          "dimension": 8,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796285276.5439422,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "5c54635c2fda2b47891e16c1495497e52488758e6ded1e59bc5a5546c0a5cdaf",
+          "expected_output_contract": "floating_points",
+          "output_contract": "floating_points",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/bin/check_cgal",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_6579@610_dim-8.bin",
+            "cgal_kd",
+            "--bench"
+          ],
+          "program_sha256": "6d6ac50204e0e749b2c5e2a4af37b0b3bc1d994f7debfce65f45b4fa2310724b",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "dimension": 8,
+            "queries": 9990,
+            "answers": 443097,
+            "build_seconds": 0.00265774,
+            "query_seconds": 0.365136,
+            "output_contract": "floating_points",
+            "output_representation": "native_cgal_points",
+            "membership_contract": "original_f64_api"
+          },
+          "wall_seconds": 0.37329123727977276,
+          "native_output_path": "ESA_graph_embeddings/native/cgal_kd/602e11a4d20bf25b9a4ffd39.json",
+          "native_output_sha256": "9ab5b4518ffcb9a9fc430200aafd99dcb83179d710bb3caf9b1b1593d78a9acf",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_6579@610_dim-8.bin",
+            "sha256": "5c54635c2fda2b47891e16c1495497e52488758e6ded1e59bc5a5546c0a5cdaf",
+            "dimension": 8,
+            "n": 9990,
+            "queries": 9990,
+            "inode": 5975285,
+            "size": 799220,
+            "mtime_ns": 1791373753803401004,
+            "error": null
+          },
+          "finished_unix": 1796285276.917498
+        },
+        "source": {
+          "bundle": "measurements/2026-12-03-native-reporting-progress-084047/current/_queue-native-reporting-repair-20261203/ESA_graph_embeddings.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_graph_embeddings/jobs.jsonl"
+        }
+      },
+      {
         "source_run": "publication-remaining-20261007",
         "record": {
           "algorithm": "cgal_kd",

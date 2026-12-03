@@ -84,6 +84,68 @@
     ],
     "ann_fr": [
       {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_clustering",
+          "case": "ecoli_r0.8",
+          "algorithm": "ann_fr",
+          "repetition": 1,
+          "dimension": 7,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796283741.6674683,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "ae4b94bb1934b2efe5fec0b5d6a22b757257014f7a2384e213db2014e919497c",
+          "expected_output_contract": "point_ids_only",
+          "output_contract": "point_ids_only",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/bin/check_ann",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_clustering/prepared/ecoli_r0.8.bin",
+            "ann_fr",
+            "--bench"
+          ],
+          "program_sha256": "87bd0f7d1a3167371fe86e1182d1d5e320870e43bab6d472a23a66b8d1163210",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "dimension": 7,
+            "queries": 336,
+            "answers": 2218,
+            "build_seconds": 8.3487e-05,
+            "query_seconds": 0.000693099,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_ann_indices",
+            "membership_contract": "original_f64_api"
+          },
+          "wall_seconds": 0.002733214758336544,
+          "native_output_path": "ESA_clustering/native/ann_fr/fbaed9663b9a3f0b106ee924.json",
+          "native_output_sha256": "85f54a396e9f5894b0fcf95a6f2eb6388e8ecd2b628651a4309dcda31b6ce857",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_clustering/prepared/ecoli_r0.8.bin",
+            "sha256": "ae4b94bb1934b2efe5fec0b5d6a22b757257014f7a2384e213db2014e919497c",
+            "dimension": 7,
+            "n": 336,
+            "queries": 336,
+            "inode": 6217273,
+            "size": 24212,
+            "mtime_ns": 1791384079393479301,
+            "error": null
+          },
+          "finished_unix": 1796283741.670482
+        },
+        "source": {
+          "bundle": "measurements/2026-12-03-native-reporting-progress-084047/current/_queue-native-reporting-repair-20261203/ESA_clustering.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_clustering/jobs.jsonl"
+        }
+      },
+      {
         "source_run": "publication-remaining-20261007",
         "record": {
           "algorithm": "ann_fr",
@@ -1462,6 +1524,67 @@
       }
     ],
     "esa_snn": [
+      {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_clustering",
+          "case": "ecoli_r0.8",
+          "algorithm": "esa_snn",
+          "repetition": 2,
+          "dimension": 7,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796284663.7738762,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "ae4b94bb1934b2efe5fec0b5d6a22b757257014f7a2384e213db2014e919497c",
+          "expected_output_contract": "point_ids_only",
+          "output_contract": "point_ids_only",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/SFC-Index/toolchains/esa-python/bin/python",
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/source/src/runner/dimensional/python_check.py",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_clustering/prepared/ecoli_r0.8.bin",
+            "esa_snn",
+            "--bench"
+          ],
+          "program_sha256": "1915c5af77ee77ad156196d8b9a13d3f2292182a81510c42f9fae1746a47935f",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "queries": 336,
+            "answers": 2218,
+            "build_seconds": 0.00046168500557541847,
+            "query_seconds": 0.003764649387449026,
+            "output_contract": "point_ids_only",
+            "membership_contract": "original_f64_api"
+          },
+          "wall_seconds": 0.1206205920316279,
+          "native_output_path": "ESA_clustering/native/esa_snn/b4c73e0451f89689275f2b87.json",
+          "native_output_sha256": "82feb2488b1e7e6d269e94d9f04c2da053dfb90a6b965a657944dea3d9d2b10f",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_clustering/prepared/ecoli_r0.8.bin",
+            "sha256": "ae4b94bb1934b2efe5fec0b5d6a22b757257014f7a2384e213db2014e919497c",
+            "dimension": 7,
+            "n": 336,
+            "queries": 336,
+            "inode": 6217273,
+            "size": 24212,
+            "mtime_ns": 1791384079393479301,
+            "error": null
+          },
+          "finished_unix": 1796284663.8948052
+        },
+        "source": {
+          "bundle": "measurements/2026-12-03-native-reporting-progress-084047/current/_queue-native-reporting-repair-20261203/ESA_clustering.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_clustering/jobs.jsonl"
+        }
+      },
       {
         "source_run": "publication-remaining-20261007",
         "record": {

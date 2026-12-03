@@ -126,6 +126,68 @@
     ],
     "ann_fr": [
       {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_clustering",
+          "case": "dermatology_r5",
+          "algorithm": "ann_fr",
+          "repetition": 1,
+          "dimension": 34,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796286243.2025616,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "5981fa3273f378a6712a670d57304803d1a6794803e505af49f3b33874ee3abf",
+          "expected_output_contract": "point_ids_only",
+          "output_contract": "point_ids_only",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/bin/check_ann",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_clustering/prepared/dermatology_r5.bin",
+            "ann_fr",
+            "--bench"
+          ],
+          "program_sha256": "87bd0f7d1a3167371fe86e1182d1d5e320870e43bab6d472a23a66b8d1163210",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "dimension": 34,
+            "queries": 358,
+            "answers": 12346,
+            "build_seconds": 0.000125665,
+            "query_seconds": 0.00646445,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_ann_indices",
+            "membership_contract": "original_f64_api"
+          },
+          "wall_seconds": 0.00909815775230527,
+          "native_output_path": "ESA_clustering/native/ann_fr/cd96719d0dd22ffb76627d16.json",
+          "native_output_sha256": "690dff635ee6aed50db3123647e8dc69371be95e29ad88484ec46cab53ce61f3",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_clustering/prepared/dermatology_r5.bin",
+            "sha256": "5981fa3273f378a6712a670d57304803d1a6794803e505af49f3b33874ee3abf",
+            "dimension": 34,
+            "n": 358,
+            "queries": 358,
+            "inode": 6217257,
+            "size": 103124,
+            "mtime_ns": 1791384079353479305,
+            "error": null
+          },
+          "finished_unix": 1796286243.2119582
+        },
+        "source": {
+          "bundle": "measurements/2026-12-03-native-reporting-progress-084047/current/_queue-native-reporting-repair-20261203/ESA_clustering.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_clustering/jobs.jsonl"
+        }
+      },
+      {
         "source_run": "publication-remaining-20261007",
         "record": {
           "algorithm": "ann_fr",

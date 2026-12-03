@@ -126,6 +126,68 @@
     ],
     "ann_fr": [
       {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_uniform_points",
+          "case": "dist_uniform_d32_n100000_r1.117",
+          "algorithm": "ann_fr",
+          "repetition": 1,
+          "dimension": 32,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796284612.8574986,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "18f543cffe18606014092b302a2d1aac761583f452e535371c4e2c868e119a0d",
+          "expected_output_contract": "point_ids_only",
+          "output_contract": "point_ids_only",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/bin/check_ann",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_uniform_points/prepared/dist_uniform_d32_n100000_r1.117.bin",
+            "ann_fr",
+            "--bench"
+          ],
+          "program_sha256": "87bd0f7d1a3167371fe86e1182d1d5e320870e43bab6d472a23a66b8d1163210",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "dimension": 32,
+            "queries": 1000,
+            "answers": 12527,
+            "build_seconds": 0.112923,
+            "query_seconds": 16.207,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_ann_indices",
+            "membership_contract": "original_f64_api"
+          },
+          "wall_seconds": 16.362971403170377,
+          "native_output_path": "ESA_uniform_points/native/ann_fr/75cf507d339e69766086d97d.json",
+          "native_output_sha256": "3c01dc9ee778d911859c2f8cd1c524887513f2c18f62deaa924b6789c8e322db",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_uniform_points/prepared/dist_uniform_d32_n100000_r1.117.bin",
+            "sha256": "18f543cffe18606014092b302a2d1aac761583f452e535371c4e2c868e119a0d",
+            "dimension": 32,
+            "n": 100000,
+            "queries": 1000,
+            "inode": 6396584,
+            "size": 12944020,
+            "mtime_ns": 1791392251822749798,
+            "error": null
+          },
+          "finished_unix": 1796284629.2209017
+        },
+        "source": {
+          "bundle": "measurements/2026-12-03-native-reporting-progress-084047/current/_queue-native-reporting-repair-20261203/ESA_uniform_points.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_uniform_points/jobs.jsonl"
+        }
+      },
+      {
         "source_run": "publication-remaining-20261007",
         "record": {
           "algorithm": "ann_fr",
