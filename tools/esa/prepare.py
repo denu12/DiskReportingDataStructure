@@ -128,16 +128,16 @@ def convert(case, files, output, format2d):
         mean_radius_original=total_radius/q, mean_radius_grid=(total_radius/q)*scale))
 
 
-def prepare(name, source, archives):
+def prepare(name, source, archives, data_root=None):
     specification = generation_file(ROOT,name)
-    spec = json.loads(specification.read_text()); root = ROOT/'data'/name
+    spec = json.loads(specification.read_text()); root = (data_root if data_root is not None else ROOT/'data')/name
     root.mkdir(parents=True, exist_ok=True)
     rows = []
     for case in spec['cases']:
-        metadata = root/'metadata'/(case['id']+'.json')
+        metadata_file = root/'metadata'/(case['id']+'.json')
         fingerprint = hashlib.sha256(json.dumps(case, sort_keys=True).encode()).hexdigest()
-        if metadata.exists():
-            row = json.loads(metadata.read_text())
+        if metadata_file.exists():
+            row = json.loads(metadata_file.read_text())
             if row.get('spec_sha256') == fingerprint and sha(root/row['path']) == row['sha256']:
                 rows.append(row); continue
         row = dict(case, spec_sha256=fingerprint)
@@ -149,7 +149,7 @@ def prepare(name, source, archives):
         output = root/'prepared'/(case['id']+'.bin')
         row.update(convert(case, files, output, spec['input_format'] == 'ESA2D01'))
         row.update(status='ready', path=os.path.relpath(output, root).replace(os.sep, '/'), sha256=sha(output))
-        save(metadata, row); rows.append(row)
+        save(metadata_file, row); rows.append(row)
         print(name, case['id'], 'ready', flush=True)
     manifest = dict(spec, specification_sha256=sha(specification), cases=rows,
                     status='ready' if all(c['status'] == 'ready' for c in rows) else 'awaiting_data')
@@ -161,16 +161,20 @@ def prepare(name, source, archives):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--campaign', nargs='+', required=True, help='Campaign names, or all')
-    ap.add_argument('--source', type=Path, default=ROOT/'data/ESA/source')
-    ap.add_argument('--archives', type=Path, default=ROOT/'data/ESA/archives')
+    ap.add_argument('--data-root', type=Path, default=ROOT/'data', help='Prepared campaign and source-cache parent; defaults to data/')
+    ap.add_argument('--source', type=Path, help='Override the source CSV cache')
+    ap.add_argument('--archives', type=Path, help='Override the downloaded ZIP cache')
     ap.add_argument('--existing-only', action='store_true', help='Allow an inventory with explicitly missing cases')
     args = ap.parse_args()
     index = json.loads((ROOT/'config/esa-workloads.json').read_text())
     known = [r['name'] for r in index['full']+index['native_2d']]
     names = known if args.campaign == ['all'] else args.campaign
     if not set(names) <= set(known): ap.error('Unknown ESA campaign')
-    summaries = [prepare(n, args.source, args.archives) for n in names]
-    save(ROOT/'data/ESA/preparation-status.json', summaries)
+    data_root = args.data_root.resolve()
+    source = args.source if args.source is not None else data_root/'ESA/source'
+    archives = args.archives if args.archives is not None else data_root/'ESA/archives'
+    summaries = [prepare(n, source, archives, data_root) for n in names]
+    save(data_root/'ESA/preparation-status.json', summaries)
     print(json.dumps(summaries, indent=2))
     if not args.existing_only and any(s['status'] != 'ready' for s in summaries):
         raise SystemExit('Source data missing; see manifests and docs/ESA-WORKLOADS.md. No partial campaign is runnable.')

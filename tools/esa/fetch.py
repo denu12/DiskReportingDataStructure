@@ -20,7 +20,11 @@ def download(url, target, expected_size=None, md5=None):
     if not target.exists():
         partial = target.with_suffix(target.suffix+'.partial')
         offset = partial.stat().st_size if partial.exists() else 0
-        request = urllib.request.Request(url, headers={'Range': f'bytes={offset}-'} if offset else {})
+        # Some public mirrors reject urllib's default user agent even though
+        # their browser downloads are public. Keep range checks unchanged.
+        headers = {'User-Agent': 'Mozilla/5.0 (DiskRangeReport artifact reproduction)'}
+        if offset: headers['Range'] = f'bytes={offset}-'
+        request = urllib.request.Request(url, headers=headers)
         with urllib.request.urlopen(request, timeout=120) as response:
             if offset and (getattr(response, 'status', None) != 206 or not response.headers.get('Content-Range', '').startswith(f'bytes {offset}-')):
                 raise RuntimeError('Resume range not honored: '+url)
@@ -48,8 +52,9 @@ def download(url, target, expected_size=None, md5=None):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--families', nargs='+', choices=FAMILIES, default=FAMILIES)
+    ap.add_argument('--data-root', type=Path, default=ROOT/'data', help='Prepared campaign and source-cache parent; defaults to data/')
     args = ap.parse_args()
-    data = ROOT/'data/ESA'; source = data/'source'; archives = data/'archives'
+    data = args.data_root.resolve()/'ESA'; source = data/'source'; archives = data/'archives'
     archive_names = {'graph_embeddings': 'embedding_data.zip', 'uniform_points': 'distributions.zip', 'geographical': 'poi.zip'}
     if any(f in archive_names for f in args.families):
         record_path = data/'zenodo-record.json'
@@ -74,7 +79,7 @@ def main():
     if 'high_dimensional' in args.families:
         cache = work/'data/realworld/nearest_neighbor_data/.download_cache'
         for name in ['fashion-mnist-784-euclidean.hdf5', 'gist-960-euclidean.hdf5', 'glove-100-angular.hdf5', 'deep-image-96-angular.hdf5']:
-            download('http://ann-benchmarks.com/'+name, cache/name)
+            download('https://ann-benchmarks.com/'+name, cache/name)
         for name in ['siftsmall', 'sift']:
             archive = cache/(name+'.tar.gz')
             download('ftp://ftp.irisa.fr/local/texmex/corpus/'+name+'.tar.gz', archive)
