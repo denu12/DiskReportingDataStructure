@@ -1,6 +1,8 @@
-# DiskRangeReport
+# Disk reporting
 
-Research code and experiments for **Practical Distance Reporting by Sorting Along a Space-Filling Curve**.
+Research code and experiments for **Disk Reporting by Sorting Along a Space-Filling Curve**.
+
+Given a query centre and a radius, report every stored point whose Euclidean distance from the centre is at most that radius. The paper calls this *disk reporting* in every dimension. The query region is a closed disk in 2D and a closed ball in higher dimensions.
 
 ## Result tables
 
@@ -75,12 +77,11 @@ This command requires prepared production inputs and native user systemd; it was
 not run as a smoke test. See the guide for input-root limitations, exact scopes,
 prerequisites and interpretation of incomplete reports.
 
-Distance reporting asks which stored points lie within a given distance of a query location. In two dimensions, this means listing every point inside a disk. This project studies a simple index: sort integer points in Morton (Z-)order, locate short contiguous ranges of candidates, and scan those ranges while checking the actual distance. We compare construction and query costs with established spatial indexes. A separate dynamic theater studies updates in external indexes; there is no dynamic Morton implementation.
+The Morton index sorts integer points in Z-order, locates short contiguous ranges of candidates, and scans those ranges to find the points inside the query disk. We compare construction and query costs with established spatial indexes. A separate dynamic theater studies updates in external indexes; there is no dynamic Morton implementation.
 
 For closed, axis-aligned squares in 2D and cubes in 3D, see the companion
 [SquareReportingDataStructure](docs/COMPANION.md).
-It benchmarks native box queries with points or IDs as output. This repository
-benchmarks Euclidean distance reporting and retains the disk and ball measurements.
+It benchmarks box queries with points or IDs as output. This repository contains the disk reporting measurements.
 
 Third-party source identities and permission evidence for this anonymous review
 snapshot are recorded in [publication status](docs/PUBLICATION.md).
