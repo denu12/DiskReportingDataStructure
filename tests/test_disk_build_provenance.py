@@ -38,6 +38,16 @@ class DiskCapture(unittest.TestCase):
         self.assertIn('src/not_in_catalog.hpp',a['files'])
         (self.square/'src/not_in_catalog.hpp').write_text('changed')
         self.assertNotEqual(a['files'],capture.source_snapshot(self.square)['files'])
+    def test_requirements_and_existing_catalogue_sources_cannot_be_omitted(self):
+        names=['src/third_party/esa2026/python-requirements.txt','tools/esa/requirements.txt']
+        for name in names:
+            path=self.root/name;path.parent.mkdir(parents=True,exist_ok=True);path.write_text('fixture-dependency==1\n')
+        snapshot=capture.source_snapshot(self.root)
+        for name in names:self.assertEqual(snapshot['files'][name],capture.sha(self.root/name))
+        repo=Path(__file__).resolve().parents[1]
+        catalogue=json.loads((repo/'config/reviewed-disk-startup-sources.json').read_text())
+        existing={p for p in catalogue['source_fingerprints']if(repo/p).is_file()}
+        self.assertFalse(existing-set(capture.source_snapshot(repo)['files']))
     def test_archive_inside_unrelated_git_parent_never_inherits_revision(self):
         subprocess.run(['git','init','-q',str(self.base)],check=True)
         subprocess.run(['git','-C',str(self.base),'-c','user.name=Fixture','-c','user.email=fixture@example.invalid','commit','--allow-empty','-qm','fixture'],check=True)

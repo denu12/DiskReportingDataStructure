@@ -19,7 +19,7 @@ class DiskBinding(unittest.TestCase):
   self.binary=file(self.root,'build/dimensional/check_boost');self.generated=file(self.root,'build/generated.h')
   self.log=file(self.report,'disk-dimensional.log')
   self.key=dict(geometry='disk',algorithm_variant='boost_lin',dimension=4,backend_profile='disk/dimensional/boost_lin',backend_parameters={'configuration':'declared_native_defaults'})
-  snapshot=lambda root:dict(files={p.relative_to(root).as_posix():capture.sha(p) for p in root.rglob('*') if p.is_file() and 'build' not in p.relative_to(root).parts})
+  snapshot=lambda root:dict(commit='fixture',tracked_status='',files={p.relative_to(root).as_posix():capture.sha(p) for p in root.rglob('*') if p.is_file() and 'build' not in p.relative_to(root).parts})
   ref=lambda name,value:capture.save(self.report/name,value)
   before=snapshot(self.root);companion=snapshot(self.square)
   self.record=dict(root=str(self.root),fresh_outputs=True,changed_preexisting_sources=[],tracked_status_after='',source_revision='fixture',
@@ -79,5 +79,60 @@ class DiskBinding(unittest.TestCase):
   subprocess.run(['git','init','-q',str(self.base)],check=True)
   snapshot=capture.source_snapshot(self.root)
   self.assertIsNone(snapshot['commit']);self.assertIsNone(snapshot['tracked_status'])
+ def supplemental(self):
+  omitted=self.root/'tools/esa/requirements.txt';omitted.parent.mkdir(exist_ok=True);omitted.write_text('reviewed-sdk==1\n')
+  path=omitted.relative_to(self.root).as_posix();self.catalogue['source_fingerprints'][path]=capture.sha(omitted)
+  source=copy.deepcopy(binder.checked_reference(self.record['source_before']));source['files'][path]=capture.sha(omitted)
+  receipt=dict(returncode=0,public_build_summary=self.record['build_summary'],
+    source_before=capture.save(self.report/'extra-before.json',{'disk':source}),
+    source_after=capture.save(self.report/'extra-after.json',{'disk':source}))
+  receipt['observed_capture']=capture.save(self.report/'original-observed-capture.json',receipt)
+  receipt['root']=str(self.root)
+  extra=self.report/'extra.json';capture.save(extra,receipt)
+  return extra,receipt,path
+ def test_existing_independent_capture_fills_omission_without_rewriting_original(self):
+  extra,receipt,path=self.supplemental()
+  with self.assertRaises(ValueError):self.bind()
+  before=(self.report/'non-cmake-build-provenance.json').read_bytes()
+  with patch.object(binder,'definitions',return_value=[dict(key=self.key)]):rows,missing=binder.bind(self.root,self.square,self.report,self.catalogue,extra)
+  self.assertEqual(len(rows),1);self.assertFalse(missing)
+  self.assertEqual(before,(self.report/'non-cmake-build-provenance.json').read_bytes())
+  self.assertIn(str(extra),[r['path'] for r in rows[0]['build_provenance']['build_records']])
+ def test_supplement_does_not_override_wrong_public_hash_or_build(self):
+  extra,receipt,path=self.supplemental()
+  receipt['public_build_summary']=dict(receipt['public_build_summary'],sha256='0'*64);capture.save(extra,receipt)
+  with patch.object(binder,'definitions',return_value=[dict(key=self.key)]):
+   with self.assertRaises(ValueError):binder.bind(self.root,self.square,self.report,self.catalogue,extra)
+  receipt['public_build_summary']=self.record['build_summary'];capture.save(extra,receipt)
+  after=binder.checked_reference(self.record['source_after']);after['files'][path]='0'*64
+  self.record['source_after']=capture.save(self.report/'after.json',after);capture.save(self.report/'non-cmake-build-provenance.json',self.record)
+  with patch.object(binder,'definitions',return_value=[dict(key=self.key)]):
+   with self.assertRaises(ValueError):binder.bind(self.root,self.square,self.report,self.catalogue,extra)
+ def test_supplement_cannot_fill_native_code_omission(self):
+  extra,receipt,path=self.supplemental()
+  native=self.root/'src/native.cpp';native.write_text('native source')
+  self.catalogue['source_fingerprints']['src/native.cpp']=capture.sha(native)
+  for field,name in [('source_before','extra-before.json'),('source_after','extra-after.json')]:
+   data=binder.checked_reference(receipt[field]);data['disk']['files']['src/native.cpp']=capture.sha(native)
+   receipt[field]=capture.save(self.report/name,data)
+  receipt['observed_capture']=capture.save(self.report/'original-observed-capture.json',{k:receipt[k] for k in ('returncode','public_build_summary','source_before','source_after')})
+  capture.save(extra,receipt)
+  with patch.object(binder,'definitions',return_value=[dict(key=self.key)]):
+   with self.assertRaises(ValueError):binder.bind(self.root,self.square,self.report,self.catalogue,extra)
+ def test_python_sdk_imports_preserve_selected_venv_argv(self):
+  link=self.root/'venv/bin/python';link.parent.mkdir(parents=True);link.symlink_to(self.binary)
+  source=self.root/'src/runner/dimensional/python_check.py';source.write_text('fixture native driver')
+  path=source.relative_to(self.root).as_posix();self.catalogue['source_fingerprints'][path]=capture.sha(source)
+  for field,name in [('source_before','before.json'),('source_after','after.json')]:
+   snapshot=binder.checked_reference(self.record[field]);snapshot['files'][path]=capture.sha(source)
+   self.record[field]=capture.save(self.report/name,snapshot)
+  self.record['environment']=capture.save(self.report/'env.json',dict(environment={'PYTHON':str(link)}))
+  capture.save(self.report/'non-cmake-build-provenance.json',self.record)
+  self.key.update(algorithm_variant='esa_sklearn_kd',backend_profile='disk/python/esa_sklearn_kd')
+  self.catalogue['families']['python']=self.catalogue['families']['dimensional']
+  self.catalogue['constructors']['esa_sklearn_kd']='sklearn.neighbors.KDTree(points)'
+  with patch.object(binder,'python_identity',return_value={'files':[],'selected_native_type':None}) as identity:
+   rows,missing=self.bind()
+  self.assertEqual(len(rows),1);self.assertFalse(missing);self.assertEqual(identity.call_args.args[0],str(link))
 
 if __name__=='__main__':unittest.main()

@@ -8,6 +8,7 @@ from pathlib import Path
 from functools import lru_cache
 
 ROOT=Path(__file__).resolve().parents[1]
+SUPPLEMENTAL_REQUIREMENTS={'src/third_party/esa2026/python-requirements.txt','tools/esa/requirements.txt'}
 sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'tools'))
 from audit_startup_coverage import definitions,canonical
 from disk_build_provenance import sha
@@ -184,7 +185,7 @@ print(json.dumps(dict(files=files,selected_native_type=identity)))
     env.pop('DRR_STARTUP_CONTEXT',None)
     return json.loads(subprocess.check_output([interpreter,'-c',code,algorithm],env=env,text=True))
 
-def bind(root,square,report,catalogue):
+def bind(root,square,report,catalogue,supplemental_source_capture=None):
     require(catalogue.get('schema')=='reviewed-disk-startup-sources-v1' and catalogue.get('reviewed_source') is True,'Unreviewed source catalogue')
     record_path=report/'non-cmake-build-provenance.json';record=read(record_path)
     require(record.get('fresh_outputs') is True and not record.get('changed_preexisting_sources') and not record.get('tracked_status_after'),'Build was not fresh/source-stable')
@@ -194,13 +195,35 @@ def bind(root,square,report,catalogue):
     require(Path(record['root']).resolve()==root,'Captured source root differs')
     require(record['producer']['sha256']==catalogue['capture_producer_sha256']==sha(root/record['producer']['path']),'Capture producer changed/unreviewed')
     before=checked_reference(record['source_before']);after=checked_reference(record['source_after'])
+    supplemental_records=[];extra_before={};extra_after={}
+    if supplemental_source_capture is not None:
+        extra=read(supplemental_source_capture)
+        require(extra.get('returncode')==0,'Supplemental source capture did not complete successfully')
+        require(extra.get('root') and Path(extra['root']).resolve()==root,'Supplemental capture source root differs')
+        observed=checked_reference(extra['observed_capture'])
+        require(all(observed.get(k)==extra.get(k) for k in ('returncode','public_build_summary','source_before','source_after')),'Supplemental descriptor differs from the original observed capture')
+        summary_ref=extra.get('public_build_summary',{})
+        require(summary_ref.get('sha256')==record['build_summary']['sha256'] and Path(summary_ref.get('path','')).resolve()==Path(record['build_summary']['path']).resolve(),'Supplemental source capture belongs to another build')
+        checked_reference(summary_ref)
+        extra_before=checked_reference(extra['source_before'])['disk'];extra_after=checked_reference(extra['source_after'])['disk']
+        for snapshot in (before,after,extra_before,extra_after):
+            require(snapshot.get('commit')==record['source_revision'] and not (snapshot.get('tracked_status') or '').strip(),'Supplemental capture source revision/status differs')
+        for path,fingerprint in extra_before['files'].items():require(extra_after['files'].get(path)==fingerprint,'Supplemental source changed during build: '+path)
+        for path,fingerprint in extra_after['files'].items():
+            source=(root/path).resolve();require(source.is_relative_to(root),'Supplemental source escapes captured root')
+            require(sha(source)==fingerprint,'Supplemental source changed after build: '+path)
+        supplemental_records=[reference(supplemental_source_capture),extra['observed_capture'],extra['source_before'],extra['source_after'],summary_ref]
     environment=checked_reference(record['environment'])['environment']
     generated=checked_reference(record['generated_sources']);artifacts=checked_reference(record['artifacts'])
     captured_libraries=checked_reference(record['runtime_libraries'])
     summary=checked_reference(record['build_summary']);steps={s['name']:s for s in summary['steps']}
     for path,fingerprint in catalogue['source_fingerprints'].items():
-        require(sha(root/path)==fingerprint and after['files'].get(path)==fingerprint,'Reviewed source/recipe changed: '+path)
-        require(before['files'].get(path)==fingerprint,'Reviewed source not present at build start: '+path)
+        # A separate, immutable actual-build capture may fill omissions only;
+        # it may never overwrite a mismatching public source fingerprint.
+        after_hash=after['files'].get(path,extra_after.get('files',{}).get(path) if path in SUPPLEMENTAL_REQUIREMENTS else None)
+        before_hash=before['files'].get(path,extra_before.get('files',{}).get(path) if path in SUPPLEMENTAL_REQUIREMENTS else None)
+        require(sha(root/path)==fingerprint and after_hash==fingerprint,'Reviewed source/recipe changed: '+path)
+        require(before_hash==fingerprint,'Reviewed source not present at build start: '+path)
     for path,fingerprint in before['files'].items():require(after['files'].get(path)==fingerprint,'Source changed during build: '+path)
     for path,fingerprint in after['files'].items():require(sha(root/path)==fingerprint,'Captured source/dependency changed after build: '+path)
     if record.get('companion_after'):
@@ -231,7 +254,7 @@ def bind(root,square,report,catalogue):
             for path in gens:require(generated.get(path.relative_to(root).as_posix())==sha(path),'Generated driver absent/changed: '+str(path))
             recipe_files=[root/p for p in rule['recipes']]
             parameter_paths=[root/p for p in rule['sources']]+[root/implementation]
-            records=[reference(record_path),record['source_before'],record['source_after'],record['environment'],record['generated_sources'],record['artifacts'],record['build_summary']]
+            records=[reference(record_path),record['source_before'],record['source_after'],record['environment'],record['generated_sources'],record['artifacts'],record['build_summary']]+supplemental_records
             if step.get('log'):
                 log=record.get('step_logs',{}).get(rule['step'])
                 require(log and Path(log['path']).resolve()==Path(step['log']).resolve() and sha(log['path'])==log['sha256'],'Missing/changed captured build-step log')
@@ -254,7 +277,11 @@ def bind(root,square,report,catalogue):
                 require(str(path.resolve()) in artifacts and sha(path)==artifacts[str(path.resolve())],'Uncaptured legacy dynamic FFI artifact')
                 dynamic_files=[reference(path)];provenance['dependencies']+=dynamic_files
             if group=='python':
-                identity=python_identity(str(binary),str(root),a);runtime_files=identity['files'];native_type=identity['selected_native_type']
+                # Resolving a venv symlink is correct for ELF identity, but
+                # invoking that resolved path would lose its installed SDK.
+                interpreter=environment.get('PYTHON') or sys.executable
+                require(Path(interpreter).resolve()==binary,'Selected Python command differs from captured artifact')
+                identity=python_identity(str(interpreter),str(root),a);runtime_files=identity['files'];native_type=identity['selected_native_type']
                 provenance['dependencies']+=runtime_files
             if group=='sql':
                 home=root/'toolchains/postgresql-18.4'
@@ -270,6 +297,7 @@ def bind(root,square,report,catalogue):
               build_flags=derived_flags(rule,key,environment),build_provenance=provenance,runtime_libraries=libraries,
               required_runtime_files=runtime_files,required_native_type=native_type,
               allowed_dynamic_backend_files=dynamic_files,
+              supplemental_requirement_paths=[p for p in sorted(SUPPLEMENTAL_REQUIREMENTS) if p in catalogue['source_fingerprints'] and (p not in before['files'] or p not in after['files'])] if supplemental_records else [],
               source_review_id=catalogue['review_id'],scope='partial actual first-operation startup only'))
         except (ValueError,KeyError,OSError) as error:missing.append(dict(key=key,status='unbound',reason=str(error)))
     return operations,missing
@@ -278,9 +306,10 @@ def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--disk',type=Path,default=ROOT);p.add_argument('--square',type=Path,required=True)
     p.add_argument('--build-report',type=Path,required=True);p.add_argument('--output',type=Path,required=True)
     p.add_argument('--catalogue',type=Path,default=ROOT/'config/reviewed-disk-startup-sources.json');p.add_argument('--include-square',action='store_true')
+    p.add_argument('--supplemental-source-capture',type=Path,help='Optional independently recorded successful build capture filling omitted source-map entries; never rewrites the original public capture')
     args=p.parse_args();root=args.disk.resolve();square=args.square.resolve();report=args.build_report.resolve()
     try:
-        operations,missing=bind(root,square,report,read(args.catalogue))
+        operations,missing=bind(root,square,report,read(args.catalogue),args.supplemental_source_capture)
         if args.include_square:
             from bind_reviewed_operations import bind as square_bind
             operations+=square_bind(read(root/'config/reviewed-startup-sources.json'),[read(report/'square-build-receipt.json')],{'square':square},root)

@@ -6,7 +6,7 @@ successful frozen recipes and recorded environment. No benchmark is launched.
 import hashlib,json,os,subprocess,sys
 from pathlib import Path
 
-SOURCE_SUFFIXES={'.py','.sh','.cpp','.cc','.c','.cxx','.h','.hpp','.hh','.hxx','.ipp','.tpp','.tcc','.cuh','.rs','.bzl','.bazel','.cmake','.toml','.lock','.sql','.inc','.in','.json','.pyx','.s','.S'}
+SOURCE_SUFFIXES={'.py','.sh','.cpp','.cc','.c','.cxx','.h','.hpp','.hh','.hxx','.ipp','.tpp','.tcc','.cuh','.rs','.bzl','.bazel','.cmake','.toml','.lock','.sql','.inc','.in','.json','.txt','.pyx','.s','.S'}
 ENVIRONMENT_KEYS=('PATH','CC','CXX','CFLAGS','CXXFLAGS','CPPFLAGS','LDFLAGS','RUSTFLAGS','CARGO_HOME','CARGO_TARGET_DIR',
  'RUSTUP_HOME','RUSTUP_TOOLCHAIN','PYTHON','PYO3_PYTHON','BAZEL','BAZEL_OUTPUT_ROOT','BAZEL_EXTRA_RC','BUILD_JOBS','OFFLINE',
  'PAM_SOURCE','PAM_PARLAY_INCLUDE','LD_LIBRARY_PATH','LD_PRELOAD','DRR_POSTGRES_HOME','OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','RAYON_NUM_THREADS','PARLAY_NUM_THREADS')
