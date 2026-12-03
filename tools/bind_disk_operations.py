@@ -33,7 +33,7 @@ def family(key):
     if '/native-rust/' in p:return 'native-rust'
     if a in ('Morton','MortonPlusCPP'):return 'selected2-cpp'
     if a in ('Morton3D','MortonPlus3D'):return 'selected3-cpp'
-    if a in ('esa_sprk_RUST_EXACT','esa_sprk_RUST_EXACT_NOSIMD'):return 'selected2-sprk'
+    if a == 'esa_sprk_RUST_EXACT':return 'selected2-sprk'
     if a=='esa_sprk_RUST_EXACT_3D':return 'selected3-sprk'
     if a=='esa_sprk_RUST_EXACT_DDIM':return 'sprk-ddim'
     if a=='esa_sprk_CHEATING_IDS_ONLY':return 'sprk-ids'
@@ -63,7 +63,7 @@ def artifact_path(root,key,group,environment):
     if group in ('python','sql'):return Path(environment.get('PYTHON') or sys.executable).resolve()
     if group=='legacy':return root/'bin/esa2d/esa_runner'
     if group=='selected2-cpp':return root/'bin/esa2d/morton_cpp'
-    if group=='selected2-sprk':return root/'bin/esa2d'/('sprk_rust_exact_nosimd' if a.endswith('NOSIMD') else 'sprk_rust_exact')
+    if group=='selected2-sprk':return root/'bin/esa2d'/'sprk_rust_exact'
     if group=='selected3-cpp':return root/'build/dimensional'/('morton_3d_check' if a=='Morton3D' else 'morton_plus_3d_check')
     if group=='selected3-sprk':return root/'build/ddim-rust/release/sprk-adapted-3d-check'
     if group=='sprk-ddim':return root/'build/sprk-ddim/release/sprk-ddim'
@@ -150,7 +150,6 @@ def derived_flags(rule,key,environment):
         if a=='pgm_multidimensional':values+=['-mbmi2']
         if a.startswith('lsi_'):values+=['-lspatialindex']
         if a.startswith('cgal_'):values+=['-frounding-math','-lgmp','-lmpfr']
-    if key['algorithm_variant']=='esa_sprk_RUST_EXACT_NOSIMD':values.append('--features=compiler-only')
     return list(dict.fromkeys(s.replace('{D}',str(key['dimension'])).replace('{ALGORITHM}',key['algorithm_variant']) for s in values))
 
 @lru_cache(None)

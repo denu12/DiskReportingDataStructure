@@ -17,7 +17,7 @@ sys.path.insert(0, str(ROOT / 'tools'))
 from rebuild_run_index import observations, reviewed_final_selections
 from measurement_bundles import read_bundle
 
-CONTROLS = {'naive', 'brute_force', 'esa_sprk_RUST_EXACT_NOSIMD', 'scan'}
+CONTROLS = {'naive', 'brute_force', 'scan'}
 FAMILY = {
     'Morton': 'Morton', 'Morton3D': 'Morton', 'morton_d_dim': 'Morton',
     'MortonPlusCPP': 'MortonPlus', 'MortonPlus3D': 'MortonPlus', 'MortonPlusDDim': 'MortonPlus',

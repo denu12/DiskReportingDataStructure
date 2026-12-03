@@ -14,7 +14,7 @@ from pathlib import Path
 import re
 import sys
 
-DISK_NONCOMPARISON = {'naive', 'brute_force', 'esa_sprk_RUST_EXACT_NOSIMD'}
+DISK_NONCOMPARISON = {'naive', 'brute_force'}
 KEY_FIELDS = ('geometry', 'campaign', 'suite', 'configuration', 'input_instance',
               'case', 'seed', 'seed_parameters', 'dimension', 'algorithm_variant',
               'backend_profile', 'backend_parameters', 'repetition')
@@ -74,7 +74,7 @@ def profile(geometry, algorithm, dimension, square=None):
         return 'disk/python/' + algorithm
     if algorithm == 'postgres_zrange':
         return 'disk/postgresql'
-    if algorithm in {'Morton', 'MortonPlusCPP', 'esa_sprk_RUST_EXACT', 'esa_sprk_RUST_EXACT_NOSIMD'}:
+    if algorithm in {'Morton', 'MortonPlusCPP', 'esa_sprk_RUST_EXACT'}:
         return 'disk/selected-2d/' + algorithm
     if algorithm in {'morton_d_dim', 'MortonPlusDDim', 'Morton3D', 'MortonPlus3D',
                      'esa_sprk_RUST_EXACT_3D', 'esa_sprk_RUST_EXACT_DDIM', 'esa_sprk_CHEATING_IDS_ONLY'}:

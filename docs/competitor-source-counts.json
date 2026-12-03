@@ -1624,7 +1624,7 @@
     },
     "SPRK adapted 2D": {
       "location": "repository",
-      "scope": "Shared SPRK library plus 2D integer-reporting module; includes both explicit-SIMD and compiler-only branches",
+      "scope": "Shared SPRK library plus 2D integer-reporting module",
       "files": [
         {
           "path": "src/third_party/esa2026/sprk/src/dynamic.rs",
@@ -3311,17 +3311,6 @@
       "reports": "Integer points",
       "machine_ids": [
         "esa_sprk_RUST_EXACT"
-      ]
-    },
-    {
-      "implementation": "SPRK (adapted, no explicit SIMD)",
-      "source": "[ESA adaptation with local compiler-only option](src/third_party/esa2026/sprk/src/integer_reporting.rs)",
-      "language": "Rust",
-      "count_key": "SPRK adapted 2D",
-      "lines_display": "3,625 (library + extension)",
-      "reports": "Integer points",
-      "machine_ids": [
-        "esa_sprk_RUST_EXACT_NOSIMD"
       ]
     },
     {

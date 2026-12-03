@@ -169,10 +169,10 @@ python3 tools/audit_startup_coverage.py --disk . --square ../square --plan "$aud
 ```
 
 With no geometry/campaign/case/algorithm/limit filter, and the default three
-repetitions, the declared startup target is **51,231 pairs and 153,693 slots**:
-35,166 disk pairs and 16,065 square/cube pairs. Controls and compiler auxiliaries
+repetitions, the declared startup target is **50,886 pairs and 152,658 slots**:
+34,821 disk pairs and 16,065 square/cube pairs. Controls
 remain in this target. The paper comparison's explicit disk-only exclusions
-(`naive`, `brute_force`, and `esa_sprk_RUST_EXACT_NOSIMD`) yield **50,067 pairs / 150,201 slots**; square scan
+(`naive` and `brute_force`) yield **50,067 pairs / 150,201 slots**; square scan
 remains included. Do not silently drop unsupported, unavailable or failed keys
 from either denominator. Literal imported-dimensional variants are not aliases
 for specialized static 3D implementations.

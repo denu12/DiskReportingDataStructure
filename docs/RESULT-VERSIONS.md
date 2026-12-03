@@ -24,8 +24,8 @@ The [3 December 3D reruns](../measurements/2026-12-03/README.md) replace the sel
 ## Reviewed 2D disk selection
 
 [The 23 November selection index](../config/result-selection-2d-20261123.json)
-lists the frozen run profiles, refreshed on 30 November for 690 Kiddo/Nabo pairs, for all 16,905 supported algorithm/workload pairs
-across seven 2D campaigns: 16,221 cases have three final timings and 684 have a
+lists the frozen run profiles, refreshed on 30 November for 690 Kiddo/Nabo pairs, for all 16,560 supported algorithm/workload pairs
+across seven 2D campaigns: 15,876 cases have three final timings and 684 have a
 terminal timeout. The finished replacement adapter/native-output runs are used
 where available; unchanged baselines retain their original versions.
 

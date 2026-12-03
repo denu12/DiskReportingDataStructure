@@ -17,6 +17,3 @@ mv "$base/bin/esa2d/sprk_rust_exact.next" "$base/bin/esa2d/sprk_rust_exact"
 # Ordinary Rust fallbacks, with the same native compiler optimization.
 offline_args=()
 [[ ${OFFLINE:-0} == 1 ]] && offline_args+=(--offline)
-cargo build --release --locked --manifest-path "$base/src/third_party/esa2026/sprk/Cargo.toml" -p sprk --example campaign --features compiler-only --target-dir "$target-compiler-only" -j "${BUILD_JOBS:-2}" "${offline_args[@]}"
-install -m755 "$target-compiler-only/release/examples/campaign" "$base/bin/esa2d/sprk_rust_exact_nosimd.next"
-mv "$base/bin/esa2d/sprk_rust_exact_nosimd.next" "$base/bin/esa2d/sprk_rust_exact_nosimd"

@@ -8,7 +8,7 @@ LABELS = {
  'chan_sss': 'Chan', 'chan_sss_ddim_MANUALLY_ADAPTED': 'Chan',
  'chan_sss_dyn_ADAPTED_DYNAMIC': 'Chan',
  'ann_fr': 'ANN', 'stann_fr': 'STANN', 'stann_fr_ddim_MANUALLY_ADAPTED': 'STANN',
- 'esa_sprk_RUST_EXACT_NOSIMD': 'SPRK (adapted, no SIMD)', 'esa_sprk_RUST_EXACT': 'SPRK (adapted)', 'esa_sprk_RUST_EXACT_3D': 'SPRK (adapted)',
+  'esa_sprk_RUST_EXACT': 'SPRK (adapted)', 'esa_sprk_RUST_EXACT_3D': 'SPRK (adapted)',
  'esa_sprk_CHEATING_IDS_ONLY': 'SPRK (original)',
  'esa_kiddo': 'Kiddo', 'esa_nabo': 'Nabo', 'esa_neighbourhood': 'Neighbourhood',
  'esa_vptree': 'Acap VP-tree', 'esa_orthtree': 'Orthtree', 'esa_grid': 'Grid',
@@ -44,13 +44,13 @@ def metadata(algorithm):
     if algorithm in ADDITIONAL_LABELS: return additional_metadata(algorithm)
     from original_runner import RUST, PYTHON, UNSUPPORTED
     label = LABELS[algorithm]
-    if algorithm in UNSUPPORTED and algorithm not in LOCAL and algorithm not in {'esa_sprk_CHEATING_IDS_ONLY','esa_sprk_RUST_EXACT_NOSIMD','esa_sprk_RUST_EXACT','esa_sprk_RUST_EXACT_3D','MortonPlusCPP','MortonPlus3D','MortonPlusDDim'}:
+    if algorithm in UNSUPPORTED and algorithm not in LOCAL and algorithm not in {'esa_sprk_CHEATING_IDS_ONLY','esa_sprk_RUST_EXACT','esa_sprk_RUST_EXACT_3D','MortonPlusCPP','MortonPlus3D','MortonPlusDDim'}:
         label += ' (adapted)'
     provenance = ('local d-dimensional extension using the ESA authors MortonPlus techniques' if algorithm == 'MortonPlusDDim' else
                   'local 3D extension of the ESA authors MortonPlus' if algorithm == 'MortonPlus3D' else
                   'local 3D extension of the ESA authors Rust IntegerPointSprk' if algorithm == 'esa_sprk_RUST_EXACT_3D' else
                   'C++ port of the ESA authors MortonPlus' if algorithm == 'MortonPlusCPP' else
-                  'ESA authors Rust integer reporting adaptation' if algorithm in {'esa_sprk_RUST_EXACT','esa_sprk_RUST_EXACT_NOSIMD'} else
+                  'ESA authors Rust integer reporting adaptation' if algorithm in {'esa_sprk_RUST_EXACT'} else
                   'local implementation' if algorithm in LOCAL else
                   'local implementation of published technique' if algorithm in REIMPLEMENTED else
                   'modified upstream source and local adapter' if algorithm in MODIFIED else

@@ -32,7 +32,7 @@ def backend_profile(g,a,d,sq):
     if a in {'esa_neighbourhood','esa_vptree','esa_orthtree','esa_grid','esa_snn_rust'}:return ('disk/runner-extension/' if d>32 else 'disk/native-rust/')+a
     if a in {'esa_snn','esa_sklearn_kd','esa_sklearn_ball','brute_force'}:return 'disk/python/'+a
     if a=='postgres_zrange':return 'disk/postgresql'
-    if a in {'Morton','MortonPlusCPP','esa_sprk_RUST_EXACT','esa_sprk_RUST_EXACT_NOSIMD'}:return 'disk/selected-2d/'+a
+    if a in {'Morton','MortonPlusCPP','esa_sprk_RUST_EXACT'}:return 'disk/selected-2d/'+a
     if a in {'morton_d_dim','MortonPlusDDim','Morton3D','MortonPlus3D','esa_sprk_RUST_EXACT_3D','esa_sprk_RUST_EXACT_DDIM','esa_sprk_CHEATING_IDS_ONLY'}:return 'disk/selected-dimensional/'+a
     if d==2 and a in {'boost_lin','boost_quad','boost_star','naive','pkd'}:return 'disk/legacy-2d/'+a
     if d==2 and a in {'phtree','psi_kd','psi_orth','psi_spac_h','psi_spac_z'}:return 'disk/frozen/ph-psi/'+a
@@ -131,7 +131,7 @@ def build_flags(key,root,cmd):
     if a in {'Morton','MortonPlusCPP','Morton3D','MortonPlus3D'}:
         return ['-std=c++20','-O3','-march=native','-mavx512f','-mbmi2','-DNDEBUG']
     if '/native-rust/' in profile or '/runner-extension/esa_' in profile or a.startswith('esa_sprk'):
-        return ['cargo build --release --locked','RUSTFLAGS=-Ctarget-cpu=native']+(['--features compiler-only'] if a=='esa_sprk_RUST_EXACT_NOSIMD' else [])
+        return ['cargo build --release --locked','RUSTFLAGS=-Ctarget-cpu=native']
     if '/python/' in profile or profile=='disk/postgresql':return ['interpreter='+str(Path(cmd[0]).resolve()),'no native compiler flag override by startup']
     scripts=['tools/build_arch.sh','tools/build_selected_2d.sh','tools/build_selected_3d.sh','tools/build_frozen_adapters.py','tools/build_ddim.py','tools/build_native_rust.py','tools/build_runner_extensions.py']
     return [dict(source=p,sha256=digest(root/p)) for p in scripts if (root/p).is_file()]

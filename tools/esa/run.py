@@ -57,7 +57,7 @@ def supported(algorithm, case, format2d):
     if algorithm in {'chan_sss','chan_sss_ddim_MANUALLY_ADAPTED'}: return True
     if algorithm in {'stann_fr','stann_fr_ddim_MANUALLY_ADAPTED'}: return format2d or case['dimension'] in COMPILED_DIMS | {34,96,100,128,784,960}
     if algorithm == 'esa_sprk_CHEATING_IDS_ONLY': return format2d or case['dimension'] in SPRK_DIMS
-    if algorithm in {'Morton','MortonPlusCPP','esa_sprk_RUST_EXACT','esa_sprk_RUST_EXACT_NOSIMD'}: return format2d
+    if algorithm in {'Morton','MortonPlusCPP','esa_sprk_RUST_EXACT'}: return format2d
     if algorithm in {'MortonPlus3D','esa_sprk_RUST_EXACT_3D'}: return not format2d and case['dimension']==3
     if algorithm == 'MortonPlusDDim': return not format2d and 1 <= case['dimension'] <= 16
     if algorithm in {'Morton3D'}: return not format2d and case['dimension'] == 3

@@ -40,8 +40,8 @@ def resolve(root,algorithm,dimension,case,temporary,bench=True,startup=False):
         prefix=[sys.executable,str(root/'src/runner/dimensional/postgres_check.py')]
     elif algorithm in ('Morton','MortonPlusCPP'):
         prefix=[str(root/'bin/esa2d/morton_cpp')];required='either'
-    elif algorithm in ('esa_sprk_RUST_EXACT','esa_sprk_RUST_EXACT_NOSIMD'):
-        name='sprk_rust_exact_nosimd' if algorithm.endswith('NOSIMD') else 'sprk_rust_exact'
+    elif algorithm == 'esa_sprk_RUST_EXACT':
+        name='sprk_rust_exact'
         prefix=[str(root/'bin/esa2d'/name)];required='either'
     elif algorithm=='esa_sprk_CHEATING_IDS_ONLY':
         prefix=[str(root/'build/ddim-rust/release/ddim-sprk-ids-check')]
