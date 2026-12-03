@@ -8,6 +8,28 @@ from pathlib import Path
 import subprocess, sys
 ROOT=Path(__file__).resolve().parent
 
+def run_campaigns(square, label, cpu):
+    """Record failures and continue the complete requested production schedule."""
+    folder=ROOT/'results';folder.mkdir(exist_ok=True)
+    receipt=folder/(label+'-campaign-outcomes.json')
+    if receipt.exists():raise ValueError('Run campaign-outcomes label already exists')
+    catalog=json.loads((square/'campaigns/index.json').read_text())
+    commands=[('disk', theater, ROOT, [sys.executable,str(ROOT/'run_theater.py'),theater,'--run',label+'-'+theater,'--cpu',str(cpu),'--backend','systemd','--execute'])
+              for theater in ('static','static-3d','small','d-dim')]
+    commands.extend(('square', campaign['id'], square,
+        [sys.executable,str(square/'run_benchmark.py'),'--campaign',campaign['id'],'--run',label+'-square','--execute','--cpu',str(cpu),'--backend','systemd','--repetitions','3'])
+        for campaign in catalog['campaigns'] if not campaign.get('supplementary'))
+    rows=[]
+    for geometry,campaign,cwd,command in commands:
+        row=dict(geometry=geometry,campaign=campaign,command=command)
+        try:row['returncode']=subprocess.run(command,cwd=cwd,check=False).returncode
+        except OSError as exc:row.update(returncode=None,error=str(exc))
+        rows.append(row)
+        receipt.write_text(json.dumps(dict(status='running',campaigns=rows),indent=2)+'\n')
+    passed=all(row['returncode']==0 for row in rows)
+    receipt.write_text(json.dumps(dict(status='complete',passed=passed,campaigns=rows),indent=2)+'\n')
+    return int(not passed)
+
 def build(args):
     report=args.report_dir.resolve()
     if report.exists():raise ValueError('Use a fresh build report directory')
@@ -101,12 +123,7 @@ def main():
         folder=ROOT/'results';folder.mkdir(exist_ok=True);receipt=folder/(a.run+'-input-bindings.json')
         if receipt.exists():raise ValueError('Run input-binding label already exists')
         receipt.write_text(json.dumps(bindings,indent=2)+'\n')
-    for theater in ('static','static-3d','small','d-dim'):
-        subprocess.run([sys.executable,str(ROOT/'run_theater.py'),theater,'--run',a.run+'-'+theater,'--cpu',str(a.cpu),'--backend','systemd','--execute'],cwd=ROOT,check=True)
-    square=a.square.resolve();catalog=json.loads((square/'campaigns/index.json').read_text())
-    for campaign in catalog['campaigns']:
-        subprocess.run([sys.executable,str(square/'run_benchmark.py'),'--campaign',campaign['id'],'--run',a.run+'-square','--execute','--cpu',str(a.cpu),'--backend','systemd','--repetitions','3'],cwd=square,check=True)
-    return 0
+    return run_campaigns(a.square.resolve(),a.run,a.cpu)
 
 if __name__=='__main__':
     try:raise SystemExit(main())

@@ -21,8 +21,8 @@ def prepare(root, source):
         original=(source/'examples/range_query'/name).read_text()
         text=original
         for old,new in replacements:
-            if old not in text:raise RuntimeError('Unexpected PAM source: '+name)
-            text=text.replace(old,new)
+            if old in text:text=text.replace(old,new)
+            elif new not in text:raise RuntimeError('Unexpected PAM source: '+name)
         (target/name).write_text(text)
         patches.extend(difflib.unified_diff(original.splitlines(True),text.splitlines(True),fromfile='upstream/'+name,tofile='adapted/'+name))
     (target/'reporting.patch').write_text(''.join(patches))

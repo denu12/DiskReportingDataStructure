@@ -177,6 +177,11 @@ Do not use a partial success as the all-combination result.
 correctness, screening and final repetitions through the disk theater controllers,
 then the companion campaigns, serially in the foreground on the selected CPU.
 Use a fresh run label; no source or old measurements are overwritten.
+Campaign failures are recorded in `results/<run-label>-campaign-outcomes.json`;
+the command continues the remaining campaigns and returns nonzero after the
+schedule completes if any campaign failed. Native timing files keep their
+original format. A failed correctness check does not justify silently dropping
+the remaining algorithms or labeling their timings as correct.
 
 ```sh
 python3 reproduce.py run --square ../square --run "paper-$(date -u +%Y%m%dT%H%M%SZ)" --cpu 1 --execute
