@@ -29,7 +29,7 @@ Original arithmetic, boundary conventions, duplicate behavior and bugs are not r
 | scikit-learn k-d/ball trees; Python SNN; Rust SNN | Indices |
 | Brute-force controls | 2D points; dimensional indices |
 | SPRK (original), unchanged | Indices |
-| SPRK (adapted), including no-explicit-SIMD, unchanged | Integer points |
+| SPRK (adapted), unchanged | Integer points |
 | Chan and STANN originals | No original range-reporting API wired here; explicitly unsupported, no adapted substitute |
 
 The original ESA Rust search modules are included directly from the vendored

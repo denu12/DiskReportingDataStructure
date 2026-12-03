@@ -6,48 +6,63 @@ edited export records receive an explicit content hash. No Git history rewrite.
 import argparse, collections, csv, gzip, hashlib, io, json, re
 from pathlib import Path
 
-PATTERN = re.compile(r'morton[ _(-]*simd|morton[ _(-]*blocks[ _+()-]*simd', re.I)
+SPRK_RETIRED = re.compile(r'(?:esa_)?sprk_rust_exact_nosimd|sprk \((?:adapted, )?(?:no (?:explicit )?simd|compiler-only)\)', re.I)
+PATTERN = re.compile(r'morton[ _(-]*simd|morton[ _(-]*blocks[ _+()-]*simd|' + SPRK_RETIRED.pattern, re.I)
+# The early experiment reused the ordinary machine ID in a dedicated source queue.
+SPRK_SHARED_ID = re.compile(r'(?:esa_)?sprk_rust_exact(?![_a-z0-9])|sprk \(adapted\)', re.I)
+LEGACY_SPRK = re.compile(PATTERN.pattern + '|' + SPRK_SHARED_ID.pattern, re.I)
+
+def result_pattern(path):
+    return LEGACY_SPRK if 'sprk-compiler-only-' in str(path).lower() else PATTERN
+
+def retired_sprk_artifact(path):
+    return SPRK_RETIRED.search(path) or ('sprk-compiler-only-' in path and SPRK_SHARED_ID.search(path))
+
 DROP = object()
 COUNTS = collections.Counter()
 
-def retired(value):
-    return isinstance(value,str) and bool(PATTERN.search(value))
+def retired(value, pattern=PATTERN):
+    return isinstance(value,str) and bool(pattern.search(value))
 
-def prune(value):
+def prune(value, pattern=PATTERN):
     if isinstance(value,dict):
-        if any(retired(value.get(k)) for k in ('algorithm','algorithm_id','name','variant','index','implementation')):
+        if any(retired(value.get(k),pattern) for k in ('algorithm','algorithm_id','id','name','variant','index','implementation')):
             COUNTS['algorithm_objects_removed']+=1
             return DROP
         result={}
         for key,item in value.items():
-            if retired(key):
+            if retired(key,pattern):
                 COUNTS['algorithm_keys_removed']+=1
                 continue
-            if key in {'content','stdout','stderr','output'} and isinstance(item,str) and PATTERN.search(item):
-                new=content(item,value.get('path',key+'.log'))
+            if key in {'content','stdout','stderr','output'} and isinstance(item,str) and pattern.search(item):
+                new=content(item,value.get('path',key+'.log'),pattern)
                 if new is None:continue
-            else:new=prune(item)
+            else:new=prune(item,pattern)
             if new is not DROP:result[key]=new
         return result
     if isinstance(value,list):
+        if value and retired(value[0],pattern) and len(value)==3 and (value[2] is None or isinstance(value[2],int)) and (value[1] is None or isinstance(value[1],str)):
+            # An individual (algorithm, case, repetition) schedule entry.
+            return DROP
         result=[]
         for item in value:
-            if isinstance(item,str) and retired(item):
+            if isinstance(item,str) and retired(item,pattern):
                 COUNTS['list_entries_removed']+=1
                 continue
-            new=prune(item)
+            new=prune(item,pattern)
             if new is not DROP:result.append(new)
         return result
     return value
 
-def content(text, name):
-    if not PATTERN.search(text):return text
+def content(text, name, pattern=None):
+    if pattern is None:pattern=result_pattern(name)
+    if not pattern.search(text):return text
     if name.endswith('.csv'):
         inp=csv.DictReader(io.StringIO(text))
         if not inp.fieldnames:return text
         rows=[];changed=False
         for row in inp:
-            if any(retired(row.get(k)) for k in ('algorithm','algorithm_id','name','variant')):
+            if any(retired(row.get(k),pattern) for k in ('algorithm','algorithm_id','name','variant')):
                 COUNTS['csv_rows_removed']+=1;changed=True
             else:rows.append(row)
         if not changed:return text
@@ -58,17 +73,17 @@ def content(text, name):
     except (ValueError,TypeError):
         lines=[];changed=False
         for line in text.splitlines(keepends=True):
-            if not PATTERN.search(line):lines.append(line);continue
+            if not pattern.search(line):lines.append(line);continue
             try:obj=json.loads(line)
             except ValueError:
                 # Text logs can otherwise leak a retired result through their stdout.
                 COUNTS['text_lines_removed']+=1;changed=True;continue
-            new=prune(obj)
+            new=prune(obj,pattern)
             if new is DROP:changed=True;continue
             if new!=obj:lines.append(json.dumps(new,separators=(',',':'))+'\n');changed=True
             else:lines.append(line)
         return ''.join(lines) if changed else text
-    new=prune(obj)
+    new=prune(obj,pattern)
     if new is DROP:return None
     return json.dumps(new,indent=2)+'\n' if new!=obj else text
 
@@ -89,10 +104,10 @@ def snapshot(base):
             if record['path'].endswith(('/result.json','/report.json')):
                 try:obj=json.loads(record['content'])
                 except ValueError:continue
-                if isinstance(obj,dict) and retired(obj.get('algorithm')):
-                    drop_prefixes.append(str(Path(record['path']).parent)+'/')
+                if isinstance(obj,dict) and retired(obj.get('algorithm'),result_pattern(record['path'])):
+                    drop_prefixes.append(record['path'].rsplit('/',1)[0]+'/')
         for record in records:
-            if any(record['path'].startswith(prefix) for prefix in drop_prefixes):
+            if retired_sprk_artifact(record['path']) or any(record['path'].startswith(prefix) for prefix in drop_prefixes):
                 COUNTS['job_artifacts_removed']+=1;changed=True;continue
             old=record['content'];new=content(old,record['path'])
             if new is None:

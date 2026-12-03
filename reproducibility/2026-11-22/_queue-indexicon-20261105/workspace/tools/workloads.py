@@ -5,7 +5,7 @@ import numpy as np
 
 STATIC = ['Morton','MortonPlusCPP',
  'boost_lin','boost_quad','boost_star','cgal_rt','cgal_kd','thst_quad','thst_rtree',
- 'pargeo','pam','pkd','naive','chan_sss','ann_fr','stann_fr','esa_sprk_RUST_EXACT','esa_sprk_RUST_EXACT_NOSIMD'] + ['esa_'+n for n in
+ 'pargeo','pam','pkd','naive','chan_sss','ann_fr','stann_fr','esa_sprk_RUST_EXACT'] + ['esa_'+n for n in
  ['sprk_CHEATING_IDS_ONLY','kiddo','nabo','neighbourhood','vptree','orthtree','grid','sklearn_kd','sklearn_ball','snn','nanoflann']]
 DYNAMIC = ['boost_lin_dyn','boost_quad_dyn','boost_star_dyn']
 MAX = 2**32-1

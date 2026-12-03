@@ -50,18 +50,18 @@ class Rosters(unittest.TestCase):
         for name in DIMENSIONAL+STATIC_3D:self.assertTrue(command(name))
     def test_retained_2d(self):
         from algorithm_backends_2d import binary
-        for name in ['MortonSIMD','MortonSIMD3D','MortonBlocksSIMD']:
+        for name in ['MortonSIMD','MortonSIMD3D','MortonBlocksSIMD','esa_sprk_RUST_EXACT_NOSIMD']:
             with self.assertRaises(ValueError):binary(name)
             with self.assertRaises(ValueError):validate_roster([name])
             self.assertFalse(runner.supported(name,{'dimension':2},True))
-        self.assertEqual(len(STATIC),49)
+        self.assertEqual(len(STATIC),48)
         self.assertTrue({'Morton','MortonPlusCPP',
-            'esa_sprk_CHEATING_IDS_ONLY','esa_sprk_RUST_EXACT','esa_sprk_RUST_EXACT_NOSIMD',
+            'esa_sprk_CHEATING_IDS_ONLY','esa_sprk_RUST_EXACT',
             'boost_lin','boost_quad','boost_star'} <= set(STATIC))
         self.assertEqual(metadata('Morton')['display_name'],'Morton')
-        self.assertEqual(binary('esa_sprk_RUST_EXACT_NOSIMD'),'sprk_rust_exact_nosimd')
-        self.assertTrue(runner.supported('esa_sprk_RUST_EXACT_NOSIMD',{'dimension':2},True))
-        self.assertFalse(runner.supported('esa_sprk_RUST_EXACT_NOSIMD',{'dimension':3},False))
+        self.assertEqual(binary('esa_sprk_RUST_EXACT'),'sprk_rust_exact')
+        self.assertTrue(runner.supported('esa_sprk_RUST_EXACT',{'dimension':2},True))
+        self.assertFalse(runner.supported('esa_sprk_RUST_EXACT',{'dimension':3},False))
         for name in ['MortonAutoSIMD','MortonSplit','MortonTable','MortonBlocks','MortonBlocksSIMD','MortonLookupSplit']:
             with self.subTest(name=name),self.assertRaises(ValueError):validate_roster([name])
     def test_all_competitors_enabled(self):

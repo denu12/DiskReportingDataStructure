@@ -57,8 +57,8 @@ recipes and the recorded environment, rather than a compiler execution trace.
 Missing bindings and failed input keys remain explicit; read the guide's trust
 boundary and source/certificate checks before interpreting verification.
 
-The complete definition target is 51,231 disk+square pairs / 153,693 startup
-slots, including controls and compiler auxiliaries. Paper comparison exclusions
+The complete definition target is 50,886 disk+square pairs / 152,658 startup
+slots, including controls. Paper comparison exclusions
 give 50,067 pairs / 150,201 slots. Missing/failed keys stay visible.
 Archived figures, native builds, startup and production runs are separate evidence.
 The deliberately long foreground production command is:
@@ -83,7 +83,7 @@ are recorded in [publication status](docs/PUBLICATION.md).
 
 ## Start here
 
-- **Sugiura–Ishikawa original implementation:** [upstream PostgreSQL code](src/third_party/psql-refine-z-range/), included unchanged as a pinned Git submodule. Initialise it with `git submodule update --init src/third_party/psql-refine-z-range`. The `postgres_zrange` adapter runs their unchanged SQL with a PostgreSQL B-tree and exact distance filtering. See [PostgreSQL setup and timing](docs/POSTGRESQL.md). See [third-party credits](docs/THIRD_PARTY.md#sugiuraishikawa-z-ordered-range-refinement).
+- **Sugiuraâ€“Ishikawa original implementation:** [upstream PostgreSQL code](src/third_party/psql-refine-z-range/), included unchanged as a pinned Git submodule. Initialise it with `git submodule update --init src/third_party/psql-refine-z-range`. The `postgres_zrange` adapter runs their unchanged SQL with a PostgreSQL B-tree and exact distance filtering. See [PostgreSQL setup and timing](docs/POSTGRESQL.md). See [third-party credits](docs/THIRD_PARTY.md#sugiuraishikawa-z-ordered-range-refinement).
 
 - **Our code:** Morton variants and tests in [2d](src/morton/2d/README.md), [3d](src/morton/3d/README.md), [d_dim](src/morton/d_dim/README.md), and [dynamic](src/morton/dynamic/README.md).
 - **Use an index directly:** [standalone 2D example](docs/MORTON.md) and [Morton directory guide](src/morton/README.md).
@@ -151,8 +151,7 @@ only in the build environment were read from benchmark-host's pinned dependency 
 | Morton (d-dimensional) | [This repository](src/morton/d_dim/morton_d_dim.cc) | C++ | 324 | Integer points |
 | Morton (plus, d-dimensional) | [Local C++ implementation of ESA MortonPlus](src/morton/d_dim/mortonplus_d_dim.hpp) | C++ | 348 | Integer points |
 | SPRK (original) | [SPRK 0.2.0](https://github.com/wembed-pdf/sprk) | Rust | 3,237 (library) | Point indices |
-| SPRK (adapted, 2D) | [ESA authors’ adaptation](https://github.com/TrueDoctor/DiskReportingDataStructure/tree/sprk-exact-point-reporting) | Rust | 3,625 (library + extension) | Integer points |
-| SPRK (adapted, no explicit SIMD) | [ESA adaptation with local compiler-only option](src/third_party/esa2026/sprk/src/integer_reporting.rs) | Rust | 3,625 (library + extension) | Integer points |
+| SPRK (adapted, 2D) | [ESA authorsâ€™ adaptation](https://github.com/TrueDoctor/DiskReportingDataStructure/tree/sprk-exact-point-reporting) | Rust | 3,625 (library + extension) | Integer points |
 | SPRK (adapted, 3D) | [Local 3D extension](src/third_party/esa2026/sprk/src/integer_reporting_3d.rs) | Rust | 3,789 (library + extensions) | Integer points |
 | SPRK (native f64, exact d-dimensional) | [Native-tree bridge](src/runner/dimensional/sprk_ddim/main.rs) | Rust | Not included in the October source-size snapshot | Integer points after timed exact filtering |
 | Indexicon (ten variants) | [Pinned headers and adapter guide](docs/INDEXICON.md) | C++ | Not included in the October source-size snapshot | Original point IDs after exact disk/ball filtering |
@@ -166,7 +165,7 @@ only in the build environment were read from benchmark-host's pinned dependency 
 | Pkd-tree | [Upstream source](https://github.com/ucrparlay/Pkd-tree/tree/62c8839aa6e87b8cbf652a341a472f1fcf789ec0/include) | C++ | 2,813 (component) | Points, then disk filtering |
 | PAM (repaired) | [Upstream source](https://github.com/cmuparlay/PAM/tree/3574543ad84c34acb22edbeecb9d11a97a5eb87d) | C++ | 3,218 (component) | Coordinate pairs, then disk filtering |
 | ParGeo | [Upstream source](https://github.com/wangyiqiu/pargeo/tree/b87077ca253d28595e6887bb369501a64774712a) | C++ | 698 (component) | Point indices |
-| Chan (adapted) | [Chan’s SSS source](src/third_party/chan_sss/sss-original.cc) | C++ | 98 | Original point IDs; fixed-radius adaptation of the original SSS search |
+| Chan (adapted) | [Chanâ€™s SSS source](src/third_party/chan_sss/sss-original.cc) | C++ | 98 | Original point IDs; fixed-radius adaptation of the original SSS search |
 | STANN (adapted) | [Recovered STANN source](src/third_party/stann/upstream) | C++ | 6,204 (headers) | Original point IDs; fixed-box traversal and exact ball filter |
 | ANN | [ANN](https://www.cs.umd.edu/~mount/ANN/) | C++ | 5,496 (library) | Point indices |
 | nanoflann | [Vendored upstream header](src/third_party/esa2026/nanoflann.hpp) | C++ | 2,721 | Point indices and squared distances |
@@ -192,8 +191,8 @@ only in the build environment were read from benchmark-host's pinned dependency 
 | libspatialindex STR | [libspatialindex](https://github.com/libspatialindex/libspatialindex) | C++ | 28,316 (shared library) | Point indices |
 | Brute force (2D control) | [This repository](src/app/algorithms/static/naive.hh) | C++ | 21 | Integer points |
 | Brute force (dimensional control) | [Python runner](src/runner/dimensional/python_check.py) | Python | 57 (shared runner; scan is one expression) | Point indices |
-| PMQ — integration blocked | [Original PMQ](https://github.com/cicerolp/pmq) | C++ | 648 (PMQ.h only) | Records through a callback; external PMA dependency missing |
-| Sugiura–Ishikawa PostgreSQL Z-range refinement | [Original PostgreSQL implementation](https://github.com/dbgroup-nagoya-u/psql-refine-z-range) | PL/pgSQL | 575 (SQL functions) | Point IDs through the database adapter; original SQL returns interval endpoints |
+| PMQ â€” integration blocked | [Original PMQ](https://github.com/cicerolp/pmq) | C++ | 648 (PMQ.h only) | Records through a callback; external PMA dependency missing |
+| Sugiuraâ€“Ishikawa PostgreSQL Z-range refinement | [Original PostgreSQL implementation](https://github.com/dbgroup-nagoya-u/psql-refine-z-range) | PL/pgSQL | 575 (SQL functions) | Point IDs through the database adapter; original SQL returns interval endpoints |
 
 Morton is the former Morton (compiler SIMD), promoted without changing its
 four-cell search or reporting semantics. The old scalar Morton and experimental
@@ -204,8 +203,7 @@ measurements describe the previous scalar version and must not be mixed with it.
 
 Three-dimensional and d-dimensional defaults also include the external competitors
 listed in their campaign definitions. The 3D roster contains compiler-vectorized Morton
-and AVX-512 Morton (plus). The adapted no-SIMD SPRK configuration is
-currently a 2D implementation. Dynamic
+and AVX-512 Morton (plus). Dynamic
 defaults retain the three Boost variants. Retained observations keep their original campaign versions.
 Original SPRK reports IDs with relaxed floating-point membership; adapted SPRK
 reports exact integer coordinates. Both contracts remain explicit in reports.
@@ -218,7 +216,7 @@ Source: [MortonPlus branch](https://github.com/TrueDoctor/DiskReportingDataStruc
 commit `7e6f57558ca6ae8b93a3ca0f64a2d1b0ec579097`. See
 [third-party credits](docs/THIRD_PARTY.md) for licenses and the SPRK revision.
 
-`bash tools/build_arch.sh` builds all active 2D backends, including `morton_cpp`, `sprk_rust_exact` and `sprk_rust_exact_nosimd`. To rebuild the selected Morton/SPRK backends, run
+`bash tools/build_arch.sh` builds all active 2D backends, including `morton_cpp` and `sprk_rust_exact`. To rebuild the selected Morton/SPRK backends, run
 `bash tools/build_selected_2d.sh`. Existing prepared manifests must be regenerated
 for the new roster; keep completed results and use fresh run labels.
 
@@ -229,7 +227,7 @@ notes](docs/MORTONPLUS-VERSIONS.md) for the lock, APIs, and validation.
 
 ## Campaigns and experimental setup
 
-The experiment hierarchy follows the paper: **campaign → suite → parameter configuration → input instance → run**. Browse [campaigns/](campaigns/README.md), including the original instance IDs and retained run timings. Native search code, prepared input identities and raw measurement files are unchanged.
+The experiment hierarchy follows the paper: **campaign â†’ suite â†’ parameter configuration â†’ input instance â†’ run**. Browse [campaigns/](campaigns/README.md), including the original instance IDs and retained run timings. Native search code, prepared input identities and raw measurement files are unchanged.
 
 ```sh
 python run_benchmark.py --campaign static
@@ -258,7 +256,7 @@ The paper hierarchy is indexed in [campaigns/](campaigns/README.md). The older *
 | [d-dim](theaters/d-dim/README.md) | Four imported families, restricted to dimensions above two | 279 |
 | [dynamic](theaters/dynamic/README.md) | 2D insertions, deletions and disk queries | 90 |
 
-Default rosters contain 49 2D configurations, 41 static 3D configurations,
+Default rosters contain 48 2D configurations, 41 static 3D configurations,
 up to 41 higher-dimensional configurations (subject to supported dimensions), and three
 dynamic Boost configurations. These totals include controls and unsupported entries.
 Static 3D includes Morton and Morton (plus).
@@ -325,7 +323,7 @@ Original arithmetic, boundary conventions, duplicate behavior and bugs are not r
 | scikit-learn k-d/ball trees; Python SNN; Rust SNN | Indices |
 | Brute-force controls | 2D points; dimensional indices |
 | SPRK (original), unchanged | Indices |
-| SPRK (adapted), including no-explicit-SIMD, unchanged | Integer points |
+| SPRK (adapted), unchanged | Integer points |
 | Chan and STANN (adapted) | Original construction and search adapted for fixed-radius reporting; original point IDs |
 
 The original ESA Rust search modules are included directly from the vendored

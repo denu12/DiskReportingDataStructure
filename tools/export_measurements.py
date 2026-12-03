@@ -13,7 +13,7 @@ import json
 import os
 from pathlib import Path
 import re
-from retire_algorithm_data import content as filter_retired
+from retire_algorithm_data import content as filter_retired, retired_sprk_artifact
 
 ALLOWED={'.json','.jsonl','.log','.txt','.csv'}
 SKIP={'workspace','data','inputs','prepared','fixtures','bin','build','deps','toolchains',
@@ -47,6 +47,7 @@ def main():
         groups={}
         for p in files(base):
             rel=p.relative_to(base)
+            if retired_sprk_artifact(rel.as_posix()):continue
             # Queue workspaces contain duplicate code and data, excluded above.
             group=Path(*rel.parts[:2]) if len(rel.parts)>2 else Path('_metadata')
             groups.setdefault(group,[]).append(p)
