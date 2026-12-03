@@ -136,6 +136,51 @@ def build_flags(key,root,cmd):
     scripts=['tools/build_arch.sh','tools/build_selected_2d.sh','tools/build_selected_3d.sh','tools/build_frozen_adapters.py','tools/build_ddim.py','tools/build_native_rust.py','tools/build_runner_extensions.py']
     return [dict(source=p,sha256=digest(root/p)) for p in scripts if (root/p).is_file()]
 
+def apply_reviewed_operation(key,operation,spec,root,command):
+    """Use independently reviewed build metadata, never candidate self-approval.
+
+    Controller labels are only guesses for non-CMake builds. A different actual
+    flag account requires a successful referenced build record, recipe/generated
+    inputs and matching actual artifact, all checked against current bytes.
+    Honest compiler/build provenance is an explicit trust assumption.
+    """
+    if not spec.get('reviewed_real_operation'):
+        raise ValueError('Operation specification is not independently reviewed')
+    for field in ('geometry','algorithm_variant','dimension','backend_profile','backend_parameters'):
+        if spec.get(field)!=key.get(field):raise ValueError('Reviewed operation dispatch differs: '+field)
+    for field in ('name','implementation_source','implementation_source_sha256','binary_sha256'):
+        if operation.get(field)!=spec.get(field):raise ValueError('Reviewed operation spec disagrees with actual source/build/native event: '+field)
+    def check(evidence):
+        path=Path(evidence['path']);path=path if path.is_absolute() else root/path
+        with path.open('rb') as stream:current=hashlib.file_digest(stream,'sha256').hexdigest()
+        if current!=evidence.get('sha256'):raise ValueError('Reviewed source/build provenance changed: '+str(path))
+        return path.resolve()
+    check(dict(path=spec['implementation_source'],sha256=spec['implementation_source_sha256']))
+    check(dict(path=command[0],sha256=spec['binary_sha256']))
+    if not spec.get('parameter_sources'):raise ValueError('Reviewed constructor/default sources are absent')
+    for evidence in spec['parameter_sources']:check(evidence)
+    guessed=operation.get('build_flags')
+    actual=spec.get('build_flags')
+    if not actual:raise ValueError('Reviewed build flags are absent')
+    provenance=spec.get('build_provenance')
+    if guessed!=actual and not provenance:raise ValueError('Actual flags differ without referenced reviewed build provenance')
+    if provenance:
+        if provenance.get('returncode')!=0 or not provenance.get('command') or not provenance.get('cwd') or not provenance.get('source_revision'):
+            raise ValueError('Reviewed successful build command/source identity is absent')
+        for field in ('build_records','recipes','generated_sources','artifacts'):
+            if field not in provenance or not isinstance(provenance[field],list):raise ValueError('Reviewed build provenance missing '+field)
+        if not provenance['build_records'] or not provenance['recipes'] or not provenance['artifacts']:
+            raise ValueError('Reviewed build record/recipe/artifact is absent')
+        for field in ('build_records','recipes','generated_sources','artifacts','dependencies'):
+            for evidence in provenance.get(field,[]):check(evidence)
+        executable=Path(command[0]).resolve()
+        if not any((Path(e['path']) if Path(e['path']).is_absolute() else root/e['path']).resolve()==executable and e['sha256']==spec['binary_sha256'] for e in provenance['artifacts']):
+            raise ValueError('Reviewed build does not bind the actual launched artifact')
+    result=dict(operation,build_flags=actual,native_default_parameters=spec['native_default_parameters'])
+    result['controller_build_labels']=guessed
+    if provenance:result['reviewed_build_provenance_sha256']=hashlib.sha256(canonical(provenance).encode()).hexdigest()
+    return result
+
 @functools.lru_cache(None)
 def resolved_libraries(executable,library_path,preload):
     runtime_env=dict(os.environ,LD_LIBRARY_PATH=library_path,LD_PRELOAD=preload)
@@ -244,12 +289,7 @@ def main(argv=None):
                             operation=dict(runtime_libraries=libraries,native_default_parameters=native_defaults,build_flags=flags,name=native.get('operation'),implementation_source=rel,implementation_source_sha256=sourcehash,binary_sha256=binarysha,phase=native.get('phase'),consumed_real_record=good,backend_parameters=key['backend_parameters'])
                             spec=reviewed.get(canonical([key['geometry'],key['algorithm_variant'],key['dimension'],key['backend_profile']]))
                             if spec:
-                                if not spec.get('reviewed_real_operation') or any(operation.get(f)!=spec.get(f) for f in ('name','implementation_source','implementation_source_sha256','binary_sha256','build_flags')):
-                                    raise ValueError('Reviewed operation spec disagrees with actual source/build/native event')
-                                for evidence in spec.get('parameter_sources',[]):
-                                    source=Path(evidence['path']);source=source if source.is_absolute() else root/source
-                                    if digest(source)!=evidence['sha256']:raise ValueError('Reviewed parameter source changed: '+str(source))
-                                operation['native_default_parameters']=spec['native_default_parameters']
+                                operation=apply_reviewed_operation(key,operation,spec,root,cmd)
                                 record['reviewed_operation_spec_sha256']=digest(args.operation_specs)
                             if '/python/' in key['backend_profile'] or key['backend_profile']=='disk/postgresql':
                                 operation['loaded_runtime_identity']=native.get('loaded_runtime_identity',{})
