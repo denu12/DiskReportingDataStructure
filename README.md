@@ -4,7 +4,9 @@ Research code and experiments for **Practical Distance Reporting by Sorting Alon
 
 ## Result tables
 
-[Read the complete results (PDF)](results.pdf) or use the [editable LaTeX source](results.tex).
+[**Results tables for all 427 parameter configurations**](results-tables/README.md)
+
+Open the [combined PDF](results.pdf), browse the individual configuration PDFs through the index above, or use the [editable LaTeX source](results.tex). All files are included in the repository download; no installation or experiment execution is required to inspect them.
 The report uses complete historical results when current results are partial. Historical-protocol values are marked V and kept separate from current-native comparisons. Partial results are shown only when no complete historical result is available. The compiler-only SPRK variant is excluded.
 
 Regenerate from the published archives without launching experiments:
@@ -77,8 +79,8 @@ For closed, axis-aligned squares in 2D and cubes in 3D, see the companion
 It benchmarks native box queries with points or IDs as output. This repository
 benchmarks Euclidean distance reporting and retains the disk and ball measurements.
 
-Publication preparation and the outstanding Chan/STANN source-permission question
-are recorded in [publication status](docs/PUBLICATION.md).
+Third-party source identities and permission evidence for this anonymous review
+snapshot are recorded in [publication status](docs/PUBLICATION.md).
 
 ## Start here
 
