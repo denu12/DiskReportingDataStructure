@@ -10,6 +10,15 @@ Query timings include traversal, membership predicates, necessary geometric filt
 
 The code's upstream behavior and this project's wrapper behavior must be distinguished. Native APIs may use floating-point coordinates, strict radius comparisons or different duplicate conventions. A failure against our exact integer contract does not establish a defect under that library's own contract.
 
+Native-output eligibility does not mean zero wrapper overhead or that every
+validation check is outside timing. The retained
+[dimensional Python driver](../src/runner/dimensional/python_check.py) performs
+`np.asarray` and two `np.any` ID-bounds scans inside its per-query and batch
+timers. Its geometric/full-set validation remains outside those timers.
+The cost of these wrapper guards has not been isolated; no rank effect is
+inferred from their presence. The `current_native` analysis mode certifies the
+reporting-output contract, not timer purity.
+
 ## The two SPRK configurations
 
 | Local configuration | Output inside query timing | Interpretation |

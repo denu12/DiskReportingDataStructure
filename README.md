@@ -12,14 +12,18 @@ and activate the pinned Python/Rust environment described there.
 audit_dir="$PWD/reproduction-$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$audit_dir"
 # Offline analysis of archived observations; no benchmarks or native build.
-python3 -m pip install -r config/requirements-analysis.txt
-python3 tools/paper_results.py --output "$audit_dir/paper" --companion ../square
+python3 -m venv .venv-analysis
+.venv-analysis/bin/python -m pip install -r config/requirements-analysis.txt
+.venv-analysis/bin/python tools/paper_results.py --output "$audit_dir/paper" --companion ../square
 # Explicit historical archive selection, in a different empty output directory.
-python3 tools/paper_results.py --selection-contract historical --output "$audit_dir/paper-historical" --companion ../square
+.venv-analysis/bin/python tools/paper_results.py --selection-contract historical --output "$audit_dir/paper-historical" --companion ../square
 
 # Real native builds and a separate real-input startup audit.
 python3 reproduce.py build --square ../square --report-dir "$audit_dir/build"
-python3 reproduce.py startup --square ../square --data-root "$PWD/data" --square-data-root "$PWD/../square/data" --report-dir "$audit_dir/startup" --cpu 1
+python3 tools/bind_disk_operations.py --disk . --square ../square --build-report "$audit_dir/build" --include-square --output "$audit_dir/reviewed-operations.json"
+challenge=$(python3 -c 'import secrets; print(secrets.token_hex(16))')
+python3 reproduce.py startup --square ../square --data-root "$PWD/data" --square-data-root "$PWD/../square/data" --operation-specs "$audit_dir/reviewed-operations.json" --report-dir "$audit_dir/startup" --challenge "$challenge" --cpu 1
+python3 tools/audit_startup_coverage.py --disk . --square ../square --plan "$audit_dir/independent-plan.jsonl" --receipts "$audit_dir/startup/receipts.jsonl" --certificates "$audit_dir/startup/certificates.json" --operation-specs "$audit_dir/reviewed-operations.json" --challenge "$challenge" --report "$audit_dir/startup-verification.json"
 ```
 
 Prepare inputs first using [input acquisition and identities](docs/INPUT-REPRODUCTION.md).
@@ -33,6 +37,11 @@ do not replace it silently or claim all original inputs are available. Startup
 means partial first-record entry into reviewed selected implementations, not full
 construction/query correctness or timing. Independent receipt reconciliation is
 required; controller candidates do not authorize their own operation registry.
+The public binder derives approvals from reviewed source/constructor recipes and
+the fresh build capture. Non-CMake flags are derived declarations from those
+recipes and the recorded environment, rather than a compiler execution trace.
+Missing bindings and failed input keys remain explicit; read the guide's trust
+boundary and source/certificate checks before interpreting verification.
 
 The complete definition target is 51,231 disk+square pairs / 153,693 startup
 slots, including controls and compiler auxiliaries. Paper comparison exclusions
@@ -258,13 +267,25 @@ python run_theater.py small --run paper-small --stop
 
 Replace `small` with any theater ID from the table. One command executes fresh correctness admission across that theater, screening, and three final repetitions of eligible pairs. It does not download data or build code implicitly. Use a fresh run label for each theater execution; existing measurements and stop markers are never overwritten.
 
+Those are three scheduled final slots, not a guarantee of three process launches.
+The Disk [pair policy](tools/job_policy.py) can record `skipped_after_timeout`
+or `skipped_after_error` for later repetitions after a failure. Archived follow-up
+attempts retain their separate source/version identities. The current Square
+campaign route attempts all selected repetitions; startup audit has its own
+explicit distinct-launch or identical-repetition-sharing contract.
+
 The top-level runner uses **one worker on one physical core**, with CPU 1 selected by default (`--cpu` changes it). Serial jobs have a **64 GiB memory cap**, with swap disabled on native Arch execution. Correctness and screening have 60-second whole-job limits; final measurements have 180 seconds. There is no aggregate campaign or theater time cap. The per-job limits remain in force. Each run records its own policy; the low-level concurrent-job cap remains 16 GiB per job.
 
 The [Arch Docker image](Dockerfile) builds the 2D programs. Native user systemd is the supported route for whole theaters containing imported or dimensional workloads. The container's process backend currently supports synthetic campaigns only; [details](docs/RUNNING.md#docker).
 
 ## What the measurements mean
 
-Non-SPRK competitors now materialize their native output: points or indices, whichever their API returns. No conversion from indices to coordinates is required inside query timing. Membership checks and native output writes remain timed; correctness-only conversion is outside timing. SPRK configurations are unchanged. Build, query and update times are separate; memory caps are enforced but peak memory is not measured, so these results support no space claim; input loading and correctness verification are outside those algorithm timings.
+Non-SPRK competitors now materialize their native output: points or indices, whichever their API returns. No conversion from indices to coordinates is required inside query timing. Membership checks and native output writes remain timed; correctness-only conversion is outside timing. SPRK configurations are unchanged. Build, query and update times are separate; memory caps are enforced but peak memory is not measured, so these results support no space claim; input loading and geometric/full-set correctness verification are outside those algorithm timings.
+
+Native-output eligibility does not imply zero wrapper overhead: the retained
+[Python driver](src/runner/dimensional/python_check.py) still times ID-array conversion
+and bounds scans. Geometric/full-set validation is outside timing; the guards'
+cost has not been isolated. See [the timing scope](docs/REPORTING.md#timed-work).
 
 ## Historical original-API campaign (15 October 2026)
 

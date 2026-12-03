@@ -16,6 +16,26 @@ Usage from disk: `python3 -B tools/audit_startup_coverage.py --disk . --square .
 
 ## Bind public source reviews to a fresh build
 
+After the common `reproduce.py build`, use the combined public factory from the
+disk root in the same provisioned scientific environment:
+
+```sh
+python3 tools/bind_disk_operations.py --disk . --square ../square --build-report "$audit_dir/build" --include-square --output "$audit_dir/reviewed-operations.json"
+```
+
+The shipped Disk family/source/recipe catalogue and Square templates supply the
+reviewed constructor choices. Captured before/after source identities, successful
+relevant steps, logs, environment and resulting artifacts bind those choices to
+this build. No controller candidate is promoted and no old binary allowlist is
+used. Non-CMake flags are **derived declared flags** from successful pinned
+recipes/environment, not traced individual compiler executions. The trust
+boundary includes an honest compiler/build; source review is not machine-code
+attestation. Missing routes are written to `.missing.json` and cause a nonzero
+exit. Supply the registry to startup using `--operation-specs`, then reconcile
+against the independent definition plan as shown in `REPRODUCING.md`.
+
+For a Square-only build/registry, the narrower CMake workflow remains available:
+
 The public template registry currently reviews 57 square variant/dimension
 routes, not every disk route. After the common build in `REPRODUCING.md`, from
 the disk root in the same shell:

@@ -83,6 +83,11 @@ Replace `small` with `static`, `static-3d`, `d-dim` or `dynamic`. The default ro
 
 Execution is serial, with one single-threaded benchmark job at a time. Use `lscpu -e=CPU,CORE,SOCKET` to choose a suitable CPU. Keep this machine free of other benchmark jobs. Correctness, screening and final measurements run in that order across the theater; final repetition count is three. The policy and budget details are in the [protocol](EXPERIMENTS.md).
 
+Three is the scheduled final-slot count. The [pair policy](../tools/job_policy.py)
+can skip remaining slots after a timeout/backend error, preserving explicit
+`skipped_after_*` outcomes rather than claiming more launches. Historical
+follow-up attempts are not replayed automatically by this default command.
+
 The command stays in the foreground. For a long remote run, use a persistent terminal such as tmux, or launch the command in a deliberately named user service. Do not create an additional scheduler or restart a stopped experiment implicitly.
 
 ```sh

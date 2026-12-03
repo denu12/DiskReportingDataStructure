@@ -1,0 +1,509 @@
+{
+  "schema": "reviewed-disk-startup-sources-v1",
+  "reviewed_source": true,
+  "review_id": "r4-disk-construction-recipes-20261203-v1",
+  "backend_parameters": {
+    "configuration": "declared_native_defaults"
+  },
+  "scope": "Declared paper Disk dispatch universe only; honest compiler/build trust; source approval does not imply per-input startup success.",
+  "capture_producer_sha256": "c110812e61323d3ce46c914f689d682c74b1c5aee2f2d88d7361d0a9acdf2a24",
+  "families": {
+    "legacy": {
+      "step": "disk-base",
+      "recipes": [
+        "tools/build_arch.sh",
+        "src/BUILD",
+        "src/.bazelrc"
+      ],
+      "sources": [
+        "src/benchmark/esa_campaign.hh",
+        "src/benchmark/startup_audit.hh",
+        "src/app/algorithms/static/adapter.hh",
+        "src/app/algorithms/static/boost.cc",
+        "src/app/algorithms/static/naive.hh",
+        "src/app/algorithms/static/pkd_tree.cc"
+      ],
+      "declared_flags": [
+        "bazel build //app:esa_runner",
+        "--config=opt",
+        "--cxxopt=-mbmi2",
+        "--conlyopt=-std=gnu17",
+        "--host_conlyopt=-std=gnu17",
+        "--extra_toolchains=@rules_foreign_cc//toolchains:preinstalled_pkgconfig_toolchain"
+      ],
+      "rust_flags": null
+    },
+    "selected2-cpp": {
+      "step": "disk-base",
+      "recipes": [
+        "tools/build_arch.sh",
+        "tools/build_selected_2d.sh",
+        "tools/check_mortonplus_lock.py"
+      ],
+      "sources": [
+        "src/runner/morton_2d_campaign.cpp",
+        "src/runner/startup_audit.hpp",
+        "src/morton/2d/morton.cc",
+        "src/morton/2d/mortonplus.hpp"
+      ],
+      "declared_flags": [
+        "-std=c++20",
+        "-O3",
+        "-march=native",
+        "-mavx512f",
+        "-mbmi2",
+        "-DNDEBUG"
+      ],
+      "rust_flags": null
+    },
+    "selected3-cpp": {
+      "step": "disk-selected3d",
+      "recipes": [
+        "tools/build_selected_3d.sh",
+        "tools/check_mortonplus_lock.py"
+      ],
+      "sources": [
+        "src/runner/dimensional/morton_3d_campaign.cpp",
+        "src/runner/dimensional/morton_plus_3d_campaign.cpp",
+        "src/runner/startup_audit.hpp",
+        "src/morton/3d/morton3D.cc",
+        "src/morton/3d/mortonplus3d.hpp"
+      ],
+      "declared_flags": [
+        "-std=c++20",
+        "-O3",
+        "-march=native",
+        "-mavx512f",
+        "-mbmi2",
+        "-DNDEBUG"
+      ],
+      "rust_flags": null
+    },
+    "selected2-sprk": {
+      "step": "disk-base",
+      "recipes": [
+        "tools/build_selected_2d.sh"
+      ],
+      "sources": [
+        "src/runner/startup_audit.rs",
+        "src/third_party/esa2026/sprk/examples/campaign.rs"
+      ],
+      "declared_flags": [
+        "cargo build",
+        "--release",
+        "--locked"
+      ],
+      "rust_flags": "shell-default"
+    },
+    "selected3-sprk": {
+      "step": "disk-selected3d",
+      "recipes": [
+        "tools/build_selected_3d.sh"
+      ],
+      "sources": [
+        "src/runner/startup_audit.rs",
+        "src/third_party/esa2026/sprk/examples/campaign3d.rs"
+      ],
+      "declared_flags": [
+        "cargo build",
+        "--release",
+        "--locked"
+      ],
+      "rust_flags": "shell-default"
+    },
+    "sprk-ids": {
+      "step": "disk-dimensional",
+      "recipes": [
+        "tools/build_ddim.py"
+      ],
+      "sources": [
+        "src/runner/dimensional/rust/sprk_ids_main.rs",
+        "src/runner/dimensional/rust/driver.rs",
+        "src/runner/startup_audit.rs"
+      ],
+      "declared_flags": [
+        "cargo build",
+        "--release",
+        "--locked"
+      ],
+      "rust_flags": "fixed"
+    },
+    "sprk-ddim": {
+      "step": "disk-sprk-ddim",
+      "recipes": [
+        "tools/build_sprk_ddim.py"
+      ],
+      "sources": [
+        "src/runner/dimensional/sprk_ddim/main.rs",
+        "src/runner/dimensional/sprk_ddim/driver.rs",
+        "src/runner/startup_audit.rs"
+      ],
+      "declared_flags": [
+        "cargo build",
+        "--release",
+        "--locked"
+      ],
+      "rust_flags": "default"
+    },
+    "native-rust": {
+      "step": "disk-native-rust",
+      "recipes": [
+        "tools/build_native_rust.py"
+      ],
+      "sources": [
+        "src/runner/native-rust/main.rs",
+        "src/runner/native-rust/nabo_reporting.rs",
+        "src/runner/startup_audit.rs"
+      ],
+      "declared_flags": [
+        "cargo build",
+        "--release",
+        "--locked"
+      ],
+      "rust_flags": "fixed"
+    },
+    "rust-extensions": {
+      "step": "disk-runner-extensions",
+      "recipes": [
+        "tools/build_runner_extensions.py",
+        "tools/repair_runner_dimensions.py",
+        "tools/build_native_rust.py",
+        "tools/repair_kiddo_f64.py"
+      ],
+      "sources": [
+        "src/runner/native-rust/main.rs",
+        "src/runner/native-rust/nabo_reporting.rs",
+        "src/runner/startup_audit.rs"
+      ],
+      "declared_flags": [
+        "cargo build",
+        "--release",
+        "--locked",
+        "selected algorithm={ALGORITHM}",
+        "selected dimension={D}"
+      ],
+      "rust_flags": "default"
+    },
+    "cpp-extensions": {
+      "step": "disk-runner-extensions",
+      "recipes": [
+        "tools/build_runner_extensions.py",
+        "tools/repair_runner_dimensions.py"
+      ],
+      "sources": [
+        "src/runner/dimensional/foreign_check.cpp",
+        "src/runner/startup_audit.hpp",
+        "src/runner/dimensional/additional_indexes.h"
+      ],
+      "declared_flags": [
+        "-std=c++20",
+        "-O3",
+        "-march=native",
+        "-DNDEBUG",
+        "selected backend/dimension from frozen cpp_command/cpp_sources",
+        "algorithm={ALGORITHM}",
+        "D={D}"
+      ],
+      "rust_flags": null
+    },
+    "dimensional": {
+      "step": "disk-dimensional",
+      "recipes": [
+        "tools/build_ddim.py",
+        "src/runner/dimensional/CMakeLists.txt"
+      ],
+      "sources": [
+        "src/runner/dimensional/foreign_check.cpp",
+        "src/runner/startup_audit.hpp",
+        "src/runner/dimensional/morton_campaign.cpp",
+        "src/runner/dimensional/morton_plus_ddim_campaign.cpp"
+      ],
+      "declared_flags": [
+        "-std=c++20",
+        "-O3",
+        "-march=native",
+        "-DNDEBUG",
+        "algorithm-specific BACKEND macro and link/include inputs from frozen recipe"
+      ],
+      "rust_flags": null
+    },
+    "indexicon": {
+      "step": "disk-indexicon",
+      "recipes": [
+        "tools/build_indexicon.py"
+      ],
+      "sources": [
+        "src/runner/dimensional/foreign_check.cpp",
+        "src/runner/startup_audit.hpp",
+        "src/runner/dimensional/indexicon_adapter.hpp"
+      ],
+      "declared_flags": [
+        "-std=c++20",
+        "-O3",
+        "-march=native",
+        "-DNDEBUG",
+        "-DBACKEND_INDEXICON",
+        "selected INDEXICON_* macro and compiled dimension list from frozen recipe"
+      ],
+      "rust_flags": null
+    },
+    "additional": {
+      "step": "disk-base",
+      "recipes": [
+        "tools/build_arch.sh",
+        "tools/build_additional.py",
+        "tools/prepare_pam_reporting.py",
+        "tools/prepare_pgm_reporting.py"
+      ],
+      "sources": [
+        "src/runner/dimensional/foreign_check.cpp",
+        "src/runner/startup_audit.hpp",
+        "src/runner/dimensional/additional_indexes.h",
+        "src/runner/dimensional/reporting_adapters.h",
+        "src/runner/dimensional/chan_reporting.h",
+        "src/runner/dimensional/manual_adapters.hpp"
+      ],
+      "declared_flags": [
+        "-std=c++20",
+        "-O3",
+        "-march=native",
+        "-DNDEBUG",
+        "-DBACKEND_ADDITIONAL",
+        "selected ADDITIONAL/BACKEND macro and library/include inputs from frozen recipe"
+      ],
+      "rust_flags": null
+    },
+    "parity": {
+      "step": "disk-frozen-parity",
+      "recipes": [
+        "tools/build_frozen_adapters.py",
+        "tools/startup_instrumentation.py"
+      ],
+      "sources": [
+        "reproducibility/2026-11-22/_queue-disk-adapters-parity-20261115/foreign_check.cpp",
+        "src/runner/startup_audit.hpp",
+        "reproducibility/2026-11-22/_queue-disk-adapters-parity-20261115/disk_geometry_2d.h",
+        "reproducibility/2026-11-22/_queue-disk-adapters-parity-20261115/cgal_disk_2d.h",
+        "reproducibility/2026-11-22/_queue-disk-adapters-parity-20261115/disk_tree_adapters.h",
+        "reproducibility/2026-11-22/_queue-disk-adapters-parity-20261115/additional_indexes.h",
+        "reproducibility/2026-11-22/_queue-disk-adapters-parity-20261115/indexicon_adapter.hpp"
+      ],
+      "declared_flags": [
+        "-std=c++20",
+        "-O3",
+        "-march=native",
+        "-DNDEBUG",
+        "selected frozen BACKEND/FOLLOWUP macro and library/include inputs from pinned recipe"
+      ],
+      "rust_flags": null
+    },
+    "ph-psi": {
+      "step": "disk-frozen-ph-psi",
+      "recipes": [
+        "tools/build_frozen_adapters.py",
+        "tools/startup_instrumentation.py"
+      ],
+      "sources": [
+        "reproducibility/2026-11-22/_queue-ph-psi-2d-3d-20261115/ph_psi_followup.cpp",
+        "src/runner/startup_audit.hpp",
+        "reproducibility/2026-11-22/_queue-ph-psi-2d-3d-20261115/other_disk_3d.h"
+      ],
+      "declared_flags": [
+        "-std=c++20",
+        "-O3",
+        "-march=native",
+        "-DNDEBUG",
+        "selected frozen BACKEND/FOLLOWUP macro and library/include inputs from pinned recipe"
+      ],
+      "rust_flags": null
+    },
+    "python": {
+      "step": "disk-base",
+      "recipes": [
+        "tools/esa/requirements.txt",
+        "src/third_party/esa2026/python-requirements.txt"
+      ],
+      "sources": [
+        "src/runner/dimensional/python_check.py",
+        "src/runner/startup_audit.py"
+      ],
+      "declared_flags": [
+        "native Python package runtime; no C++ compiler override by startup"
+      ],
+      "rust_flags": null
+    },
+    "sql": {
+      "step": "disk-postgresql",
+      "recipes": [
+        "tools/build_postgresql.py"
+      ],
+      "sources": [
+        "src/runner/dimensional/postgres_check.py",
+        "src/runner/startup_audit.py"
+      ],
+      "declared_flags": [
+        "PostgreSQL18.4 configure",
+        "--without-icu",
+        "--without-readline",
+        "--without-zlib",
+        "make install; configured source defaults and captured environment"
+      ],
+      "rust_flags": null
+    }
+  },
+  "constructors": {
+    "Morton": "diskreport::morton_Morton::Morton(nonempty vector<uint32 point>)",
+    "MortonPlusCPP": "mortonplus::MortonPlus(nonempty point range)",
+    "Morton3D": "diskreport::morton3d::Morton3D(nonempty uint32 point range)",
+    "MortonPlus3D": "mortonplus3d::MortonPlus(nonempty point range)",
+    "morton_d_dim": "diskreport::ddim::MortonDDim<{D}>(nonempty point range)",
+    "MortonPlusDDim": "diskreport::ddimplus::MortonPlusDDim<{D}>(nonempty point range)",
+    "esa_sprk_RUST_EXACT": "sprk::integer_reporting::IntegerPointSprk::new(&uint32 points2D)",
+    "esa_sprk_RUST_EXACT_NOSIMD": "sprk::integer_reporting::IntegerPointSprk::new(&uint32 points2D), feature compiler-only",
+    "esa_sprk_RUST_EXACT_3D": "sprk::integer_reporting_3d::IntegerPointSprk3D::new(&uint32 points3D)",
+    "esa_sprk_RUST_EXACT_DDIM": "sprk::Sprk<{D},8,f64,u32>::new(normalized coordinates)",
+    "esa_sprk_CHEATING_IDS_ONLY": "sprk::Sprk<{D},8,f64,u32>::new(normalized coordinates), IDS_ONLY=true",
+    "naive": "Naive<uint32_t>(one actual point); actual first-query membership/output operation",
+    "pkd": "cpdd::ParallelKDtree<cpdd::PointType<uint32,2>>::build(nonempty slice,2)",
+    "ann_fr": "ANNkd_tree(nonempty ANNpointArray,n,{D}), normalized f64 coordinates",
+    "chan_sss": "ChanReporting(Data with actual first point)",
+    "chan_sss_ddim_MANUALLY_ADAPTED": "ChanReporting(Data with actual first point)",
+    "stann_fr": "diskreport::ddim::StannManuallyAdapted<{D}>(nonempty point vector)",
+    "stann_fr_ddim_MANUALLY_ADAPTED": "diskreport::ddim::StannManuallyAdapted<{D}>(nonempty point vector)",
+    "esa_nanoflann": "KDTreeSingleIndexAdaptor<L2_Simple_Adaptor<double,Cloud>,Cloud,-1,size_t>(D,cloud,Params(10))",
+    "cgal_kd": {
+      "parity": "CGAL::Kd_tree<Search_traits_2<Simple_cartesian<double>>>(range); build()",
+      "ph-psi": "CGAL::Kd_tree<Search_traits_adapter<pair<Simple_cartesian<double>::Point_3,Id>,First_of_pair_property_map,Search_traits_3<Simple_cartesian<double>>>>(range); build()",
+      "default": "CGAL::Kd_tree<Search_traits_d<Cartesian_d<double>>>(range); build()"
+    },
+    "cgal_rt": "CGAL::Range_tree_2<Range_segment_tree_set_traits_2<Simple_cartesian<double>>>(nonempty range)",
+    "pam": "RangeQuery<uint32_t,uint32_t>::reserve(n); outer_map(nonempty main_entry sequence, uint32 sum combiner)",
+    "pargeo": {
+      "parity": "pargeo::buildKdt<2>(sequence<_point<2,double,_empty,_empty>>,false,false,items.get())",
+      "cpp-extensions": "pargeo::buildKdt<{D},pargeo::point<{D}>>(nonempty points,false,false)",
+      "default": "pargeo::buildKdt<{D},pargeo::point<{D}>>(nonempty points,false,false)"
+    },
+    "thst_quad": "spatial::QuadTree<int64_t,source ThstPoint,2,source Indexable>(fixed domain,nonempty range)",
+    "thst_rtree": "spatial::RTree<int64_t,source ThstPoint,2,8,4,source Indexable>(nonempty range)",
+    "phtree": "improbable::phtree::PhTreeMultiMap<{D},size_t>(); emplace(real point,0)",
+    "pgm_multidimensional": "pgm::MultidimensionalPGMIndex<{D},uint64_t,64>(nonempty coarse cells), shift=32-(64/D-1)",
+    "psi_kd": "psi::kd_tree<tree_traits<int64 augmented point, max_stretch/object_median>>::build(nonempty slice)",
+    "psi_orth": "psi::orth_tree<orth_tree_traits<int64 augmented point,rotate/spatial_median,box leaf/interior augmentation>>::build(nonempty slice), D<=8",
+    "psi_spac_z": "psi::p_tree<tree_traits<int64 augmented point,spatial_filling_curve<morton_curve>>>::build(nonempty slice)",
+    "psi_spac_h": "psi::p_tree<tree_traits<int64 augmented point,spatial_filling_curve<hilbert_curve>>>::build(nonempty slice)",
+    "esa_kiddo": {
+      "native-rust": "kiddo::Kiddo::new(Embedding<{D}>), normalized f32 coordinates",
+      "rust-extensions": "kiddo::Kiddo::new(Embedding<{D}>), generated promoted f64 original coordinates"
+    },
+    "esa_nabo": "nabo::Nabo::new(Embedding<{D}>), f32 positions and preserved self matches",
+    "esa_neighbourhood": "neighbourhood::Neihbourhood::new(Embedding<{D}>)",
+    "esa_vptree": "vptree::VPTree::new(Embedding<{D}>)",
+    "esa_orthtree": "orthtree::Orthtree::new(Embedding<{D}>)",
+    "esa_grid": "grid::Grid::new(Embedding<{D}>), current Rust route; not supplemental legacy radius-hint bridge",
+    "esa_snn_rust": "snn::Snn::new(&Embedding<{D}>)",
+    "esa_sklearn_kd": "sklearn.neighbors.KDTree(normalized f64 coordinates)",
+    "esa_sklearn_ball": "sklearn.neighbors.BallTree(normalized f64 coordinates)",
+    "esa_snn": "snnpy.build_snn_model(normalized f64 coordinates,0)",
+    "brute_force": {
+      "python": "Python exact integer closed-ball predicate(first real point,first real query)",
+      "default": "foreign create(Data&,algorithm) returns exact uint32 point-ID scan closure; executes first actual query on first real point"
+    },
+    "postgres_zrange": "PostgreSQL GenZOrderCode COPY original first row; CREATE INDEX points_z ON points(z), bits=min(31,63/D)",
+    "boost_lin": "boost::geometry::index::rtree<native uint32 Point,linear<16>>(nonempty range)",
+    "boost_quad": "boost::geometry::index::rtree<native uint32 Point,quadratic<16>>(nonempty range)",
+    "boost_star": "boost::geometry::index::rtree<native uint32 Point,rstar<16>>(nonempty range)",
+    "lsi_linear": "SpatialIndex::RTree::createNewRTree(memory storage,fill(.7 if RSTAR else .5),16,16,D,RV_LINEAR,id); insert actual point",
+    "lsi_quadratic": "SpatialIndex::RTree::createNewRTree(memory storage,fill(.7 if RSTAR else .5),16,16,D,RV_QUADRATIC,id); insert actual point",
+    "lsi_rstar": "SpatialIndex::RTree::createNewRTree(memory storage,fill(.7 if RSTAR else .5),16,16,D,RV_RSTAR,id); insert actual point",
+    "lsi_str": "SpatialIndex::RTree::createAndBulkLoadNewRTree(BLM_STR,nonempty stream,storage,.7,16,16,D,RV_RSTAR,id)",
+    "indexicon_kdtree_adaptive": {
+      "ph-psi": "KDTree<double,Id,3,128,KDSplit::ADAPTIVE>(nonempty (KDPoint<double,3>,Id) entries), original uint32 coordinate scale",
+      "default": "KDTree<double,indexicon_adapter::Value<{D}>,{D},128,KDSplit::ADAPTIVE>(nonempty records)"
+    },
+    "indexicon_kdtree_round_robin": {
+      "ph-psi": "KDTree<double,Id,3,128,KDSplit::ROUND_ROBIN>(nonempty (KDPoint<double,3>,Id) entries), original uint32 coordinate scale",
+      "default": "KDTree<double,indexicon_adapter::Value<{D}>,{D},128,KDSplit::ROUND_ROBIN>(nonempty records)"
+    },
+    "indexicon_kdtree_longest_axis": {
+      "ph-psi": "KDTree<double,Id,3,128,KDSplit::LONGEST_AXIS>(nonempty (KDPoint<double,3>,Id) entries), original uint32 coordinate scale",
+      "default": "KDTree<double,indexicon_adapter::Value<{D}>,{D},128,KDSplit::LONGEST_AXIS>(nonempty records)"
+    },
+    "indexicon_quadtree_pr": "QuadTreeNode<double,indexicon_adapter::Value<2>,128,SplitStrategy::PR>(nonempty records)",
+    "indexicon_quadtree_pseudo_median": "QuadTreeNode<double,indexicon_adapter::Value<2>,128,SplitStrategy::PSEUDO_MEDIAN>(nonempty records)",
+    "indexicon_quadtree_longest_axis": "QuadTreeNode<double,indexicon_adapter::Value<2>,128,SplitStrategy::POINT_LONGEST_AXIS>(nonempty records)",
+    "indexicon_rtree_point": "RTree<Value<D>,double,D> point entries(nonempty records), coordinate scale2^-32",
+    "indexicon_rtree_mbr": "RTree<Value<D>,double,D> zero-extent MBR entries(nonempty records), coordinate scale2^-32",
+    "indexicon_mxcif_quadtree": "MXCIFQuadTreeNode<double,Value<2>>(nonempty records), coordinate scale2^-32",
+    "indexicon_octree": "OctreeNode<double,Value<3>>(nonempty records), coordinate scale2^-32"
+  },
+  "source_fingerprints": {
+    "reproduce.py": "b94249d5213a749c5f7a5a3589975a8df85f85aa04d39577037299ca22f17c4a",
+    "reproducibility/2026-11-22/_queue-disk-adapters-parity-20261115/additional_indexes.h": "8093f83f361d3cfc6ce956650151e398dea91e92f49b385e834f66935a13eba4",
+    "reproducibility/2026-11-22/_queue-disk-adapters-parity-20261115/cgal_disk_2d.h": "86f7a0b64d934ea539de098033f5469cf3080e72fed0b0e4af641c7107ae9ab7",
+    "reproducibility/2026-11-22/_queue-disk-adapters-parity-20261115/disk_geometry_2d.h": "ea8f90fe22d872f9d6de50a68bf04c424f459aab8c29cb8b6dace786bededcc0",
+    "reproducibility/2026-11-22/_queue-disk-adapters-parity-20261115/disk_tree_adapters.h": "e80f6553fc5e08e5b0cee7d0020b26405dffcaded272697fac0e36cadfcc3100",
+    "reproducibility/2026-11-22/_queue-disk-adapters-parity-20261115/foreign_check.cpp": "282566333623492e1c7b687dc96a9f99b938aa55c19c315f04af63087974cce6",
+    "reproducibility/2026-11-22/_queue-disk-adapters-parity-20261115/indexicon_adapter.hpp": "9e21d83b46a87fff2e0f487be8af2bff99f8d0c91e5af08d2ca1acdd8bb8431a",
+    "reproducibility/2026-11-22/_queue-ph-psi-2d-3d-20261115/other_disk_3d.h": "5a886186212daf590e80b936c672d44987ca87316e1650e90dca6d6e329604e0",
+    "reproducibility/2026-11-22/_queue-ph-psi-2d-3d-20261115/ph_psi_followup.cpp": "340cf036155b5ecef4648cf50e158e8f5d74e5072216040a864178bca8f130af",
+    "src/.bazelrc": "5c4dcc9f4b61982f8c6f847311adedb31f3845f2784beb754649414f71f543ed",
+    "src/BUILD": "fd45789d9fd7da16da3de77ee96894c54458c22424446a48eaaee588ec90ac6e",
+    "src/app/algorithms/static/adapter.hh": "5ab524eafbc5c95607bf37505e9ed0381bd8f5c17b2f88c5cf0a271d132673f2",
+    "src/app/algorithms/static/boost.cc": "06ef38d0db5a25c44dd266df0733e87c7cb37b25bca87ae83b1b3f45c6737f91",
+    "src/app/algorithms/static/naive.hh": "b935665e38fae030b5b03b4063857e4cc56c668a30fb049418a1fe90644aa537",
+    "src/app/algorithms/static/pkd_tree.cc": "35dbe83c96d121259a719bb7ecb9114a41cc9483bf9eacb6258c069e177d64ea",
+    "src/benchmark/esa_campaign.hh": "222825d6d36f4b29ec9ed81967dfe3dab300d6ed013e0d3d7bd70ccbb8958ed9",
+    "src/benchmark/startup_audit.hh": "9cc860eae82b8ddcee971f3d931a57863de3585cbc7d210d72015aa538fa9613",
+    "src/morton/2d/morton.cc": "47450595220bc951b40f209961a656193d3e4f298df86547d153f07b72cab1ed",
+    "src/morton/2d/mortonplus.hpp": "a6c3e362acacda316c0b6c29294826ce06dd806a820688c1995900b6dfb0c2f1",
+    "src/morton/3d/morton3D.cc": "2ba9832f2d884fddfb9d1472367ae6c31d3d0d2101c3cce90be4fc08a60320ab",
+    "src/morton/3d/mortonplus3d.hpp": "8054246e406ac214f4316f65cd032148b41c2e601b880a7bcf327af797a6a1e6",
+    "src/runner/dimensional/CMakeLists.txt": "b7e9920355c03580cd3d1e0579d830cde52a8283e7dc9c8e812519121bad1cf3",
+    "src/runner/dimensional/additional_indexes.h": "3a3c1fcdfa71f3ad018525419dafd40c8a69492485e43fd80612d2a10db86677",
+    "src/runner/dimensional/chan_reporting.h": "e7f799d65464cab22c406324cdc0df010f85516b3a2e4f68c2c6a1feec701a06",
+    "src/runner/dimensional/foreign_check.cpp": "056b438f263239301e1f3a5e4eb9639ae8970bd8fefa0c43c90706c371be1b23",
+    "src/runner/dimensional/indexicon_adapter.hpp": "727657174be2d0f84469608cc1e9c2b522897410ebe02a7323535cbcf3c3aa91",
+    "src/runner/dimensional/manual_adapters.hpp": "99a020619ca24df9595ecc89588409ae9b8d72418c51f3352b612d35cf512c31",
+    "src/runner/dimensional/morton_3d_campaign.cpp": "8035e6c88d745789def243a7cd67b7943297f2aedeb9c44790ab6e81df00e12d",
+    "src/runner/dimensional/morton_campaign.cpp": "86ebf03522db87eabab077da0edd5497529934fda20ce128c44c89837df4e230",
+    "src/runner/dimensional/morton_plus_3d_campaign.cpp": "c7929f83f288e150c43833ec75e56b9effeb6a734189491784f6cebfd8a38f63",
+    "src/runner/dimensional/morton_plus_ddim_campaign.cpp": "d7b690ec352b6f1f826b1e5e8b75fdadb3e9c9e0e518562cb08b6a70256ae87b",
+    "src/runner/dimensional/postgres_check.py": "9f3eb764bac52ac518e0daa57ee5876aea13fea67c78f890e2f2abbcf18d9743",
+    "src/runner/dimensional/python_check.py": "1915c5af77ee77ad156196d8b9a13d3f2292182a81510c42f9fae1746a47935f",
+    "src/runner/dimensional/reporting_adapters.h": "fc5bf36d50ee66d945e7283444e497cd3b3fa6b05ba3631d1fc199db79c2b087",
+    "src/runner/dimensional/rust/driver.rs": "9a4a1187fd37262fee291829593aca9ccf4db8e6ff5d3f122151c51c6c73a602",
+    "src/runner/dimensional/rust/sprk_ids_main.rs": "742a53acddbe0df9a2a50c9f0d5085fb3487813c3459adbe91f8e655352f184c",
+    "src/runner/dimensional/sprk_ddim/driver.rs": "53bc1f0880a3d05e0f8660a4ba10230a0e775e26fc94b3c14b988d8941950449",
+    "src/runner/dimensional/sprk_ddim/main.rs": "97ba64177ce6fd97a6f73945ff1be019eaa413e2e0441c7ad2860573eeff5c90",
+    "src/runner/morton_2d_campaign.cpp": "e251c8150d4d97d0c9f9d9035729b1129ebf63d9114390b9995713af543c8d7a",
+    "src/runner/native-rust/main.rs": "3f2d3d08274bcf0aeb657991b437d4b64d3e5c090e08c7dbf13362ecd0f6de6d",
+    "src/runner/native-rust/nabo_reporting.rs": "24a86b36f4106dfcc1e716f4d10440547056f826ada6a4eca01caffc15fe2e9c",
+    "src/runner/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79",
+    "src/runner/startup_audit.py": "63cc5db64ab3d5bb331becc403065589e6501f918afeefd7b93d4b2a9d814927",
+    "src/runner/startup_audit.rs": "cd40dd1c6b9a5b283b352838178c6950b1d3ad9e74001cfdee7c23c11f4e714e",
+    "src/third_party/esa2026/python-requirements.txt": "1cb79c20f25c4881f6d925fdb28ee8997eb683dc408f9eddfd1bd818d65b3d3e",
+    "src/third_party/esa2026/sprk/examples/campaign.rs": "32afc93aa5228a59848357b80143a7235413df69c9e8513d5d9901e3b585cd5b",
+    "src/third_party/esa2026/sprk/examples/campaign3d.rs": "52b042d1c9d2ded7598bda5a9ad461ba5a238872c6d8e44aa71e112ec8ecd3f3",
+    "tools/backends.py": "526ef69b6420a410d9cb6324e8701c06a1b4e1d17d6e10399cfd828e94122ff0",
+    "tools/benchmark_backend.py": "e34354c65e735e5fd8f3cacfe232724df5c5eb07f0a142102c7787252275a77d",
+    "tools/build_additional.py": "bb192dde81b52d5fdb2afbc8c949b918749b44fc253c4c26369c69d2849db650",
+    "tools/build_arch.sh": "7e285e72842cf6801b5aaa0afe9a88227d57535d991821f368f7c9131d27a86d",
+    "tools/build_ddim.py": "f7c20a7de3e563b0e2ad522e701a3a5cee0a2ff4a904e46a6ac65b3979a753e7",
+    "tools/build_frozen_adapters.py": "d84ece5fd9ec26893e10c12974f15d6a158e6c403e9778edadad81615e796c69",
+    "tools/build_indexicon.py": "69134d2fd6aaf6316102662941062b564e46df3fe079eb44c53799d22e8a73d9",
+    "tools/build_native_rust.py": "71fb844b3d9fc6105171d371f016e6edbef4140cd72a69e671b9801de82064a9",
+    "tools/build_postgresql.py": "d5d096a4e4c9099aa6385bfbdacedbcee5955edc9fbf7a2839b8d056821e13e4",
+    "tools/build_runner_extensions.py": "bafe939b3e033d62b252fcc121f110f33907dde5582945c32e82f18c1cf8f904",
+    "tools/build_selected_2d.sh": "61542e9ef3b060883583480330552d774810ee277db2586d3c012e801cd67280",
+    "tools/build_selected_3d.sh": "aec9ec88aaae9403a542e851f4bbee409477331b6f08f5ceef6c8d0da216b6fa",
+    "tools/build_sprk_ddim.py": "a0a85224bd6f5f28cb4bf9ab239f5e5380227fba957295466030dbb30dbd88da",
+    "tools/check_mortonplus_lock.py": "c620747819a8f62f2612d6ee4fa89c3997e95a1cb2e58203408ab495b3b6f168",
+    "tools/esa/requirements.txt": "3d7de283b099211e53b62d316e40364ed13368b3de01ccc8886e838c1697dcb5",
+    "tools/prepare_pam_reporting.py": "5d1fb0e5dc704fb3adc01f7c4e1037797e2b1310a0a7147f948e247e798d390b",
+    "tools/prepare_pgm_reporting.py": "cf1c95ac5f184a74ca7e85cc0d23d3adb0723a2c963ae4bc4d1f3b63f795c79a",
+    "tools/repair_kiddo_f64.py": "d6e513624a792e37b4d738b5e4a9791a5f1e8e8b91207e46934b2d2492c858a5",
+    "tools/repair_runner_dimensions.py": "31f74627a719349af2268100d8e7ae25cf6ff35d93bdbd287b951d6741d0b50e",
+    "tools/runner_dimensions.py": "dd356a50b64553ab2933ae49c326c5988d45467b223c42a78d63ca339e403598",
+    "tools/startup_instrumentation.py": "2e01a26a86832d015a7422bd85cac423ab205a934b8c12c2f58413df05aff511"
+  }
+}

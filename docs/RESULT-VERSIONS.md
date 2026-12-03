@@ -1,5 +1,14 @@
 # Current result versions
 
+`current_profiles` identifies archived source selections; it is not proof that
+every selected observation matches the present native-output contract. The
+default `tools/paper_results.py --selection-contract current_native` applies a
+separate version-eligibility gate and exposes 1,543 remaining gaps (1,533
+competitor pairs and ten controls). Explicit `--selection-contract historical`
+retains the as-written archival selection with historical labels. See
+[the analysis and source-version protocol](PAPER-RESULTS.md). The queue/profile
+descriptions below preserve their historical scope and do not override that gate.
+
 Do not fill a failed newer adapter run with timings from an older adapter or
 combine repetitions from different versions. A terminal timeout has no numeric
 score, even when an older version completed that workload.

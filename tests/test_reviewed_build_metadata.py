@@ -47,5 +47,18 @@ class ReviewedBuildMetadata(unittest.TestCase):
  def test_actual_artifact_must_be_named_in_the_successful_build(self):
   spec=copy.deepcopy(self.spec);spec['build_provenance']['artifacts']=[spec['parameter_sources'][0]]
   with self.assertRaises(ValueError):self.apply(spec)
+ def test_required_runtime_must_be_loaded_and_actual_type_must_match(self):
+  ref=self.spec['parameter_sources'][0];ref=dict(ref,path=str(self.root/ref['path']))
+  self.spec['required_runtime_files']=[ref]
+  with self.assertRaises(ValueError):self.apply()
+  self.operation['loaded_runtime_identity']={'modules':[ref]}
+  self.spec['required_native_type']={'module':'real_native','qualname':'KDTree'}
+  with self.assertRaises(ValueError):self.apply()
+  self.operation['selected_native_type']=self.spec['required_native_type'];self.apply()
+ def test_dlopen_symbol_owner_must_match_reviewed_built_library(self):
+  ref=self.spec['parameter_sources'][0];ref=dict(ref,path=str(self.root/ref['path']))
+  self.operation['loaded_backend_files']=[ref]
+  with self.assertRaises(ValueError):self.apply()
+  self.spec['allowed_dynamic_backend_files']=[ref];self.apply()
 
 if __name__=='__main__':unittest.main()

@@ -39,6 +39,13 @@ the adapter version; eligibility uses reviewed source and per-repetition input,
 program and dispatch evidence. Imported 3D full-field ranks remain blocked in
 current-native mode; partial-population ranks are not complete comparison ranks.
 
+`current_native` certifies reporting-output eligibility, not zero wrapper
+overhead or that every check is outside timing. The retained
+[Python driver](../src/runner/dimensional/python_check.py) performs `np.asarray`
+and two `np.any` ID-bounds scans inside the per-query and batch timers;
+geometric/full-set validation remains outside. Their cost and rank effect have
+not been isolated. See [the reporting contract](REPORTING.md).
+
 ## Outputs and traceability
 
 `disk/figure-manifest.json` maps every named experimental figure to its newly

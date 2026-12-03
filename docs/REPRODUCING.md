@@ -73,13 +73,16 @@ binaries or downloaded point sets. It never uses a historical local working-data
 cache or runs a benchmark.
 
 ```sh
-python3 -m pip install -r config/requirements-analysis.txt
-python3 tools/paper_results.py --output "$audit_dir/paper" --companion ../square
+python3 -m venv .venv-analysis
+.venv-analysis/bin/python -m pip install -r config/requirements-analysis.txt
+.venv-analysis/bin/python tools/paper_results.py --output "$audit_dir/paper" --companion ../square
 # Separately reproduce the historical as-written selection:
-python3 tools/paper_results.py --selection-contract historical --output "$audit_dir/paper-historical" --companion ../square
+.venv-analysis/bin/python tools/paper_results.py --selection-contract historical --output "$audit_dir/paper-historical" --companion ../square
 ```
 
-The output must be absent or empty. Read `reproduction-report.json`,
+The separate analysis environment preserves the scientific/input-preparation
+package pins in the active `.venv`; do not install the two requirement sets
+over each other. The output must be absent or empty. Read `reproduction-report.json`,
 `unresolved-selection.json`, the selected-run/source provenance and the figure
 manifest before calling the output complete. Default `current_native` mode
 currently identifies 1,543 algorithm-instance pairs without complete eligible
@@ -107,6 +110,21 @@ optional executables, prerequisite errors and later skipped/unreached targets
 must not be labeled successful. Build reports do not certify every runtime route.
 The report directory must not already exist. Use the same source versions and
 scientific environment for subsequent verification.
+
+Bind the shipped reviewed constructor/source recipes to this fresh build:
+
+```sh
+python3 tools/bind_disk_operations.py --disk . --square ../square --build-report "$audit_dir/build" --include-square --output "$audit_dir/reviewed-operations.json"
+```
+
+The build automatically captures both source trees, recipes, environment,
+generated sources, step logs and artifacts. The binder writes the reviewed
+registry and a `.missing.json` ledger; nonzero exit means missing/unbound routes
+or invalid provenance. Do not hand-author approvals from controller candidates.
+For non-CMake targets, flags are derived declarations from the successful pinned
+recipe and recorded environment, not traced individual compiler executions.
+This assumes an honest compiler/build environment. Fresh project outputs and
+declared dependency caches are distinct from universal compiler-cache attestation.
 
 ## 3. Prepare the real scientific inputs
 
@@ -145,7 +163,9 @@ Use the actual prepared roots. Keep each complete campaign directory and its
 manifest together; paths are resolved relative to those manifests.
 
 ```sh
-python3 reproduce.py startup --square ../square --data-root "$PWD/data" --square-data-root "$PWD/../square/data" --report-dir "$audit_dir/startup" --cpu 1
+challenge=$(python3 -c 'import secrets; print(secrets.token_hex(16))')
+python3 reproduce.py startup --square ../square --data-root "$PWD/data" --square-data-root "$PWD/../square/data" --operation-specs "$audit_dir/reviewed-operations.json" --report-dir "$audit_dir/startup" --challenge "$challenge" --cpu 1
+python3 tools/audit_startup_coverage.py --disk . --square ../square --plan "$audit_dir/independent-plan.jsonl" --receipts "$audit_dir/startup/receipts.jsonl" --certificates "$audit_dir/startup/certificates.json" --operation-specs "$audit_dir/reviewed-operations.json" --challenge "$challenge" --report "$audit_dir/startup-verification.json"
 ```
 
 With no geometry/campaign/case/algorithm/limit filter, and the default three
@@ -213,8 +233,14 @@ startup and production.
 
 The full disk paper suite comprises `static`, `static-3d`, `small` and `d-dim`;
 `dynamic` is supplementary. Native user systemd applies one worker, one selected
-CPU, three final repetitions, 180-second final job limits and 64GiB/job without
-swap. Correctness/screening limits and failures remain explicit. Actual elapsed
+CPU, three scheduled final repetition slots, 180-second final job limits and 64GiB/job without
+swap. Correctness/screening limits and failures remain explicit.
+Disk [PairPolicy](../tools/job_policy.py) may record `skipped_after_timeout` or
+`skipped_after_error` for remaining slots instead of launching more processes.
+Historical follow-up attempts are separate source/version evidence; the public
+default does not replay them automatically. Square currently attempts all its
+selected repetitions. This production policy is separate from startup auditing.
+Actual elapsed
 reproduction time depends on failed attempts, preparation/build policy and host;
 the historical approximately31-day statement is not a local runtime guarantee.
 This review does not certify that the complete production suite has been rerun.

@@ -37,6 +37,9 @@ def build(args):
     env=dict(os.environ,BUILD_JOBS='2',PYTHON=sys.executable,PYO3_PYTHON=sys.executable)
     env.update(PAM_SOURCE=str(args.square/'src/third_party/rectangle/PAM'),PAM_PARLAY_INCLUDE=str(args.square/'src/third_party/rectangle/parlaylib/include'))
     for key in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','RAYON_NUM_THREADS','PARLAY_NUM_THREADS'):env[key]='1'
+    sys.path.insert(0,str(ROOT/'tools'))
+    from disk_build_provenance import begin as begin_capture,finish as finish_capture
+    capture=begin_capture(ROOT,args.square,report,env)
     steps=[('square-submodules',args.square,['git','submodule','update','--init','--recursive']),
            ('disk-submodules',ROOT,['git','submodule','update','--init','--recursive']),
            ('square-configure',args.square,['cmake','-S','.','-B','build','-DCMAKE_BUILD_TYPE=Release','-DBUILD_TESTING=ON','-DCMAKE_EXPORT_COMPILE_COMMANDS=ON']),
@@ -78,7 +81,9 @@ def build(args):
     native_inventory=inventory(args.square)
     (report/'native-inventory.json').write_text(json.dumps(native_inventory,indent=2)+'\n')
     summary=dict(status='complete',native_inventory='native-inventory.json',missing_native_executable_units=native_inventory['missing_executable_units'],missing_startup_hook_units=native_inventory['missing_hook_units'],steps=results,missing_square_executables=missing,passed=all(r['returncode']==0 for r in results) and not missing and not native_inventory['missing_executable_units'],source_revisions={str(p):source_identity(p,g) for p,g in ((ROOT,'disk'),(args.square,'square'))},dependency_cache_environment={k:env.get(k) for k in ('CARGO_HOME','CARGO_TARGET_DIR','RUSTUP_HOME','BAZEL_OUTPUT_ROOT','BAZEL_EXTRA_RC','RUSTFLAGS','PYO3_PYTHON')})
-    (report/'build.json').write_text(json.dumps(summary,indent=2)+'\n');print(json.dumps(summary));return int(not summary['passed'])
+    (report/'build.json').write_text(json.dumps(summary,indent=2)+'\n')
+    finish_capture(capture,summary,native_inventory)
+    print(json.dumps(summary));return int(not summary['passed'])
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);sub=p.add_subparsers(dest='action',required=True)

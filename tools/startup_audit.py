@@ -176,6 +176,22 @@ def apply_reviewed_operation(key,operation,spec,root,command):
         executable=Path(command[0]).resolve()
         if not any((Path(e['path']) if Path(e['path']).is_absolute() else root/e['path']).resolve()==executable and e['sha256']==spec['binary_sha256'] for e in provenance['artifacts']):
             raise ValueError('Reviewed build does not bind the actual launched artifact')
+    def observed_files(value):
+        if isinstance(value,dict):
+            if 'path' in value and 'sha256' in value:yield (str(Path(value['path']).resolve()),value['sha256'])
+            for child in value.values():yield from observed_files(child)
+        elif isinstance(value,list):
+            for child in value:yield from observed_files(child)
+    loaded=set(observed_files(operation.get('loaded_runtime_identity',{})))
+    allowed_dynamic={(str(check(e)),e['sha256']) for e in spec.get('allowed_dynamic_backend_files',[])}
+    for path,fingerprint in observed_files(operation.get('loaded_backend_files',[])):
+        if (path,fingerprint) not in allowed_dynamic:raise ValueError('Actual dlopen backend lacks reviewed build identity: '+path)
+    for evidence in spec.get('required_runtime_files',[]):
+        path=check(evidence)
+        if (str(path),evidence['sha256']) not in loaded:raise ValueError('Reviewed native runtime was not actually loaded: '+str(path))
+    if spec.get('required_native_type'):
+        actual_type=operation.get('selected_native_type') or {}
+        if any(actual_type.get(k)!=v for k,v in spec['required_native_type'].items()):raise ValueError('Constructed native type differs from source review')
     result=dict(operation,build_flags=actual,native_default_parameters=spec['native_default_parameters'])
     result['controller_build_labels']=guessed
     if provenance:result['reviewed_build_provenance_sha256']=hashlib.sha256(canonical(provenance).encode()).hexdigest()
@@ -287,6 +303,10 @@ def main(argv=None):
                             native_defaults=parameters(key)
                             flags=build_flags(key,root,cmd)
                             operation=dict(runtime_libraries=libraries,native_default_parameters=native_defaults,build_flags=flags,name=native.get('operation'),implementation_source=rel,implementation_source_sha256=sourcehash,binary_sha256=binarysha,phase=native.get('phase'),consumed_real_record=good,backend_parameters=key['backend_parameters'])
+                            operation['loaded_backend_files']=record.get('loaded_backend_files',[])
+                            if '/python/' in key['backend_profile'] or key['backend_profile']=='disk/postgresql':
+                                operation['loaded_runtime_identity']=native.get('loaded_runtime_identity',{})
+                                operation['selected_native_type']=native.get('selected_native_type')
                             spec=reviewed.get(canonical([key['geometry'],key['algorithm_variant'],key['dimension'],key['backend_profile']]))
                             if spec:
                                 operation=apply_reviewed_operation(key,operation,spec,root,cmd)
