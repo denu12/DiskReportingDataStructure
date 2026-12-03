@@ -26,7 +26,20 @@ inline bool selected(const std::string& name) {
 }
 inline bool ours(const std::string& n) { return n == "Morton"; }
 inline Dataset load(const std::string& path) {
-  if(drr_audit::enabled()){if(drr_audit::dimension!=2)throw std::runtime_error("Legacy startup dimension mismatch");Dataset d;d.points.push_back({drr_audit::first_point.at(0),drr_audit::first_point.at(1)});if(drr_audit::declared_q)d.queries.push_back({drr_audit::query_low.at(0),drr_audit::query_low.at(1),drr_audit::radius_lo,drr_audit::radius_hi});return d;}
+  if(drr_audit::enabled()){
+    if(drr_audit::dimension!=2)throw std::runtime_error("Legacy startup dimension mismatch");
+    Dataset d;d.points.push_back({drr_audit::first_point.at(0),drr_audit::first_point.at(1)});
+    // Radius-hinted production constructors use the mean over ALL original
+    // query radii. Keep that metadata while retaining only one actual point.
+    const auto offset=drr_audit::query_offset;
+    if(::lseek(drr_audit::input_fd,offset,SEEK_SET)<0)throw std::runtime_error("Cannot seek startup query metadata");
+    d.queries.resize(drr_audit::declared_q);
+    for(auto& c:d.queries){
+      auto read=[&](void* p,std::size_t n){if(::read(drr_audit::input_fd,p,n)!=ssize_t(n))throw std::runtime_error("Truncated startup query metadata");};
+      read(&c.x,4);read(&c.y,4);read(&c.radius2_lo,8);read(&c.radius2_hi,8);
+    }
+    return d;
+  }
   std::ifstream f(path,std::ios::binary);
   char magic[8]; uint64_t n=0,q=0;
   f.read(magic,8); f.read(reinterpret_cast<char*>(&n),8); f.read(reinterpret_cast<char*>(&q),8);

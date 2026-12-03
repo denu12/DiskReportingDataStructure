@@ -8,6 +8,7 @@
 #include <stdexcept>
 #include <vector>
 #include "benchmark/common.hh"
+#include "benchmark/startup_audit.hh"
 #include "third_party/esa2026/nanoflann.hpp"
 namespace diskreport::sfc::app::algorithms::sfc {
 struct EsaApi {
@@ -29,7 +30,8 @@ struct EsaApi {
  circle_search=reinterpret_cast<CircleSearch>(dlsym(lib,"esa_circle_query"));
  circle_candidates=reinterpret_cast<CircleCandidates>(dlsym(lib,"esa_circle_candidates"));
  prepare_runtime=reinterpret_cast<PrepareRuntime>(dlsym(lib,"esa_prepare_runtime"));
- if(!create||!destroy||!search||!prepare_runtime)throw std::runtime_error("Invalid ESA bridge ABI");}
+ if(!create||!destroy||!search||!prepare_runtime)throw std::runtime_error("Invalid ESA bridge ABI");
+ if(drr_audit::input_fd>=0){Dl_info info{};const void* selected=create_hint?reinterpret_cast<void*>(create_hint):reinterpret_cast<void*>(create);if(!dladdr(selected,&info)||!info.dli_fname)throw std::runtime_error("Cannot identify actual loaded ESA bridge");drr_audit::record_loaded_backend(info.dli_fname);}}
  static EsaApi& get(){static EsaApi api;return api;}
 };
 template<unsigned Kind> class Esa2026 {

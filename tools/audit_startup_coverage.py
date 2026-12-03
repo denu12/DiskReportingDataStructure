@@ -251,7 +251,18 @@ def validate_receipt(receipt, expected, certificate, operation_spec, challenge):
     return errors
 
 
-def verify(pairs, receipts, certificates, operations, challenge):
+def launch_identity(receipt):
+    # This independently binds the one observed launch. Coverage keys below
+    # come from the definition pair, not from a controller-emitted denominator.
+    payload = dict(command=receipt.get('command'), input_sha256=receipt.get('input_evidence', {}).get('sha256'),
+                   key={k:v for k,v in receipt.get('key', {}).items() if k != 'repetition'},
+                   operation=receipt.get('operation'), runtime_environment=receipt.get('runtime_environment', {}),
+                   constructor_parameters=receipt.get('native_receipt', {}).get('constructor_parameters', {}),
+                   loaded_backend_files=receipt.get('loaded_backend_files', []))
+    return hashlib.sha256(canonical(payload).encode()).hexdigest()
+
+
+def verify(pairs, receipts, certificates, operations, challenge, allow_identical_repetitions=False):
     expected = {}
     for pair in pairs:
         for repetition in pair['repetitions']:
@@ -278,13 +289,35 @@ def verify(pairs, receipts, certificates, operations, challenge):
         cert = certificates.get(canonical([key['geometry'], key['campaign'], key['case']]))
         op = operations.get(canonical([key['geometry'], key['algorithm_variant'], key['dimension'], key['backend_profile']]))
         errors = validate_receipt(receipt, pair, cert, op, challenge)
+        identities = [identity]
+        equivalence = receipt.get('equivalence')
+        if equivalence is not None:
+            expected_keys = [dict(pair['key'], repetition=r) for r in pair['repetitions']]
+            if not allow_identical_repetitions:
+                errors.append('identical_repetition_sharing_not_enabled')
+            if receipt['key']['repetition'] != min(pair['repetitions']):
+                errors.append('shared_native_event_is_not_first_repetition')
+            if not isinstance(equivalence, dict):
+                errors.append('malformed_repetition_equivalence')
+            else:
+                if equivalence.get('basis') != 'same_input_executable_argv_dispatch':
+                    errors.append('unknown_repetition_equivalence_basis')
+                if equivalence.get('covered_repetitions') != pair['repetitions'] or equivalence.get('covered_keys') != expected_keys:
+                    errors.append('shared_keys_differ_from_independent_pair_repetitions')
+                if not receipt.get('command') or equivalence.get('launch_identity_sha256') != launch_identity(receipt):
+                    errors.append('shared_launch_identity_mismatch')
+                identities = [canonical(k) for k in expected_keys]
+        if any(k in covered for k in identities):
+            errors.append('overlapping_observed_startup_coverage')
         if errors:
             failures.append({'key': receipt['key'], 'reason': errors})
         else:
-            covered.add(identity)
+            covered.update(identities)
     missing = sorted(set(expected) - covered)
     return dict(passed=not failures and not missing, expected_slots=len(expected),
                 observed_records=len(receipts), validated_slots=len(covered),
+                actual_processes=sum(r.get('returncode') is not None and bool(r.get('command')) for r in receipts),
+                covered_slots=len(covered),
                 missing_count=len(missing), failures=failures,
                 missing_keys=[json.loads(k) for k in missing])
 
@@ -301,6 +334,7 @@ def main():
     parser.add_argument('--operation-specs', type=Path)
     parser.add_argument('--challenge')
     parser.add_argument('--report', type=Path)
+    parser.add_argument('--allow-identical-repetitions', action='store_true', help='Accept explicit single-launch equivalence; report processes separately from startup slots')
     args = parser.parse_args()
     if args.repetitions < 1:
         parser.error('Positive repetitions required')
@@ -318,7 +352,7 @@ def main():
         receipts = [json.loads(s) for s in args.receipts.read_text().splitlines() if s.strip()]
         certs = {canonical([r['geometry'], r['campaign'], r['case']]): r for r in read(args.certificates)}
         ops = {canonical([r['geometry'], r['algorithm_variant'], r['dimension'], r['backend_profile']]): r for r in read(args.operation_specs)}
-        result = verify(pairs, receipts, certs, ops, args.challenge)
+        result = verify(pairs, receipts, certs, ops, args.challenge, args.allow_identical_repetitions)
         args.report.parent.mkdir(parents=True, exist_ok=True)
         missing_path = args.report.with_suffix('.missing.jsonl')
         missing_path.write_text(''.join(canonical(k)+'\n' for k in result.pop('missing_keys')))

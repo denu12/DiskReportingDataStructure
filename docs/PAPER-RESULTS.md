@@ -8,7 +8,9 @@ the benchmark build environment:
 ```sh
 python3 -m venv .venv-analysis
 .venv-analysis/bin/python -m pip install -r config/requirements-analysis.txt
-.venv-analysis/bin/python tools/paper_results.py --output /tmp/paper-results --companion ../SquareReportingDataStructure
+.venv-analysis/bin/python tools/paper_results.py --output /tmp/paper-results --companion ../square
+# Explicit historical selection, kept separate from current-native evidence:
+.venv-analysis/bin/python tools/paper_results.py --selection-contract historical --output /tmp/paper-results-historical --companion ../square
 ```
 
 The output directory must be absent or empty. The companion argument is optional
@@ -19,6 +21,23 @@ From the square repository alone, `python3 tools/paper_results.py --no-plots
 existing manuscript PDFs and refuses to reuse an output directory containing an
 old figure. Its plotting layout is a new presentation of the archived values;
 byte-identical PDF typography is not claimed.
+
+## Source-version eligibility
+
+The default `--selection-contract current_native` requires measurements from
+reviewed native-reporting adapter versions. The current archive leaves 1,543
+algorithm-instance pairs without complete eligible repetitions: these remain
+explicit gaps and cause exit 2. Existing eligible alternatives recover 241
+pairs; older numeric observations never fill a current-version gap. Terminal
+timeouts remain outcomes rather than numeric measurements.
+
+`--selection-contract historical` explicitly reproduces the older as-written
+source selection. Its outputs are labeled historical and written separately.
+It can complete while the current-native export remains incomplete. Neither a
+shared historical run label nor the mere presence of a numeric payload proves
+the adapter version; eligibility uses reviewed source and per-repetition input,
+program and dispatch evidence. Imported 3D full-field ranks remain blocked in
+current-native mode; partial-population ranks are not complete comparison ranks.
 
 ## Outputs and traceability
 

@@ -115,7 +115,9 @@ struct Algo : public ::diskreport::app::algorithms::TwoPhaseAlgorithmImpl<
               else return false;
             }()) {
             long double sum=0;for(const auto& c:d.queries)sum+=std::sqrt(static_cast<long double>(c.radius2()));
-            return DataStructure(points,d.queries.empty()?0.0:double(sum/d.queries.size()));
+            const double radius_hint=d.queries.empty()?0.0:double(sum/d.queries.size());
+            drr_audit::record_radius_hint(radius_hint,d.queries.size());
+            return DataStructure(points,radius_hint);
           } else return DataStructure(points);
         }();
         if(drr_audit::enabled() && name!="naive"){asm volatile("" :: "r"(&index) : "memory");drr_audit::checkpoint("legacy::selected_DataStructure_constructor(first_real_point)");}

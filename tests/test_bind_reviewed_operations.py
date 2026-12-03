@@ -41,6 +41,12 @@ class BindingTests(unittest.TestCase):
     def test_structural_positive_is_not_compilation(self):
         rows=self.bind();self.assertEqual(len(rows),1);self.assertTrue(rows[0]['reviewed_real_operation'])
 
+    def test_inline_implementation_header_is_not_translation_unit(self):
+        self.template['implementation_source']='src/square/case.hpp'
+        self.template['translation_unit']='src/square/main.cpp'
+        row=self.bind()[0]
+        self.assertEqual(row['implementation_source'],'src/square/case.hpp')
+
     def test_changed_source_or_header_fails(self):
         for path in ['src/square/main.cpp','src/square/case.hpp']:
             p=self.root/path;original=p.read_bytes();p.write_bytes(original+b'changed')

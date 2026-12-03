@@ -75,14 +75,21 @@ cache or runs a benchmark.
 ```sh
 python3 -m pip install -r config/requirements-analysis.txt
 python3 tools/paper_results.py --output "$audit_dir/paper" --companion ../square
+# Separately reproduce the historical as-written selection:
+python3 tools/paper_results.py --selection-contract historical --output "$audit_dir/paper-historical" --companion ../square
 ```
 
 The output must be absent or empty. Read `reproduction-report.json`,
 `unresolved-selection.json`, the selected-run/source provenance and the figure
-manifest before calling the output complete. Exit 2 means unresolved source
-selection remains; generated partial products do not turn it into a complete
+manifest before calling the output complete. Default `current_native` mode
+currently identifies 1,543 algorithm-instance pairs without complete eligible
+current-version measurements and exits 2. Source-version gaps and unresolved
+source selections are explicit; generated partial products do not make a complete
 reproduction. `--allow-unresolved` is an explicitly partial diagnostic, not a way
 to certify the paper. Do not copy old checked-in PDFs into the output directory.
+`historical` mode reproduces the older as-written selection in a separate empty
+directory and labels those figures and records. Historical completion is not
+current-native completion; old numeric timings never fill current-version gaps.
 See [PAPER-RESULTS.md](PAPER-RESULTS.md) for exact products and selection rules.
 
 ## 2. Build both selected backend graphs
@@ -182,6 +189,15 @@ the command continues the remaining campaigns and returns nonzero after the
 schedule completes if any campaign failed. Native timing files keep their
 original format. A failed correctness check does not justify silently dropping
 the remaining algorithms or labeling their timings as correct.
+
+The companion's current production route performs external adversarial native-
+oracle admission, then attempts all selected candidates and all three timed
+repetitions, retaining failures and mismatches. It compares timed answer totals
+against the scheduled Scan control after timing. Per-instance `protocol.json`
+stores flags separately from unchanged native JSON; aggregate failures return
+nonzero while later work continues. This does not reconstruct historical Square
+screening exclusions. A standalone subset omitting Scan remains explicitly
+unchecked for batch-count agreement.
 
 ```sh
 python3 reproduce.py run --square ../square --run "paper-$(date -u +%Y%m%dT%H%M%SZ)" --cpu 1 --execute

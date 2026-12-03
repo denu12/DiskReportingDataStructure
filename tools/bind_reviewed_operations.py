@@ -44,7 +44,9 @@ def checked_compile_flags(entry, root, template, compiler):
     argv = entry.get('argv', [])
     require(argv and Path(argv[0]).resolve() == Path(compiler['path']).resolve(), 'Wrong compile compiler')
     require(entry.get('target') == template['target'], 'Wrong compilation target')
-    source = (root / template['implementation_source']).resolve()
+    # An inline implementation header is included by the real translation unit;
+    # it is not itself the compile-command source file.
+    source = (root / template.get('translation_unit', template['implementation_source'])).resolve()
     require(Path(entry.get('source', '')).resolve() == source, 'Wrong compilation source')
     flags = []
     inputs = []

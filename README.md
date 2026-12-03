@@ -14,6 +14,8 @@ mkdir -p "$audit_dir"
 # Offline analysis of archived observations; no benchmarks or native build.
 python3 -m pip install -r config/requirements-analysis.txt
 python3 tools/paper_results.py --output "$audit_dir/paper" --companion ../square
+# Explicit historical archive selection, in a different empty output directory.
+python3 tools/paper_results.py --selection-contract historical --output "$audit_dir/paper-historical" --companion ../square
 
 # Real native builds and a separate real-input startup audit.
 python3 reproduce.py build --square ../square --report-dir "$audit_dir/build"
@@ -21,6 +23,11 @@ python3 reproduce.py startup --square ../square --data-root "$PWD/data" --square
 ```
 
 Prepare inputs first using [input acquisition and identities](docs/INPUT-REPRODUCTION.md).
+The default analysis requires current native-reporting adapter versions. It
+currently exits 2 with 1,543 missing current-version pairs, preserving partial
+products and a gap ledger. The explicit historical mode reproduces the older
+as-written archive selection and labels its outputs accordingly; it does not
+certify those timings as measurements of current adapters.
 The frozen GeographyLarge source is currently unavailable at its recorded URL;
 do not replace it silently or claim all original inputs are available. Startup
 means partial first-record entry into reviewed selected implementations, not full

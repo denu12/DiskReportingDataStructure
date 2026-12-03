@@ -13,6 +13,14 @@ sys.path.insert(0,str(ROOT));sys.path.insert(0,str(ROOT/'tools'))
 import run_benchmark as runner
 
 def canonical(x):return json.dumps(x,sort_keys=True,separators=(',',':'))
+
+def observed_launch_identity(receipt):
+    payload=dict(command=receipt.get('command'),input_sha256=receipt.get('input_evidence',{}).get('sha256'),
+        key={k:v for k,v in receipt.get('key',{}).items() if k!='repetition'},operation=receipt.get('operation'),
+        runtime_environment=receipt.get('runtime_environment',{}),
+        constructor_parameters=receipt.get('native_receipt',{}).get('constructor_parameters',{}),
+        loaded_backend_files=receipt.get('loaded_backend_files',[]))
+    return hashlib.sha256(canonical(payload).encode()).hexdigest()
 def read(p):return json.loads(Path(p).read_text(encoding='utf-8-sig'))
 @functools.lru_cache(None)
 def digest(p):
@@ -156,6 +164,7 @@ def main(argv=None):
     p.add_argument('--square',type=Path,required=True);p.add_argument('--data-root',type=Path,default=ROOT/'data');p.add_argument('--square-data-root',type=Path)
     p.add_argument('--report-dir',type=Path,required=True);p.add_argument('--geometry',choices=['disk','square']);p.add_argument('--campaign');p.add_argument('--case');p.add_argument('--algorithm')
     p.add_argument('--operation-specs',type=Path,help='Independently reviewed per-build operation metadata; never changes native execution')
+    p.add_argument('--share-identical-repetitions',action='store_true',help='One successful native event may cover identical repetition keys explicitly; default launches every repetition')
     p.add_argument('--certificate-cache',type=Path,help='Reuse whole-file certificates only while FD identity remains unchanged')
     p.add_argument('--repetitions',type=int,default=3);p.add_argument('--timeout',type=float,default=30);p.add_argument('--cpu',type=int,default=1);p.add_argument('--limit-pairs',type=int);p.add_argument('--challenge')
     args=p.parse_args(argv);args.square=args.square.resolve();args.data_root=args.data_root.resolve();args.square_data_root=(args.square_data_root or args.square/'data').resolve()
@@ -165,7 +174,7 @@ def main(argv=None):
     args.report_dir.mkdir(parents=True);nonce=args.challenge or secrets.token_hex(24)
     cache=read(args.certificate_cache) if args.certificate_cache and args.certificate_cache.is_file() else {}
     reviewed={canonical([r['geometry'],r['algorithm_variant'],r['dimension'],r['backend_profile']]):r for r in read(args.operation_specs)} if args.operation_specs else {}
-    certificates={};ops={};counts=collections.Counter();pairs=0
+    certificates={};ops={};counts=collections.Counter();pairs=0;actual_processes=0;observed_records=0;shared_pairs=0
     env=dict(os.environ)
     for k in ('OMP_NUM_THREADS','OPENBLAS_NUM_THREADS','MKL_NUM_THREADS','RAYON_NUM_THREADS','PARLAY_NUM_THREADS','OMP_THREAD_LIMIT'):env[k]='1'
     env['PYTHONPATH']=str(ROOT/'src/third_party/esa2026')+os.pathsep+env.get('PYTHONPATH','');env['LD_LIBRARY_PATH']=str(ROOT/'bin/lib')+os.pathsep+env.get('LD_LIBRARY_PATH','');env['SFC_ESA_LIBRARY']=str(ROOT/'bin/esa2d/libsfc_esa2026.so')
@@ -201,6 +210,7 @@ def main(argv=None):
                             launchcmd=['systemd-run','--user','--quiet','--wait','--pipe','--collect','--unit='+unit,'-p','CPUAffinity='+str(args.cpu),'-p','MemoryMax=4G','-p','MemorySwapMax=0','-p','KillMode=control-group','-p','TimeoutStopSec=2','-p','RuntimeMaxSec='+str(args.timeout),'/usr/bin/env',*forwarded,*launchcmd]
                         record['launch_command']=launchcmd
                         process=subprocess.Popen(launchcmd,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True,env=childenv,preexec_fn=limits)
+                        actual_processes+=1
                         try:out,err=process.communicate(timeout=args.timeout)
                         except subprocess.TimeoutExpired:
                             if unit:
@@ -212,6 +222,14 @@ def main(argv=None):
                         record.update(returncode=process.returncode,stderr_tail=err[-2000:])
                         try:
                             native=json.loads(out);record['native_receipt']=native
+                            # dlopen backends are not necessarily in the ELF's
+                            # ldd closure. Bind the actual symbol-owner identity
+                            # reported inside the native process, not just env.
+                            for loaded in native.get('loaded_backend_files',[]):
+                                library=Path(loaded['path']);st=library.stat()
+                                if (st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns)!=(loaded['device'],loaded['inode'],loaded['size'],loaded['mtime_ns']):raise ValueError('Actual loaded backend identity changed')
+                                with library.open('rb') as loaded_stream:loaded_sha=hashlib.file_digest(loaded_stream,'sha256').hexdigest()
+                                record.setdefault('loaded_backend_files',[]).append(dict(loaded,sha256=loaded_sha))
                             for library in libraries:
                                 st=Path(library['path']).stat()
                                 if (st.st_dev,st.st_ino,st.st_size,st.st_mtime_ns)!=(library['device'],library['inode'],library['size'],library['mtime_ns']):raise ValueError('Native runtime library changed during startup')
@@ -236,15 +254,26 @@ def main(argv=None):
                             if '/python/' in key['backend_profile'] or key['backend_profile']=='disk/postgresql':
                                 operation['loaded_runtime_identity']=native.get('loaded_runtime_identity',{})
                             record['operation']=operation
+                            if args.share_identical_repetitions and rep==0 and record['status']=='startup_complete':
+                                # cmd is resolved before the repetition loop.
+                                # Native drivers use repetition only in the
+                                # printed audit context, never backend dispatch.
+                                repetitions=list(range(args.repetitions))
+                                record['equivalence']=dict(basis='same_input_executable_argv_dispatch',
+                                    covered_repetitions=repetitions,
+                                    covered_keys=[dict(basekey,repetition=r) for r in repetitions],
+                                    launch_identity_sha256=observed_launch_identity(record))
                             ops[canonical([key['geometry'],key['algorithm_variant'],key['backend_profile'],key['dimension']])]=dict(operation,geometry=key['geometry'],algorithm_variant=key['algorithm_variant'],backend_profile=key['backend_profile'],dimension=key['dimension'],reviewed_real_operation=False,parameter_sources=[dict(path=rel,sha256=sourcehash)],review_required='Independently inspect concrete constructor/default arguments and compiled flags before signoff')
                         except (ValueError,TypeError,KeyError) as exc:record['status']='invalid_native_receipt';record['detail']='Invalid native JSON/identity: '+str(exc);record['stdout_tail']=out[-2000:]
-                        counts[record['status']]+=1;output.write(canonical(record)+'\n')
+                        weight=len(record['equivalence']['covered_repetitions']) if 'equivalence' in record and record['status']=='startup_complete' else 1
+                        counts[record['status']]+=weight;observed_records+=1;output.write(canonical(record)+'\n')
+                        if 'equivalence' in record and record['status']=='startup_complete':shared_pairs+=1;break
             except (OSError,ValueError,StopIteration,KeyError) as exc:
                 for rep in range(args.repetitions):
-                    record=dict(key=dict(basekey,repetition=rep),challenge=nonce,status='unavailable',returncode=None,detail=str(exc));counts['unavailable']+=1;output.write(canonical(record)+'\n')
+                    record=dict(key=dict(basekey,repetition=rep),challenge=nonce,status='unavailable',returncode=None,detail=str(exc));counts['unavailable']+=1;observed_records+=1;output.write(canonical(record)+'\n')
             if pairs%100==0:print(canonical(dict(pairs=pairs,outcomes=counts)),flush=True)
     (args.report_dir/'certificates.json').write_text(json.dumps(list(certificates.values()),indent=2)+'\n');(args.report_dir/'operation-candidates.json').write_text(json.dumps(list(ops.values()),indent=2)+'\n')
-    summary=dict(pairs=pairs,slots=sum(counts.values()),outcomes=counts,passed=bool(pairs) and counts['startup_complete']==pairs*args.repetitions,scope='partial_first_real_record_only',challenge=nonce,complete_definition_scope=args.repetitions==3 and not any([args.geometry,args.campaign,args.case,args.algorithm,args.limit_pairs]),independent_operation_review='required separately; candidates are not signed coverage')
+    summary=dict(pairs=pairs,slots=sum(counts.values()),outcomes=counts,actual_processes=actual_processes,observed_records=observed_records,covered_slots=counts['startup_complete'],shared_pairs=shared_pairs,passed=bool(pairs) and counts['startup_complete']==pairs*args.repetitions,scope='partial_first_real_record_only',challenge=nonce,complete_definition_scope=args.repetitions==3 and not any([args.geometry,args.campaign,args.case,args.algorithm,args.limit_pairs]),independent_operation_review='required separately; candidates are not signed coverage')
     (args.report_dir/'summary.json').write_text(json.dumps(summary,indent=2)+'\n');print(canonical(summary));return int(not summary['passed'])
 
 if __name__=='__main__':raise SystemExit(main())
