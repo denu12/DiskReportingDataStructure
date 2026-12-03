@@ -32,8 +32,7 @@ currently exits 2 with 1,454 missing current-version pairs, preserving partial
 products and a gap ledger. The explicit historical mode reproduces the older
 as-written archive selection and labels its outputs accordingly; it does not
 certify those timings as measurements of current adapters.
-The frozen GeographyLarge source is currently unavailable at its recorded URL;
-do not replace it silently or claim all original inputs are available. Startup
+The [bundled GeographyLarge POI snapshot](snapshots/geography-large/README.md) recreates all 100 original inputs offline with Python and NumPy. Startup
 means partial first-record entry into reviewed selected implementations, not full
 construction/query correctness or timing. Independent receipt reconciliation is
 required; controller candidates do not authorize their own operation registry.

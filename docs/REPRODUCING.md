@@ -143,9 +143,7 @@ python3 tools/prepare_campaigns.py --disk-data-root "$PWD/../disk/data" --data-r
 
 Retain the conversion reports and compare prepared hashes with the published
 campaign identities. A missing disk source remains a missing companion input.
-The exact GeographyLarge source URL was unavailable during the December 2026
-review. Until a checksum-identical permitted cache/mirror is available, retain
-that missing-input scope explicitly; a current OSM extract is a new experiment.
+Run `python3 tools/prepare_geography_large.py` from the disk repository to prepare all 100 GeographyLarge inputs from the [bundled POI pool](../snapshots/geography-large/README.md).
 
 ## 4. Audit all real-input startup keys
 

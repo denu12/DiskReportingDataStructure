@@ -48,14 +48,7 @@ definitions. The scripts and upstream MIT license are retained under
 because the upstream OpenML parser fails with pandas 3 categorical handling.
 ANN-benchmarks downloads use HTTPS; the upstream SIFT FTP source is retained.
 
-GeographyLarge requires the exact frozen Europe extract specified in
-`campaigns/GeographyLarge/generation.json`, including its byte count and MD5.
-During the 3 December audit its PBF URL and checksum URL both returned HTTP404.
-A current Europe extract produces different input instances and is not a valid
-replacement. Recover that exact file from a verified cache or restore a public
-mirror before claiming a complete cold-input reproduction. The generation
-definition retains OpenStreetMap attribution and the ODbL 1.0 source license.
-This availability problem does not prevent offline analysis of archived timings.
+GeographyLarge preparation reads the [bundled frozen POI pool](../snapshots/geography-large/README.md) by default. To repeat extraction, use `--from-pbf` with the exact source listed in the generation recipe. The recorded upstream PBF URL returned 404 during the December audit.
 
 `--existing-only` on ESA preparation writes an explicit `awaiting_data` inventory
 for missing sources. It does not declare those instances runnable. Ordinary
