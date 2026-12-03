@@ -13,7 +13,3 @@ args=(build --release --locked --manifest-path "$base/src/third_party/esa2026/sp
 cargo "${args[@]}"
 install -m755 "$target/release/examples/campaign" "$base/bin/esa2d/sprk_rust_exact.next"
 mv "$base/bin/esa2d/sprk_rust_exact.next" "$base/bin/esa2d/sprk_rust_exact"
-
-# Ordinary Rust fallbacks, with the same native compiler optimization.
-offline_args=()
-[[ ${OFFLINE:-0} == 1 ]] && offline_args+=(--offline)

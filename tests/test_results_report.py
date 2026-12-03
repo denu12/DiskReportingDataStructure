@@ -8,6 +8,18 @@ def outcome(rep,query,build,status='success'):
     return dict(repetition=rep,status=status,result=dict(query_seconds=query,build_seconds=build))
 
 class ReportMath(unittest.TestCase):
+    def test_historical_alternatives_require_one_case_and_three_distinct_repetitions(self):
+        from results_report import historical_alternatives
+        instance = dict(dimension=6, queries=100, n=1000, input_sha256='expected')
+        wrappers = {}
+        for rep in range(3):
+            record = outcome(rep, 5, 2)
+            record['result']['queries'] = 100
+            wrappers[rep] = {'record': record}
+        sources = {'complete': wrappers, 'partial': {0: wrappers[0]}, 'unspecified': wrappers}
+        self.assertEqual(list(historical_alternatives(sources, instance)), ['complete'])
+        wrappers[1]['record']['input_sha256'] = 'another-input'
+        self.assertFalse(historical_alternatives(sources, instance))
     def test_batch_flag_distinguishes_matching_different_and_missing_scan(self):
         records = [outcome(i, 1, 2, 'answer_count_mismatch') for i in range(3)]
         for record, total in zip(records, (835, 1066, 835)):

@@ -76,7 +76,7 @@ The Runs column counts final repetitions with numeric query timings. Its denomin
 \textbf{Protocol versions.} V marks historical-protocol values. They describe the earlier benchmark and appear in a separate group; they are not current-native head-to-head results. When the current version lacks three numeric query timings and a complete historical result is available, we show that historical result. Partial results are shown only when no complete historical result is available. Every input-instance median uses a single selected source version. Screening and repeated captures are not extra final repetitions.
 
 \medskip
-The tables read the published indexed archives and declared current profiles. Exact source, input, program and native-output fingerprints remain in those archives. The active repair snapshot is:
+The tables read the published indexed archives and declared current profiles. The manifest identifies additional historical sources by campaign, case, implementation and repetition. Some older runs lack an input hash. The latest timestamped capture is:
 \par\noindent\texttt{2026-12-03-native-reporting-progress-084047}.
 \par
 \bigskip
@@ -5154,14 +5154,14 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{36}{75477.800}{1576.090}{15/15}{}
 \result{32}{76460.300}{1584.980}{15/15}{}
 \result{33}{104586.763}{2099.553}{15/15}{C}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{43}{3109.333}{594.124}{15/15}{V}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{43}{--}{--}{0/15}{FT}
 \result{45}{--}{--}{0/15}{T}
 \result{46}{--}{--}{0/15}{T}
 \result{47}{--}{--}{0/15}{FT}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{43}: seed seed-1: r0: timeout, r1: timeout, r2: timeout; seed seed-2: r0: timeout, r1: timeout, r2: timeout; seed seed-3: r0: timeout, r1: timeout, r2: timeout; seed seed-4: r0: timeout, r1: timeout, r2: timeout; seed seed-5: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{45}: seed seed-1: r0: timeout, r1: timeout, r2: timeout; seed seed-2: r0: timeout, r1: timeout, r2: timeout; seed seed-3: r0: timeout, r1: timeout, r2: timeout; seed seed-4: r0: timeout, r1: timeout, r2: timeout; seed seed-5: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{46}: seed seed-1: r0: timeout, r1: timeout, r2: timeout; seed seed-2: r0: timeout, r1: timeout, r2: timeout; seed seed-3: r0: timeout, r1: timeout, r2: timeout; seed seed-4: r0: timeout, r1: timeout, r2: timeout; seed seed-5: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{47}: seed seed-1: r0: timeout, r1: timeout, r2: timeout; seed seed-2: r0: timeout, r1: timeout, r2: timeout; seed seed-3: r0: timeout, r1: timeout, r2: timeout; seed seed-4: r0: timeout, r1: timeout, r2: timeout; seed seed-5: r0: timeout, r1: timeout, r2: timeout.
@@ -8370,17 +8370,15 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{21}{497.272}{1.925}{3/3}{}
 \result{47}{17584.081}{89.438}{3/3}{}
 \result{50}{18766.916}{0.276}{3/3}{}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{28}{44.835}{2.366}{3/3}{V}
+\result{39}{80.539}{440.061}{3/3}{V}
+\result{6}{166.039}{4.624}{3/3}{V}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{6}{--}{--}{1/3}{P}
 \result{24}{--}{--}{0/3}{E}
-\result{28}{--}{--}{1/3}{P}
-\result{39}{--}{--}{1/3}{P}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{6}: r2: 157.994/2.652.
 \par\noindent\impl{24}: r0: skipped\_after\_error, r1: skipped\_after\_error, r2: skipped\_after\_error.
-\par\noindent\impl{28}: r1: 32.728/1.458.
-\par\noindent\impl{39}: r0: 80.126/3.450.
 \par\endgroup
 \clearpage\hypertarget{config150}{}
 \begingroup\captionof{table}{ESA uniform points. $d=8$, $n=31\,623$ points, $m=1\,000$ queries. Uniform input with radius label $0.322$, using all source query points and the source radius for each query. ESA case \texttt{dist\_uniform\_d8\_n31623\_r0.322}.}\label{tab:config-150}\endgroup
@@ -8414,15 +8412,14 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{38}{1005.930}{88.722}{3/3}{}
 \result{50}{58198.550}{0.734}{3/3}{T}
 \result{47}{62536.203}{275.473}{3/3}{}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{28}{85.171}{8.572}{3/3}{V}
+\result{6}{243.552}{15.818}{3/3}{V}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{6}{--}{--}{1/3}{P}
 \result{24}{--}{--}{0/3}{E}
-\result{28}{--}{--}{1/3}{P}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{6}: r1: 236.250/8.675.
 \par\noindent\impl{24}: r0: skipped\_after\_error, r1: skipped\_after\_error, r2: skipped\_after\_error.
-\par\noindent\impl{28}: r0: 60.384/4.572.
 \par\endgroup
 \clearpage\hypertarget{config151}{}
 \begingroup\captionof{table}{ESA uniform points. $d=8$, $n=100\,000$ points, $m=1\,000$ queries. Uniform input with radius label $0.279$, using all source query points and the source radius for each query. ESA case \texttt{dist\_uniform\_d8\_n100000\_r0.279}.}\label{tab:config-151}\endgroup
@@ -8455,14 +8452,14 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{38}{2521.010}{315.818}{3/3}{R}
 \result{36}{2870.360}{38.401}{3/3}{R}
 \result{47}{169419.890}{798.222}{3/3}{R}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{40}{460.212}{517.875}{3/3}{RV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
 \result{24}{--}{--}{0/3}{E}
-\result{40}{--}{--}{2/3}{RP}
 \result{50}{--}{--}{0/3}{T}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
 \par\noindent\impl{24}: r0: skipped\_after\_error, r1: skipped\_after\_error, r2: skipped\_after\_error.
-\par\noindent\impl{40}: r0: 398.360/53.827, r1: 401.827/53.519.
 \par\noindent\impl{50}: r0: timeout, r1: timeout, r2: timeout.
 \par\endgroup
 \clearpage\hypertarget{config152}{}
@@ -8495,19 +8492,17 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{37}{4014.030}{1307.760}{3/3}{R}
 \result{36}{4347.020}{141.956}{3/3}{R}
 \result{38}{7241.370}{1107.800}{3/3}{R}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{8}{318.761}{44.956}{3/3}{RV}
+\result{45}{352.563}{144.194}{3/3}{RV}
+\result{39}{776.940}{582.100}{3/3}{RV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{8}{--}{--}{2/3}{RP}
 \result{24}{--}{--}{0/3}{FT}
-\result{39}{--}{--}{1/3}{RP}
-\result{45}{--}{--}{1/3}{RP}
 \result{47}{--}{--}{0/3}{T}
 \result{50}{--}{--}{0/3}{T}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{8}: r0: 186.542/41.672, r2: 186.875/40.538.
 \par\noindent\impl{24}: r0: timeout, r1: timeout, r2: timeout.
-\par\noindent\impl{39}: r1: 413.132/133.748.
-\par\noindent\impl{45}: r0: 287.323/142.794.
 \par\noindent\impl{47}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{50}: r0: timeout, r1: timeout, r2: timeout.
 \par\endgroup
@@ -8540,19 +8535,18 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{37}{8610.550}{4534.250}{3/3}{R}
 \result{36}{9640.430}{594.349}{3/3}{R}
 \result{38}{17506.000}{3789.300}{3/3}{R}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{9}{331.913}{147.255}{3/3}{RV}
+\result{40}{972.834}{1891.205}{3/3}{RV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{9}{--}{--}{2/3}{RP}
 \result{24}{--}{--}{0/3}{FT}
 \result{31}{--}{--}{0/3}{E}
-\result{40}{--}{--}{1/3}{RP}
 \result{47}{--}{--}{0/3}{T}
 \result{50}{--}{--}{0/3}{T}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{9}: r1: 227.573/145.665, r2: 223.606/145.989.
 \par\noindent\impl{24}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{31}: r0: skipped\_after\_error, r1: error, r2: skipped\_after\_error.
-\par\noindent\impl{40}: r1: 789.251/958.051.
 \par\noindent\impl{47}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{50}: r0: timeout, r1: timeout, r2: timeout.
 \par\endgroup
@@ -8585,21 +8579,19 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{36}{12530.900}{2462.530}{3/3}{R}
 \result{37}{15093.700}{16159.500}{3/3}{R}
 \result{38}{36857.800}{13352.600}{3/3}{R}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{6}{428.954}{5131.530}{3/3}{RV}
+\result{28}{471.815}{2981.460}{3/3}{RV}
+\result{39}{763.425}{4145.106}{3/3}{RV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{6}{--}{--}{1/3}{RP}
 \result{24}{--}{--}{0/3}{E}
-\result{28}{--}{--}{1/3}{RP}
 \result{31}{--}{--}{0/3}{E}
-\result{39}{--}{--}{1/3}{RP}
 \result{47}{--}{--}{0/3}{T}
 \result{50}{--}{--}{0/3}{T}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{6}: r0: 369.031/1920.960.
 \par\noindent\impl{24}: r0: skipped\_after\_error, r1: skipped\_after\_error, r2: skipped\_after\_error.
-\par\noindent\impl{28}: r1: 224.822/975.450.
 \par\noindent\impl{31}: r0: skipped\_after\_error, r1: skipped\_after\_error, r2: skipped\_after\_error.
-\par\noindent\impl{39}: r0: 700.747/3266.924.
 \par\noindent\impl{47}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{50}: r0: timeout, r1: timeout, r2: timeout.
 \par\endgroup
@@ -8632,18 +8624,17 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{36}{16540.900}{10257.700}{3/3}{R}
 \result{37}{26449.900}{58172.800}{3/3}{R}
 \result{38}{74622.800}{47258.000}{3/3}{R}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{28}{568.487}{11831.900}{3/3}{RV}
+\result{8}{575.148}{1777.940}{3/3}{RV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{8}{--}{--}{1/3}{RP}
 \result{24}{--}{--}{0/3}{E}
-\result{28}{--}{--}{1/3}{RP}
 \result{31}{--}{--}{0/3}{E}
 \result{47}{--}{--}{0/3}{T}
 \result{50}{--}{--}{0/3}{T}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{8}: r1: 402.511/1657.610.
 \par\noindent\impl{24}: r0: skipped\_after\_error, r1: skipped\_after\_error, r2: skipped\_after\_error.
-\par\noindent\impl{28}: r0: 282.585/3795.390.
 \par\noindent\impl{31}: r0: skipped\_after\_error, r1: skipped\_after\_error, r2: skipped\_after\_error.
 \par\noindent\impl{47}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{50}: r0: timeout, r1: timeout, r2: timeout.
@@ -8676,22 +8667,21 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{34}{1153.200}{277.267}{3/3}{R}
 \result{36}{1353.760}{6.329}{3/3}{R}
 \result{47}{57581.827}{146.106}{3/3}{R}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{40}{283.218}{425.192}{3/3}{RV}
+\result{9}{1379.950}{3.248}{3/3}{RV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
 \result{1}{--}{--}{0/3}{D}
 \result{4}{--}{--}{0/3}{D}
-\result{9}{--}{--}{1/3}{RP}
 \result{21}{--}{--}{0/3}{E}
 \result{24}{--}{--}{0/3}{FD}
-\result{40}{--}{--}{1/3}{RP}
 \result{50}{--}{--}{1/3}{RP}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
 \par\noindent\impl{1}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{4}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{9}: r1: 329.249/2.641.
 \par\noindent\impl{21}: r0: skipped\_after\_error, r1: skipped\_after\_error, r2: skipped\_after\_error.
 \par\noindent\impl{24}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{40}: r2: 287.740/12.944.
 \par\noindent\impl{50}: r0: 52364.983/0.820.
 \par\endgroup
 \clearpage\hypertarget{config157}{}
@@ -8722,22 +8712,21 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{34}{4183.510}{955.601}{3/3}{}
 \result{36}{4243.750}{26.235}{3/3}{}
 \result{50}{165961.390}{1.040}{3/3}{T}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{39}{505.125}{454.870}{3/3}{V}
+\result{9}{3711.140}{9.209}{3/3}{V}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
 \result{1}{--}{--}{0/3}{D}
 \result{4}{--}{--}{0/3}{D}
-\result{9}{--}{--}{1/3}{P}
 \result{21}{--}{--}{0/3}{E}
 \result{24}{--}{--}{0/3}{FD}
-\result{39}{--}{--}{1/3}{P}
 \result{47}{--}{--}{0/3}{T}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
 \par\noindent\impl{1}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{4}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{9}: r2: 1043.540/7.784.
 \par\noindent\impl{21}: r0: skipped\_after\_error, r1: skipped\_after\_error, r2: skipped\_after\_error.
 \par\noindent\impl{24}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{39}: r2: 513.636/32.121.
 \par\noindent\impl{47}: r0: timeout, r1: timeout, r2: timeout.
 \par\endgroup
 \clearpage\hypertarget{config158}{}
@@ -8767,12 +8756,13 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{31}{19412.300}{124.040}{3/3}{R}
 \result{38}{20089.700}{750.549}{3/3}{R}
 \result{32}{20702.800}{41.817}{3/3}{R}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{45}{29179.200}{124.967}{3/3}{RV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
 \result{1}{--}{--}{0/3}{D}
 \result{4}{--}{--}{0/3}{D}
 \result{21}{--}{--}{0/3}{E}
 \result{24}{--}{--}{0/3}{FD}
-\result{45}{--}{--}{1/3}{RP}
 \result{47}{--}{--}{0/3}{T}
 \result{50}{--}{--}{0/3}{T}
 \bottomrule\end{tabular*}\endgroup
@@ -8781,7 +8771,6 @@ The tables read the published indexed archives and declared current profiles. Ex
 \par\noindent\impl{4}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{21}: r0: skipped\_after\_error, r1: skipped\_after\_error, r2: skipped\_after\_error.
 \par\noindent\impl{24}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{45}: r1: 16207.000/112.923.
 \par\noindent\impl{47}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{50}: r0: timeout, r1: timeout, r2: timeout.
 \par\endgroup
@@ -8813,25 +8802,23 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{34}{93968.600}{11074.600}{3/3}{R}
 \result{31}{94003.800}{473.607}{3/3}{R}
 \result{32}{96230.100}{196.496}{3/3}{R}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{39}{22925.331}{1205.914}{3/3}{RV}
+\result{28}{33490.400}{454.918}{3/3}{RV}
+\result{6}{38951.500}{534.872}{3/3}{RV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
 \result{1}{--}{--}{0/3}{D}
 \result{4}{--}{--}{0/3}{D}
-\result{6}{--}{--}{1/3}{RP}
 \result{21}{--}{--}{0/3}{E}
 \result{24}{--}{--}{0/3}{FD}
-\result{28}{--}{--}{1/3}{RP}
-\result{39}{--}{--}{1/3}{RP}
 \result{47}{--}{--}{0/3}{T}
 \result{50}{--}{--}{0/3}{T}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
 \par\noindent\impl{1}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{4}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{6}: r2: 36221.500/276.449.
 \par\noindent\impl{21}: r0: skipped\_after\_error, r1: skipped\_after\_error, r2: skipped\_after\_error.
 \par\noindent\impl{24}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{28}: r2: 20896.800/208.347.
-\par\noindent\impl{39}: r0: 21630.826/691.204.
 \par\noindent\impl{47}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{50}: r0: timeout, r1: timeout, r2: timeout.
 \par\endgroup
@@ -8854,6 +8841,8 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{40}{89694.410}{4169.337}{3/3}{RT}
 \result{6}{113491.000}{1056.400}{3/3}{RT}
 \result{16}{127458.202}{373.031}{3/3}{R}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{35}{11199.932}{404.801}{3/3}{RV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
 \result{1}{--}{--}{0/3}{D}
 \result{3}{--}{--}{0/3}{T}
@@ -8868,7 +8857,6 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{31}{--}{--}{0/3}{T}
 \result{32}{--}{--}{0/3}{T}
 \result{34}{--}{--}{0/3}{T}
-\result{35}{--}{--}{1/3}{RP}
 \result{36}{--}{--}{0/3}{T}
 \result{37}{--}{--}{0/3}{T}
 \result{38}{--}{--}{0/3}{T}
@@ -8890,7 +8878,6 @@ The tables read the published indexed archives and declared current profiles. Ex
 \par\noindent\impl{31}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{32}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{34}: r0: timeout, r1: timeout, r2: timeout.
-\par\noindent\impl{35}: r0: 8463.720/254.335.
 \par\noindent\impl{36}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{37}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{38}: r0: timeout, r1: timeout, r2: timeout.
@@ -8974,6 +8961,8 @@ The tables read the published indexed archives and declared current profiles. Ex
 \toprule Implementation & Query (ms) & Construction (ms) & Runs & Flags\\\midrule
 \result{26}{26750.600}{6398.210}{3/3}{RF}
 \result{35}{94192.401}{2844.329}{3/3}{RT}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{49}{26060.062}{1740.883}{3/3}{RTV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
 \result{1}{--}{--}{0/3}{D}
 \result{2}{--}{--}{0/3}{T}
@@ -9009,7 +8998,6 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{41}{--}{--}{0/3}{T}
 \result{45}{--}{--}{0/3}{T}
 \result{47}{--}{--}{0/3}{T}
-\result{49}{--}{--}{0/3}{T}
 \result{50}{--}{--}{0/3}{T}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
@@ -9047,7 +9035,6 @@ The tables read the published indexed archives and declared current profiles. Ex
 \par\noindent\impl{41}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{45}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{47}: r0: timeout, r1: timeout, r2: timeout.
-\par\noindent\impl{49}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{50}: r0: timeout, r1: timeout, r2: timeout.
 \par\endgroup
 \clearpage\hypertarget{config163}{}
@@ -16519,9 +16506,9 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{6}{35704.200}{381.174}{3/3}{RV}
 \result{40}{40519.417}{354.154}{3/3}{RV}
 \result{45}{54693.300}{127.786}{3/3}{RV}
+\result{13}{61673.900}{77.842}{3/3}{RTV}
+\result{10}{63033.100}{119.354}{3/3}{RTV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{10}{--}{--}{0/3}{T}
-\result{13}{--}{--}{0/3}{T}
 \result{18}{--}{--}{0/3}{D}
 \result{21}{--}{--}{0/3}{T}
 \result{23}{--}{--}{0/3}{D}
@@ -16535,8 +16522,6 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{50}{--}{--}{0/3}{T}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{10}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{13}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{18}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{21}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{23}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
@@ -17285,9 +17270,9 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{6}{34538.000}{379.421}{3/3}{RV}
 \result{40}{35766.711}{353.134}{3/3}{RV}
 \result{45}{46277.600}{127.934}{3/3}{RV}
+\result{10}{58767.000}{119.007}{3/3}{RTV}
+\result{13}{60957.700}{78.852}{3/3}{RTV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{10}{--}{--}{0/3}{T}
-\result{13}{--}{--}{0/3}{T}
 \result{18}{--}{--}{0/3}{D}
 \result{21}{--}{--}{0/3}{T}
 \result{23}{--}{--}{0/3}{D}
@@ -17300,8 +17285,6 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{50}{--}{--}{0/3}{T}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{10}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{13}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{18}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{21}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{23}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
@@ -18705,12 +18688,12 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{6}{37520.400}{1648.440}{3/3}{RV}
 \result{35}{45709.613}{166.109}{3/3}{RV}
 \result{40}{49209.987}{1369.929}{3/3}{RV}
+\result{19}{63564.600}{281.477}{3/3}{RTV}
+\result{10}{67919.000}{357.666}{3/3}{RTV}
+\result{11}{67942.400}{225.614}{3/3}{RTV}
+\result{13}{68251.400}{225.376}{3/3}{RTV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{10}{--}{--}{0/3}{T}
-\result{11}{--}{--}{0/3}{T}
-\result{13}{--}{--}{0/3}{T}
 \result{18}{--}{--}{0/3}{D}
-\result{19}{--}{--}{0/3}{T}
 \result{21}{--}{--}{0/3}{T}
 \result{23}{--}{--}{0/3}{D}
 \result{24}{--}{--}{0/3}{D}
@@ -18723,11 +18706,7 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{50}{--}{--}{0/3}{T}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{10}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{11}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{13}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{18}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{19}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{21}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{23}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{24}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
@@ -18761,17 +18740,17 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{28}{29190.800}{228.428}{3/3}{RV}
 \result{35}{50672.174}{174.587}{3/3}{RV}
 \result{6}{55454.700}{1696.740}{3/3}{RV}
+\result{8}{66770.500}{182.270}{3/3}{RTV}
+\result{7}{67710.400}{184.437}{3/3}{RTV}
+\result{9}{67757.100}{182.826}{3/3}{RTV}
+\result{15}{85015.800}{250.094}{3/3}{RTV}
+\result{19}{89234.300}{299.111}{3/3}{RTV}
+\result{11}{94687.000}{234.510}{3/3}{RTV}
+\result{10}{95980.600}{468.348}{3/3}{RTV}
+\result{13}{96555.500}{237.009}{3/3}{RTV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
 \result{3}{--}{--}{0/3}{T}
-\result{7}{--}{--}{0/3}{S}
-\result{8}{--}{--}{0/3}{S}
-\result{9}{--}{--}{0/3}{S}
-\result{10}{--}{--}{0/3}{T}
-\result{11}{--}{--}{0/3}{T}
-\result{13}{--}{--}{0/3}{T}
-\result{15}{--}{--}{0/3}{T}
 \result{18}{--}{--}{0/3}{D}
-\result{19}{--}{--}{0/3}{T}
 \result{21}{--}{--}{0/3}{E}
 \result{23}{--}{--}{0/3}{D}
 \result{24}{--}{--}{0/3}{D}
@@ -18788,15 +18767,7 @@ The tables read the published indexed archives and declared current profiles. Ex
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
 \par\noindent\impl{3}: r0: timeout, r1: timeout, r2: timeout.
-\par\noindent\impl{7}: r0: not\_selected\_after\_screen, r1: not\_selected\_after\_screen, r2: not\_selected\_after\_screen.
-\par\noindent\impl{8}: r0: not\_selected\_after\_screen, r1: not\_selected\_after\_screen, r2: not\_selected\_after\_screen.
-\par\noindent\impl{9}: r0: not\_selected\_after\_screen, r1: not\_selected\_after\_screen, r2: not\_selected\_after\_screen.
-\par\noindent\impl{10}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{11}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{13}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{15}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{18}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{19}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{21}: r0: skipped\_after\_error, r1: skipped\_after\_error, r2: skipped\_after\_error.
 \par\noindent\impl{23}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{24}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
@@ -18832,17 +18803,17 @@ The tables read the published indexed archives and declared current profiles. Ex
 \midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
 \result{35}{32990.765}{169.819}{3/3}{RV}
 \result{28}{43559.500}{234.670}{3/3}{RV}
+\result{8}{87394.700}{170.890}{3/3}{RTV}
+\result{9}{87423.600}{170.531}{3/3}{RTV}
+\result{7}{88339.800}{174.515}{3/3}{RTV}
+\result{15}{116469.000}{253.630}{3/3}{RTV}
+\result{19}{125367.000}{307.729}{3/3}{RTV}
+\result{13}{130643.000}{249.173}{3/3}{RTV}
+\result{10}{130649.000}{457.530}{3/3}{RTV}
+\result{11}{130980.000}{247.901}{3/3}{RTV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
 \result{3}{--}{--}{0/3}{T}
-\result{7}{--}{--}{0/3}{S}
-\result{8}{--}{--}{0/3}{S}
-\result{9}{--}{--}{0/3}{S}
-\result{10}{--}{--}{0/3}{T}
-\result{11}{--}{--}{0/3}{T}
-\result{13}{--}{--}{0/3}{T}
-\result{15}{--}{--}{0/3}{T}
 \result{18}{--}{--}{0/3}{D}
-\result{19}{--}{--}{0/3}{T}
 \result{21}{--}{--}{0/3}{E}
 \result{23}{--}{--}{0/3}{D}
 \result{24}{--}{--}{0/3}{D}
@@ -18860,15 +18831,7 @@ The tables read the published indexed archives and declared current profiles. Ex
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
 \par\noindent\impl{3}: r0: timeout, r1: timeout, r2: timeout.
-\par\noindent\impl{7}: r0: not\_selected\_after\_screen, r1: not\_selected\_after\_screen, r2: not\_selected\_after\_screen.
-\par\noindent\impl{8}: r0: not\_selected\_after\_screen, r1: not\_selected\_after\_screen, r2: not\_selected\_after\_screen.
-\par\noindent\impl{9}: r0: not\_selected\_after\_screen, r1: not\_selected\_after\_screen, r2: not\_selected\_after\_screen.
-\par\noindent\impl{10}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{11}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{13}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{15}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{18}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{19}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{21}: r0: skipped\_after\_error, r1: skipped\_after\_error, r2: skipped\_after\_error.
 \par\noindent\impl{23}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{24}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
@@ -19515,12 +19478,12 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{35}{43941.375}{165.563}{3/3}{RV}
 \result{40}{47253.371}{1331.158}{3/3}{RV}
 \result{45}{56697.500}{487.940}{3/3}{RV}
+\result{19}{63296.900}{276.146}{3/3}{RTV}
+\result{13}{67158.100}{218.414}{3/3}{RTV}
+\result{10}{67851.900}{354.443}{3/3}{RTV}
+\result{11}{68044.200}{222.004}{3/3}{RTV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{10}{--}{--}{0/3}{T}
-\result{11}{--}{--}{0/3}{T}
-\result{13}{--}{--}{0/3}{T}
 \result{18}{--}{--}{0/3}{D}
-\result{19}{--}{--}{0/3}{T}
 \result{21}{--}{--}{0/3}{T}
 \result{23}{--}{--}{0/3}{D}
 \result{24}{--}{--}{0/3}{D}
@@ -19533,11 +19496,7 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{50}{--}{--}{0/3}{T}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{10}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{11}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{13}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{18}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{19}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{21}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{23}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{24}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
@@ -19571,17 +19530,17 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{28}{28090.400}{222.939}{3/3}{RV}
 \result{35}{49070.796}{173.054}{3/3}{RV}
 \result{6}{56583.800}{1703.060}{3/3}{RV}
+\result{9}{66582.300}{183.310}{3/3}{RTV}
+\result{7}{66998.300}{182.430}{3/3}{RTV}
+\result{8}{67023.700}{182.536}{3/3}{RTV}
+\result{15}{83555.200}{244.928}{3/3}{RTV}
+\result{19}{89195.300}{293.791}{3/3}{RTV}
+\result{10}{93813.200}{463.041}{3/3}{RTV}
+\result{13}{95571.600}{230.168}{3/3}{RTV}
+\result{11}{96217.200}{228.738}{3/3}{RTV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
 \result{3}{--}{--}{0/3}{T}
-\result{7}{--}{--}{0/3}{S}
-\result{8}{--}{--}{0/3}{S}
-\result{9}{--}{--}{0/3}{S}
-\result{10}{--}{--}{0/3}{T}
-\result{11}{--}{--}{0/3}{T}
-\result{13}{--}{--}{0/3}{T}
-\result{15}{--}{--}{0/3}{T}
 \result{18}{--}{--}{0/3}{D}
-\result{19}{--}{--}{0/3}{T}
 \result{21}{--}{--}{0/3}{E}
 \result{23}{--}{--}{0/3}{D}
 \result{24}{--}{--}{0/3}{D}
@@ -19598,15 +19557,7 @@ The tables read the published indexed archives and declared current profiles. Ex
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
 \par\noindent\impl{3}: r0: timeout, r1: timeout, r2: timeout.
-\par\noindent\impl{7}: r0: not\_selected\_after\_screen, r1: not\_selected\_after\_screen, r2: not\_selected\_after\_screen.
-\par\noindent\impl{8}: r0: not\_selected\_after\_screen, r1: not\_selected\_after\_screen, r2: not\_selected\_after\_screen.
-\par\noindent\impl{9}: r0: not\_selected\_after\_screen, r1: not\_selected\_after\_screen, r2: not\_selected\_after\_screen.
-\par\noindent\impl{10}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{11}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{13}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{15}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{18}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{19}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{21}: r0: skipped\_after\_error, r1: skipped\_after\_error, r2: skipped\_after\_error.
 \par\noindent\impl{23}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{24}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
@@ -19642,17 +19593,17 @@ The tables read the published indexed archives and declared current profiles. Ex
 \midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
 \result{35}{31854.692}{169.720}{3/3}{RV}
 \result{28}{40625.300}{236.869}{3/3}{RV}
+\result{7}{83159.200}{176.315}{3/3}{RTV}
+\result{9}{83539.700}{174.805}{3/3}{RTV}
+\result{8}{83700.200}{173.590}{3/3}{RTV}
+\result{15}{111263.000}{253.505}{3/3}{RTV}
+\result{19}{120605.000}{306.265}{3/3}{RTV}
+\result{10}{125311.000}{449.763}{3/3}{RTV}
+\result{11}{125898.000}{244.609}{3/3}{RTV}
+\result{13}{128322.000}{244.653}{3/3}{RTV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
 \result{3}{--}{--}{0/3}{T}
-\result{7}{--}{--}{0/3}{S}
-\result{8}{--}{--}{0/3}{S}
-\result{9}{--}{--}{0/3}{S}
-\result{10}{--}{--}{0/3}{T}
-\result{11}{--}{--}{0/3}{T}
-\result{13}{--}{--}{0/3}{T}
-\result{15}{--}{--}{0/3}{T}
 \result{18}{--}{--}{0/3}{D}
-\result{19}{--}{--}{0/3}{T}
 \result{21}{--}{--}{0/3}{E}
 \result{23}{--}{--}{0/3}{D}
 \result{24}{--}{--}{0/3}{D}
@@ -19670,15 +19621,7 @@ The tables read the published indexed archives and declared current profiles. Ex
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
 \par\noindent\impl{3}: r0: timeout, r1: timeout, r2: timeout.
-\par\noindent\impl{7}: r0: not\_selected\_after\_screen, r1: not\_selected\_after\_screen, r2: not\_selected\_after\_screen.
-\par\noindent\impl{8}: r0: not\_selected\_after\_screen, r1: not\_selected\_after\_screen, r2: not\_selected\_after\_screen.
-\par\noindent\impl{9}: r0: not\_selected\_after\_screen, r1: not\_selected\_after\_screen, r2: not\_selected\_after\_screen.
-\par\noindent\impl{10}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{11}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{13}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{15}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{18}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{19}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{21}: r0: skipped\_after\_error, r1: skipped\_after\_error, r2: skipped\_after\_error.
 \par\noindent\impl{23}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{24}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
@@ -20324,12 +20267,12 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{6}{37896.400}{1631.850}{3/3}{RV}
 \result{35}{45616.442}{164.846}{3/3}{RV}
 \result{40}{49107.961}{1319.009}{3/3}{RV}
+\result{19}{62945.700}{277.507}{3/3}{RTV}
+\result{11}{66541.400}{223.323}{3/3}{RTV}
+\result{10}{66622.300}{358.030}{3/3}{RTV}
+\result{13}{67099.700}{221.285}{3/3}{RTV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{10}{--}{--}{0/3}{T}
-\result{11}{--}{--}{0/3}{T}
-\result{13}{--}{--}{0/3}{T}
 \result{18}{--}{--}{0/3}{D}
-\result{19}{--}{--}{0/3}{T}
 \result{21}{--}{--}{0/3}{T}
 \result{23}{--}{--}{0/3}{D}
 \result{24}{--}{--}{0/3}{D}
@@ -20342,11 +20285,7 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{50}{--}{--}{0/3}{T}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{10}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{11}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{13}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{18}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{19}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{21}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{23}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{24}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
@@ -20380,17 +20319,17 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{28}{28428.200}{225.231}{3/3}{RV}
 \result{35}{51612.289}{173.828}{3/3}{RV}
 \result{6}{56942.000}{1674.540}{3/3}{RV}
+\result{8}{68776.000}{184.555}{3/3}{RTV}
+\result{7}{69409.500}{184.909}{3/3}{RTV}
+\result{9}{70252.500}{185.239}{3/3}{RTV}
+\result{15}{85574.300}{250.442}{3/3}{RTV}
+\result{19}{91455.900}{306.469}{3/3}{RTV}
+\result{10}{94598.500}{473.119}{3/3}{RTV}
+\result{11}{95293.700}{236.704}{3/3}{RTV}
+\result{13}{95531.600}{237.862}{3/3}{RTV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
 \result{3}{--}{--}{0/3}{T}
-\result{7}{--}{--}{0/3}{S}
-\result{8}{--}{--}{0/3}{S}
-\result{9}{--}{--}{0/3}{S}
-\result{10}{--}{--}{0/3}{T}
-\result{11}{--}{--}{0/3}{T}
-\result{13}{--}{--}{0/3}{T}
-\result{15}{--}{--}{0/3}{T}
 \result{18}{--}{--}{0/3}{D}
-\result{19}{--}{--}{0/3}{T}
 \result{21}{--}{--}{0/3}{E}
 \result{23}{--}{--}{0/3}{D}
 \result{24}{--}{--}{0/3}{D}
@@ -20407,15 +20346,7 @@ The tables read the published indexed archives and declared current profiles. Ex
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
 \par\noindent\impl{3}: r0: timeout, r1: timeout, r2: timeout.
-\par\noindent\impl{7}: r0: not\_selected\_after\_screen, r1: not\_selected\_after\_screen, r2: not\_selected\_after\_screen.
-\par\noindent\impl{8}: r0: not\_selected\_after\_screen, r1: not\_selected\_after\_screen, r2: not\_selected\_after\_screen.
-\par\noindent\impl{9}: r0: not\_selected\_after\_screen, r1: not\_selected\_after\_screen, r2: not\_selected\_after\_screen.
-\par\noindent\impl{10}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{11}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{13}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{15}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{18}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{19}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{21}: r0: skipped\_after\_error, r1: skipped\_after\_error, r2: skipped\_after\_error.
 \par\noindent\impl{23}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{24}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
@@ -20452,17 +20383,17 @@ The tables read the published indexed archives and declared current profiles. Ex
 \midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
 \result{35}{33562.147}{168.873}{3/3}{RV}
 \result{28}{42480.400}{241.263}{3/3}{RV}
+\result{7}{82802.600}{170.737}{3/3}{RTV}
+\result{9}{83284.300}{171.142}{3/3}{RTV}
+\result{8}{83585.000}{171.582}{3/3}{RTV}
+\result{15}{112822.000}{255.062}{3/3}{RTV}
+\result{19}{121197.000}{306.611}{3/3}{RTV}
+\result{13}{125662.000}{243.645}{3/3}{RTV}
+\result{10}{126265.000}{455.572}{3/3}{RTV}
+\result{11}{126791.000}{240.669}{3/3}{RTV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
 \result{3}{--}{--}{0/3}{T}
-\result{7}{--}{--}{0/3}{S}
-\result{8}{--}{--}{0/3}{S}
-\result{9}{--}{--}{0/3}{S}
-\result{10}{--}{--}{0/3}{T}
-\result{11}{--}{--}{0/3}{T}
-\result{13}{--}{--}{0/3}{T}
-\result{15}{--}{--}{0/3}{T}
 \result{18}{--}{--}{0/3}{D}
-\result{19}{--}{--}{0/3}{T}
 \result{21}{--}{--}{0/3}{E}
 \result{23}{--}{--}{0/3}{D}
 \result{24}{--}{--}{0/3}{D}
@@ -20479,15 +20410,7 @@ The tables read the published indexed archives and declared current profiles. Ex
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
 \par\noindent\impl{3}: r0: timeout, r1: timeout, r2: timeout.
-\par\noindent\impl{7}: r0: not\_selected\_after\_screen, r1: not\_selected\_after\_screen, r2: not\_selected\_after\_screen.
-\par\noindent\impl{8}: r0: not\_selected\_after\_screen, r1: not\_selected\_after\_screen, r2: not\_selected\_after\_screen.
-\par\noindent\impl{9}: r0: not\_selected\_after\_screen, r1: not\_selected\_after\_screen, r2: not\_selected\_after\_screen.
-\par\noindent\impl{10}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{11}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{13}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
-\par\noindent\impl{15}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{18}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{19}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{21}: r0: skipped\_after\_error, r1: skipped\_after\_error, r2: skipped\_after\_error.
 \par\noindent\impl{23}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{24}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
@@ -20536,14 +20459,10 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{38}{4.232}{2.081}{3/3}{}
 \result{50}{2365.785}{0.015}{3/3}{}
 \result{47}{31385.170}{13.404}{3/3}{}
-\midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{7}{--}{--}{1/3}{P}
-\result{40}{--}{--}{1/3}{P}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{7}{0.512}{0.110}{3/3}{V}
+\result{40}{49.751}{425.618}{3/3}{V}
 \bottomrule\end{tabular*}\endgroup
-\par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{7}: r1: 0.389/0.105.
-\par\noindent\impl{40}: r0: 46.713/0.972.
-\par\endgroup
 \clearpage\hypertarget{config374}{}
 \begingroup\captionof{table}{ESA clustering. $d=4$, $n=1\,372$ points, $m=1\,372$ queries. Dataset \texttt{banknote}, using all training points as query centres. The nominal query radius is $0.2$ and the recorded radius is $r=0.19999999999999998$. ESA case \texttt{banknote\_r0.2}.}\label{tab:config-374}\endgroup
 \begingroup\small\renewcommand{\arraystretch}{0.95}\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrl@{}}
@@ -20577,14 +20496,10 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{38}{5.070}{1.839}{3/3}{}
 \result{50}{2380.963}{0.014}{3/3}{}
 \result{47}{34001.240}{13.421}{3/3}{}
-\midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{35}{--}{--}{1/3}{P}
-\result{45}{--}{--}{1/3}{P}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{45}{1.575}{0.358}{3/3}{V}
+\result{35}{15.886}{63.458}{3/3}{V}
 \bottomrule\end{tabular*}\endgroup
-\par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{35}: r0: 15.095/0.491.
-\par\noindent\impl{45}: r1: 1.391/0.304.
-\par\endgroup
 \clearpage\hypertarget{config375}{}
 \begingroup\captionof{table}{ESA clustering. $d=4$, $n=1\,372$ points, $m=1\,372$ queries. Dataset \texttt{banknote}, using all training points as query centres. The nominal query radius is $0.3$ and the recorded radius is $r=0.29999999999999993$. ESA case \texttt{banknote\_r0.3}.}\label{tab:config-375}\endgroup
 \begingroup\small\renewcommand{\arraystretch}{0.95}\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrl@{}}
@@ -20618,18 +20533,12 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{38}{6.623}{1.872}{3/3}{}
 \result{50}{2378.967}{0.015}{3/3}{}
 \result{47}{33044.203}{13.362}{3/3}{}
-\midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{7}{--}{--}{1/3}{P}
-\result{8}{--}{--}{1/3}{P}
-\result{39}{--}{--}{1/3}{P}
-\result{45}{--}{--}{1/3}{P}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{8}{1.031}{0.095}{3/3}{V}
+\result{7}{1.105}{0.108}{3/3}{V}
+\result{45}{2.429}{0.363}{3/3}{V}
+\result{39}{47.701}{415.303}{3/3}{V}
 \bottomrule\end{tabular*}\endgroup
-\par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{7}: r1: 0.769/0.094.
-\par\noindent\impl{8}: r1: 0.717/0.100.
-\par\noindent\impl{39}: r0: 45.520/0.926.
-\par\noindent\impl{45}: r0: 2.139/0.319.
-\par\endgroup
 \clearpage\hypertarget{config376}{}
 \begingroup\captionof{table}{ESA clustering. $d=4$, $n=1\,372$ points, $m=1\,372$ queries. Dataset \texttt{banknote}, using all training points as query centres. The fixed query radius is $r=0.4$. ESA case \texttt{banknote\_r0.4}.}\label{tab:config-376}\endgroup
 \begingroup\small\renewcommand{\arraystretch}{0.95}\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrl@{}}
@@ -20663,12 +20572,9 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{38}{8.463}{1.886}{3/3}{}
 \result{50}{2385.156}{0.016}{3/3}{}
 \result{47}{37808.540}{13.401}{3/3}{}
-\midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{9}{--}{--}{1/3}{P}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{9}{1.342}{0.095}{3/3}{V}
 \bottomrule\end{tabular*}\endgroup
-\par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{9}: r0: 0.977/0.099.
-\par\endgroup
 \clearpage\hypertarget{config377}{}
 \begingroup\captionof{table}{ESA clustering. $d=4$, $n=1\,372$ points, $m=1\,372$ queries. Dataset \texttt{banknote}, using all training points as query centres. The nominal query radius is $0.5$ and the recorded radius is $r=0.5000000000000001$. ESA case \texttt{banknote\_r0.5}.}\label{tab:config-377}\endgroup
 \begingroup\small\renewcommand{\arraystretch}{0.95}\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrl@{}}
@@ -20702,14 +20608,10 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{38}{10.695}{1.861}{3/3}{}
 \result{50}{2369.319}{0.014}{3/3}{}
 \result{47}{38460.594}{13.383}{3/3}{}
-\midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{8}{--}{--}{2/3}{P}
-\result{28}{--}{--}{1/3}{P}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{8}{1.757}{0.095}{3/3}{V}
+\result{28}{2.080}{0.207}{3/3}{V}
 \bottomrule\end{tabular*}\endgroup
-\par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{8}: r0: 1.252/0.099, r2: 1.254/0.095.
-\par\noindent\impl{28}: r2: 1.105/0.129.
-\par\endgroup
 \clearpage\hypertarget{config378}{}
 \begingroup\captionof{table}{ESA clustering. $d=34$, $n=358$ points, $m=358$ queries. Dataset \texttt{dermatology}, using all training points as query centres. The nominal query radius is $5.0$ and the recorded radius is $r=5.000000000000001$. ESA case \texttt{dermatology\_r5}.}\label{tab:config-378}\endgroup
 \begingroup\small\renewcommand{\arraystretch}{0.95}\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrl@{}}
@@ -20742,19 +20644,19 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{37}{13.698}{2.047}{3/3}{}
 \result{50}{576.463}{0.041}{3/3}{}
 \result{47}{868.488}{6.814}{3/3}{}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{45}{7.349}{0.143}{3/3}{V}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
 \result{1}{--}{--}{0/3}{D}
 \result{4}{--}{--}{0/3}{D}
 \result{21}{--}{--}{0/3}{E}
 \result{24}{--}{--}{0/3}{D}
-\result{45}{--}{--}{1/3}{P}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
 \par\noindent\impl{1}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{4}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{21}: r0: error, r1: error, r2: error.
 \par\noindent\impl{24}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{45}: r1: 6.464/0.126.
 \par\endgroup
 \clearpage\hypertarget{config379}{}
 \begingroup\captionof{table}{ESA clustering. $d=34$, $n=358$ points, $m=358$ queries. Dataset \texttt{dermatology}, using all training points as query centres. The nominal query radius is $5.1$ and the recorded radius is $r=5.099999999999999$. ESA case \texttt{dermatology\_r5.1}.}\label{tab:config-379}\endgroup
@@ -20832,23 +20734,21 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{37}{15.219}{2.300}{3/3}{}
 \result{50}{579.328}{0.043}{3/3}{}
 \result{47}{871.070}{6.800}{3/3}{}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{28}{2.603}{0.099}{3/3}{V}
+\result{45}{7.675}{0.141}{3/3}{V}
+\result{39}{14.943}{415.241}{3/3}{V}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
 \result{1}{--}{--}{0/3}{D}
 \result{4}{--}{--}{0/3}{D}
 \result{21}{--}{--}{0/3}{E}
 \result{24}{--}{--}{0/3}{D}
-\result{28}{--}{--}{1/3}{P}
-\result{39}{--}{--}{1/3}{P}
-\result{45}{--}{--}{1/3}{P}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
 \par\noindent\impl{1}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{4}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{21}: r0: error, r1: error, r2: error.
 \par\noindent\impl{24}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{28}: r2: 1.791/0.112.
-\par\noindent\impl{39}: r0: 13.999/0.919.
-\par\noindent\impl{45}: r2: 6.752/0.126.
 \par\endgroup
 \clearpage\hypertarget{config381}{}
 \begingroup\captionof{table}{ESA clustering. $d=34$, $n=358$ points, $m=358$ queries. Dataset \texttt{dermatology}, using all training points as query centres. The nominal query radius is $5.3$ and the recorded radius is $r=5.299999999999999$. ESA case \texttt{dermatology\_r5.3}.}\label{tab:config-381}\endgroup
@@ -20882,19 +20782,19 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{38}{15.269}{1.664}{3/3}{}
 \result{50}{587.775}{0.043}{3/3}{}
 \result{47}{869.052}{6.793}{3/3}{}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{39}{15.111}{415.708}{3/3}{V}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
 \result{1}{--}{--}{0/3}{D}
 \result{4}{--}{--}{0/3}{D}
 \result{21}{--}{--}{0/3}{E}
 \result{24}{--}{--}{0/3}{D}
-\result{39}{--}{--}{1/3}{P}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
 \par\noindent\impl{1}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{4}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{21}: r0: error, r1: error, r2: error.
 \par\noindent\impl{24}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{39}: r0: 13.717/0.908.
 \par\endgroup
 \clearpage\hypertarget{config382}{}
 \begingroup\captionof{table}{ESA clustering. $d=34$, $n=358$ points, $m=358$ queries. Dataset \texttt{dermatology}, using all training points as query centres. The fixed query radius is $r=5.4$. ESA case \texttt{dermatology\_r5.4}.}\label{tab:config-382}\endgroup
@@ -20928,25 +20828,22 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{38}{15.087}{1.617}{3/3}{}
 \result{50}{574.357}{0.041}{3/3}{}
 \result{47}{873.476}{6.790}{3/3}{}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{28}{3.343}{0.140}{3/3}{V}
+\result{35}{5.165}{63.048}{3/3}{V}
+\result{45}{8.036}{0.143}{3/3}{V}
+\result{6}{12.505}{0.311}{3/3}{V}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
 \result{1}{--}{--}{0/3}{D}
 \result{4}{--}{--}{0/3}{D}
-\result{6}{--}{--}{1/3}{P}
 \result{21}{--}{--}{0/3}{E}
 \result{24}{--}{--}{0/3}{D}
-\result{28}{--}{--}{1/3}{P}
-\result{35}{--}{--}{1/3}{P}
-\result{45}{--}{--}{2/3}{P}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
 \par\noindent\impl{1}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{4}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{6}: r2: 6.218/0.226.
 \par\noindent\impl{21}: r0: error, r1: error, r2: error.
 \par\noindent\impl{24}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{28}: r0: 1.822/0.114.
-\par\noindent\impl{35}: r0: 4.470/0.605.
-\par\noindent\impl{45}: r0: 7.103/0.133, r1: 7.060/0.123.
 \par\endgroup
 \clearpage\hypertarget{config383}{}
 \begingroup\captionof{table}{ESA clustering. $d=7$, $n=336$ points, $m=336$ queries. Dataset \texttt{ecoli}, using all training points as query centres. The nominal query radius is $0.5$ and the recorded radius is $r=0.5000000000000001$. ESA case \texttt{ecoli\_r0.5}.}\label{tab:config-383}\endgroup
@@ -20981,24 +20878,15 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{38}{1.775}{0.581}{3/3}{}
 \result{50}{164.118}{0.014}{3/3}{}
 \result{47}{3620.945}{4.707}{3/3}{}
-\midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{6}{--}{--}{1/3}{P}
-\result{7}{--}{--}{1/3}{P}
-\result{8}{--}{--}{1/3}{P}
-\result{28}{--}{--}{1/3}{P}
-\result{35}{--}{--}{1/3}{P}
-\result{40}{--}{--}{2/3}{P}
-\result{45}{--}{--}{1/3}{P}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{8}{0.256}{0.035}{3/3}{V}
+\result{7}{0.283}{0.036}{3/3}{V}
+\result{28}{0.409}{0.060}{3/3}{V}
+\result{45}{0.421}{0.098}{3/3}{V}
+\result{6}{0.454}{0.164}{3/3}{V}
+\result{35}{3.970}{63.247}{3/3}{V}
+\result{40}{12.381}{415.257}{3/3}{V}
 \bottomrule\end{tabular*}\endgroup
-\par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{6}: r1: 0.339/0.099.
-\par\noindent\impl{7}: r2: 0.220/0.026.
-\par\noindent\impl{8}: r2: 0.221/0.026.
-\par\noindent\impl{28}: r2: 0.189/0.035.
-\par\noindent\impl{35}: r2: 3.659/0.472.
-\par\noindent\impl{40}: r0: 11.588/0.810, r1: 11.806/0.825.
-\par\noindent\impl{45}: r0: 0.425/0.085.
-\par\endgroup
 \clearpage\hypertarget{config384}{}
 \begingroup\captionof{table}{ESA clustering. $d=7$, $n=336$ points, $m=336$ queries. Dataset \texttt{ecoli}, using all training points as query centres. The nominal query radius is $0.6$ and the recorded radius is $r=0.6000000000000001$. ESA case \texttt{ecoli\_r0.6}.}\label{tab:config-384}\endgroup
 \begingroup\small\renewcommand{\arraystretch}{0.95}\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrl@{}}
@@ -21032,16 +20920,11 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{34}{1.866}{1.382}{3/3}{}
 \result{50}{163.640}{0.013}{3/3}{}
 \result{47}{5709.706}{4.741}{3/3}{}
-\midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{6}{--}{--}{1/3}{P}
-\result{28}{--}{--}{1/3}{P}
-\result{39}{--}{--}{1/3}{P}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{28}{0.443}{0.055}{3/3}{V}
+\result{6}{0.578}{0.164}{3/3}{V}
+\result{39}{11.925}{414.592}{3/3}{V}
 \bottomrule\end{tabular*}\endgroup
-\par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{6}: r1: 0.395/0.093.
-\par\noindent\impl{28}: r2: 0.210/0.039.
-\par\noindent\impl{39}: r2: 11.428/0.796.
-\par\endgroup
 \clearpage\hypertarget{config385}{}
 \begingroup\captionof{table}{ESA clustering. $d=7$, $n=336$ points, $m=336$ queries. Dataset \texttt{ecoli}, using all training points as query centres. The nominal query radius is $0.7$ and the recorded radius is $r=0.7000000000000001$. ESA case \texttt{ecoli\_r0.7}.}\label{tab:config-385}\endgroup
 \begingroup\small\renewcommand{\arraystretch}{0.95}\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrl@{}}
@@ -21075,18 +20958,12 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{38}{2.026}{0.575}{3/3}{}
 \result{50}{164.212}{0.014}{3/3}{}
 \result{47}{4543.272}{4.777}{3/3}{}
-\midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{6}{--}{--}{1/3}{P}
-\result{8}{--}{--}{1/3}{P}
-\result{9}{--}{--}{1/3}{P}
-\result{39}{--}{--}{1/3}{P}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{9}{0.356}{0.030}{3/3}{V}
+\result{8}{0.390}{0.032}{3/3}{V}
+\result{6}{0.710}{0.170}{3/3}{V}
+\result{39}{12.110}{414.698}{3/3}{V}
 \bottomrule\end{tabular*}\endgroup
-\par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{6}: r2: 0.460/0.094.
-\par\noindent\impl{8}: r1: 0.349/0.029.
-\par\noindent\impl{9}: r2: 0.298/0.023.
-\par\noindent\impl{39}: r2: 11.461/0.794.
-\par\endgroup
 \clearpage\hypertarget{config386}{}
 \begingroup\captionof{table}{ESA clustering. $d=7$, $n=336$ points, $m=336$ queries. Dataset \texttt{ecoli}, using all training points as query centres. The nominal query radius is $0.8$ and the recorded radius is $r=0.7999999999999999$. ESA case \texttt{ecoli\_r0.8}.}\label{tab:config-386}\endgroup
 \begingroup\small\renewcommand{\arraystretch}{0.95}\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrl@{}}
@@ -21120,14 +20997,10 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{38}{2.159}{0.580}{3/3}{}
 \result{50}{164.665}{0.015}{3/3}{}
 \result{47}{3523.630}{4.724}{3/3}{}
-\midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{35}{--}{--}{1/3}{P}
-\result{45}{--}{--}{1/3}{P}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{45}{0.716}{0.089}{3/3}{V}
+\result{35}{3.997}{63.555}{3/3}{V}
 \bottomrule\end{tabular*}\endgroup
-\par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{35}: r2: 3.765/0.462.
-\par\noindent\impl{45}: r1: 0.693/0.083.
-\par\endgroup
 \clearpage\hypertarget{config387}{}
 \begingroup\captionof{table}{ESA clustering. $d=7$, $n=336$ points, $m=336$ queries. Dataset \texttt{ecoli}, using all training points as query centres. The nominal query radius is $0.9$ and the recorded radius is $r=0.8999999999999999$. ESA case \texttt{ecoli\_r0.9}.}\label{tab:config-387}\endgroup
 \begingroup\small\renewcommand{\arraystretch}{0.95}\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrl@{}}
@@ -21161,16 +21034,11 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{38}{2.368}{0.584}{3/3}{}
 \result{50}{164.032}{0.014}{3/3}{}
 \result{47}{3132.161}{4.762}{3/3}{}
-\midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{7}{--}{--}{1/3}{P}
-\result{9}{--}{--}{1/3}{P}
-\result{39}{--}{--}{1/3}{P}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{7}{0.515}{0.036}{3/3}{V}
+\result{9}{0.575}{0.031}{3/3}{V}
+\result{39}{12.333}{414.893}{3/3}{V}
 \bottomrule\end{tabular*}\endgroup
-\par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{7}: r1: 0.384/0.028.
-\par\noindent\impl{9}: r0: 0.362/0.026.
-\par\noindent\impl{39}: r1: 11.580/0.797.
-\par\endgroup
 \clearpage\hypertarget{config388}{}
 \begingroup\captionof{table}{ESA clustering. $d=5$, $n=5\,404$ points, $m=5\,404$ queries. Dataset \texttt{phoneme}, using all training points as query centres. The fixed query radius is $r=8.5$. ESA case \texttt{phoneme\_r8.5}.}\label{tab:config-388}\endgroup
 \begingroup\small\renewcommand{\arraystretch}{0.95}\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrl@{}}
@@ -21204,16 +21072,11 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{33}{2257.094}{1.441}{3/3}{}
 \result{50}{40302.667}{0.141}{3/3}{T}
 \result{47}{53866.583}{45.903}{3/3}{}
-\midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{28}{--}{--}{1/3}{P}
-\result{35}{--}{--}{2/3}{P}
-\result{45}{--}{--}{1/3}{P}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{35}{331.957}{63.532}{3/3}{V}
+\result{28}{1237.360}{1.355}{3/3}{V}
+\result{45}{7742.610}{1.351}{3/3}{V}
 \bottomrule\end{tabular*}\endgroup
-\par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{28}: r1: 132.454/0.571.
-\par\noindent\impl{35}: r1: 129.625/0.891, r2: 128.765/0.883.
-\par\noindent\impl{45}: r0: 7579.330/1.394.
-\par\endgroup
 \clearpage\hypertarget{config389}{}
 \begingroup\captionof{table}{ESA clustering. $d=5$, $n=5\,404$ points, $m=5\,404$ queries. Dataset \texttt{phoneme}, using all training points as query centres. The nominal query radius is $8.6$ and the recorded radius is $r=8.600000000000001$. ESA case \texttt{phoneme\_r8.6}.}\label{tab:config-389}\endgroup
 \begingroup\small\renewcommand{\arraystretch}{0.95}\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrl@{}}
@@ -21247,20 +21110,13 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{33}{2263.024}{1.460}{3/3}{}
 \result{50}{41114.584}{0.141}{3/3}{T}
 \result{47}{54135.181}{45.598}{3/3}{}
-\midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{6}{--}{--}{2/3}{P}
-\result{8}{--}{--}{1/3}{P}
-\result{9}{--}{--}{1/3}{P}
-\result{28}{--}{--}{1/3}{P}
-\result{35}{--}{--}{1/3}{P}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{35}{338.215}{62.847}{3/3}{V}
+\result{8}{379.976}{0.472}{3/3}{V}
+\result{9}{385.966}{0.482}{3/3}{V}
+\result{28}{1238.770}{1.281}{3/3}{V}
+\result{6}{6637.680}{2.555}{3/3}{V}
 \bottomrule\end{tabular*}\endgroup
-\par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{6}: r1: 66.909/1.599, r2: 65.508/1.615.
-\par\noindent\impl{8}: r1: 147.112/0.422.
-\par\noindent\impl{9}: r1: 147.484/0.437.
-\par\noindent\impl{28}: r0: 133.063/0.614.
-\par\noindent\impl{35}: r2: 128.474/0.881.
-\par\endgroup
 \clearpage\hypertarget{config390}{}
 \begingroup\captionof{table}{ESA clustering. $d=5$, $n=5\,404$ points, $m=5\,404$ queries. Dataset \texttt{phoneme}, using all training points as query centres. The nominal query radius is $8.7$ and the recorded radius is $r=8.699999999999998$. ESA case \texttt{phoneme\_r8.7}.}\label{tab:config-390}\endgroup
 \begingroup\small\renewcommand{\arraystretch}{0.95}\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrl@{}}
@@ -21294,12 +21150,9 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{33}{2260.702}{1.455}{3/3}{}
 \result{50}{40509.108}{0.148}{3/3}{T}
 \result{47}{53639.518}{45.609}{3/3}{}
-\midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{7}{--}{--}{1/3}{P}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{7}{382.582}{0.472}{3/3}{V}
 \bottomrule\end{tabular*}\endgroup
-\par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{7}: r1: 146.536/0.490.
-\par\endgroup
 \clearpage\hypertarget{config391}{}
 \begingroup\captionof{table}{ESA clustering. $d=5$, $n=5\,404$ points, $m=5\,404$ queries. Dataset \texttt{phoneme}, using all training points as query centres. The fixed query radius is $r=8.8$. ESA case \texttt{phoneme\_r8.8}.}\label{tab:config-391}\endgroup
 \begingroup\small\renewcommand{\arraystretch}{0.95}\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrl@{}}
@@ -21333,16 +21186,11 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{33}{2272.922}{1.442}{3/3}{}
 \result{50}{40381.171}{0.147}{3/3}{T}
 \result{47}{53859.810}{45.419}{3/3}{}
-\midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{6}{--}{--}{2/3}{P}
-\result{28}{--}{--}{1/3}{P}
-\result{35}{--}{--}{1/3}{P}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{35}{331.326}{62.913}{3/3}{V}
+\result{28}{1242.480}{1.129}{3/3}{V}
+\result{6}{6632.720}{2.551}{3/3}{V}
 \bottomrule\end{tabular*}\endgroup
-\par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{6}: r0: 65.823/1.644, r1: 65.631/1.642.
-\par\noindent\impl{28}: r0: 133.173/0.572.
-\par\noindent\impl{35}: r0: 127.682/1.003.
-\par\endgroup
 \clearpage\hypertarget{config392}{}
 \begingroup\captionof{table}{ESA clustering. $d=5$, $n=5\,404$ points, $m=5\,404$ queries. Dataset \texttt{phoneme}, using all training points as query centres. The nominal query radius is $8.9$ and the recorded radius is $r=8.899999999999999$. ESA case \texttt{phoneme\_r8.9}.}\label{tab:config-392}\endgroup
 \begingroup\small\renewcommand{\arraystretch}{0.95}\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrl@{}}
@@ -21376,14 +21224,10 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{33}{2255.727}{1.447}{3/3}{}
 \result{50}{40851.639}{0.148}{3/3}{T}
 \result{47}{54180.135}{46.009}{3/3}{}
-\midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{8}{--}{--}{1/3}{P}
-\result{39}{--}{--}{2/3}{P}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{8}{381.014}{0.481}{3/3}{V}
+\result{39}{415.033}{422.090}{3/3}{V}
 \bottomrule\end{tabular*}\endgroup
-\par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{8}: r0: 146.913/0.431.
-\par\noindent\impl{39}: r0: 200.189/1.962, r1: 203.157/1.929.
-\par\endgroup
 \clearpage\hypertarget{config393}{}
 \begingroup\captionof{table}{ESA clustering. $d=13$, $n=178$ points, $m=178$ queries. Dataset \texttt{wine}, using all training points as query centres. The fixed query radius is $r=2.2$. ESA case \texttt{wine\_r2.2}.}\label{tab:config-393}\endgroup
 \begingroup\small\renewcommand{\arraystretch}{0.95}\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}rrrl@{}}
@@ -21416,17 +21260,15 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{21}{18.804}{0.398}{3/3}{C}
 \result{50}{76.187}{0.013}{3/3}{}
 \result{47}{3446.919}{4.115}{3/3}{}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{9}{0.344}{0.033}{3/3}{V}
+\result{45}{0.748}{0.055}{3/3}{V}
+\result{40}{6.850}{414.864}{3/3}{V}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{9}{--}{--}{2/3}{P}
 \result{24}{--}{--}{0/3}{D}
-\result{40}{--}{--}{1/3}{P}
-\result{45}{--}{--}{1/3}{P}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{9}: r1: 0.274/0.031, r2: 0.275/0.028.
 \par\noindent\impl{24}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{40}: r0: 6.277/0.791.
-\par\noindent\impl{45}: r0: 0.783/0.061.
 \par\endgroup
 \clearpage\hypertarget{config394}{}
 \begingroup\captionof{table}{ESA clustering. $d=13$, $n=178$ points, $m=178$ queries. Dataset \texttt{wine}, using all training points as query centres. The fixed query radius is $r=2.3$. ESA case \texttt{wine\_r2.3}.}\label{tab:config-394}\endgroup
@@ -21460,19 +21302,16 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{21}{19.939}{0.396}{3/3}{C}
 \result{50}{77.162}{0.013}{3/3}{}
 \result{47}{3512.770}{4.107}{3/3}{}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{28}{0.306}{0.045}{3/3}{V}
+\result{9}{0.426}{0.039}{3/3}{V}
+\result{6}{0.901}{0.092}{3/3}{V}
+\result{39}{6.592}{414.010}{3/3}{V}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{6}{--}{--}{1/3}{P}
-\result{9}{--}{--}{2/3}{P}
 \result{24}{--}{--}{0/3}{D}
-\result{28}{--}{--}{1/3}{P}
-\result{39}{--}{--}{1/3}{P}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{6}: r1: 0.724/0.057.
-\par\noindent\impl{9}: r0: 0.303/0.031, r2: 0.286/0.031.
 \par\noindent\impl{24}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{28}: r2: 0.175/0.032.
-\par\noindent\impl{39}: r2: 6.170/0.797.
 \par\endgroup
 \clearpage\hypertarget{config395}{}
 \begingroup\captionof{table}{ESA clustering. $d=13$, $n=178$ points, $m=178$ queries. Dataset \texttt{wine}, using all training points as query centres. The nominal query radius is $2.4$ and the recorded radius is $r=2.4000000000000004$. ESA case \texttt{wine\_r2.4}.}\label{tab:config-395}\endgroup
@@ -21506,15 +21345,14 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{21}{20.714}{0.381}{3/3}{C}
 \result{50}{76.829}{0.013}{3/3}{}
 \result{47}{2902.129}{4.118}{3/3}{}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{9}{0.414}{0.039}{3/3}{V}
+\result{40}{7.020}{415.524}{3/3}{V}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{9}{--}{--}{1/3}{P}
 \result{24}{--}{--}{0/3}{D}
-\result{40}{--}{--}{1/3}{P}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{9}: r1: 0.302/0.028.
 \par\noindent\impl{24}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{40}: r0: 6.499/0.792.
 \par\endgroup
 \clearpage\hypertarget{config396}{}
 \begingroup\captionof{table}{ESA clustering. $d=13$, $n=178$ points, $m=178$ queries. Dataset \texttt{wine}, using all training points as query centres. The nominal query radius is $2.5$ and the recorded radius is $r=2.5000000000000004$. ESA case \texttt{wine\_r2.5}.}\label{tab:config-396}\endgroup
@@ -21548,21 +21386,17 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{21}{20.983}{0.386}{3/3}{C}
 \result{50}{76.450}{0.013}{3/3}{}
 \result{47}{2852.616}{4.104}{3/3}{}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{9}{0.445}{0.039}{3/3}{V}
+\result{7}{0.472}{0.036}{3/3}{V}
+\result{45}{0.924}{0.054}{3/3}{V}
+\result{39}{6.701}{418.095}{3/3}{V}
+\result{40}{6.883}{413.915}{3/3}{V}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{7}{--}{--}{2/3}{P}
-\result{9}{--}{--}{1/3}{P}
 \result{24}{--}{--}{0/3}{D}
-\result{39}{--}{--}{1/3}{P}
-\result{40}{--}{--}{1/3}{P}
-\result{45}{--}{--}{1/3}{P}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{7}: r1: 0.334/0.033, r2: 0.326/0.033.
-\par\noindent\impl{9}: r2: 0.321/0.029.
 \par\noindent\impl{24}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{39}: r1: 6.243/0.794.
-\par\noindent\impl{40}: r2: 6.343/0.798.
-\par\noindent\impl{45}: r1: 0.890/0.054.
 \par\endgroup
 \clearpage\hypertarget{config397}{}
 \begingroup\captionof{table}{ESA clustering. $d=13$, $n=178$ points, $m=178$ queries. Dataset \texttt{wine}, using all training points as query centres. The nominal query radius is $2.6$ and the recorded radius is $r=2.6000000000000005$. ESA case \texttt{wine\_r2.6}.}\label{tab:config-397}\endgroup
@@ -21596,19 +21430,16 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{21}{21.492}{0.420}{3/3}{C}
 \result{50}{76.865}{0.013}{3/3}{}
 \result{47}{2485.421}{4.110}{3/3}{}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{8}{0.444}{0.037}{3/3}{V}
+\result{7}{0.485}{0.037}{3/3}{V}
+\result{6}{1.207}{0.099}{3/3}{V}
+\result{35}{2.246}{65.496}{3/3}{V}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
-\result{6}{--}{--}{1/3}{P}
-\result{7}{--}{--}{1/3}{P}
-\result{8}{--}{--}{2/3}{P}
 \result{24}{--}{--}{0/3}{D}
-\result{35}{--}{--}{1/3}{P}
 \bottomrule\end{tabular*}\endgroup
 \par\smallskip\begingroup\footnotesize\sloppy\noindent\textbf{Available query/construction timings (ms).} Raw repetition IDs are preserved.
-\par\noindent\impl{6}: r0: 0.810/0.058.
-\par\noindent\impl{7}: r0: 0.351/0.027.
-\par\noindent\impl{8}: r0: 0.353/0.030, r2: 0.341/0.031.
 \par\noindent\impl{24}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
-\par\noindent\impl{35}: r1: 2.051/0.460.
 \par\endgroup
 \clearpage\hypertarget{config398}{}
 \pdfbookmark[1]{ESA high-dimensional data}{camp398}
@@ -22723,6 +22554,8 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{41}{109157.127}{268.523}{3/3}{R}
 \result{6}{112128.000}{4098.850}{3/3}{RT}
 \result{29}{113025.109}{1220.806}{3/3}{R}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{28}{176148.000}{962.053}{3/3}{RTV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
 \result{1}{--}{--}{0/3}{D}
 \result{4}{--}{--}{0/3}{D}
@@ -22739,7 +22572,6 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{22}{--}{--}{0/3}{FT}
 \result{25}{--}{--}{0/3}{FT}
 \result{26}{--}{--}{0/3}{T}
-\result{28}{--}{--}{0/3}{T}
 \result{31}{--}{--}{0/3}{E}
 \result{33}{--}{--}{0/3}{T}
 \result{34}{--}{--}{0/3}{FT}
@@ -22767,7 +22599,6 @@ The tables read the published indexed archives and declared current profiles. Ex
 \par\noindent\impl{22}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{25}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{26}: r0: timeout, r1: timeout, r2: timeout.
-\par\noindent\impl{28}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{31}: r0: skipped\_after\_error, r1: skipped\_after\_error, r2: skipped\_after\_error.
 \par\noindent\impl{33}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{34}: r0: timeout, r1: timeout, r2: timeout.
@@ -23302,6 +23133,8 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{9}{165340.000}{108.710}{3/3}{R}
 \result{16}{165908.338}{115.015}{3/3}{R}
 \result{8}{166240.000}{108.929}{3/3}{R}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{28}{115094.000}{97.254}{3/3}{RTV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
 \result{1}{--}{--}{0/3}{D}
 \result{4}{--}{--}{0/3}{D}
@@ -23313,7 +23146,6 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{21}{--}{--}{0/3}{D}
 \result{22}{--}{--}{0/3}{FT}
 \result{25}{--}{--}{0/3}{FT}
-\result{28}{--}{--}{0/3}{T}
 \result{31}{--}{--}{0/3}{FT}
 \result{34}{--}{--}{0/3}{FT}
 \result{36}{--}{--}{0/3}{FT}
@@ -23333,7 +23165,6 @@ The tables read the published indexed archives and declared current profiles. Ex
 \par\noindent\impl{21}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{22}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{25}: r0: timeout, r1: timeout, r2: timeout.
-\par\noindent\impl{28}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{31}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{34}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{36}: r0: timeout, r1: timeout, r2: timeout.
@@ -23362,6 +23193,8 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{9}{165427.000}{108.963}{3/3}{R}
 \result{8}{166044.000}{109.013}{3/3}{R}
 \result{6}{171132.000}{328.427}{3/3}{RT}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{28}{127250.000}{96.818}{3/3}{RTV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
 \result{1}{--}{--}{0/3}{D}
 \result{4}{--}{--}{0/3}{D}
@@ -23373,7 +23206,6 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{21}{--}{--}{0/3}{D}
 \result{22}{--}{--}{0/3}{FT}
 \result{25}{--}{--}{0/3}{FT}
-\result{28}{--}{--}{0/3}{T}
 \result{31}{--}{--}{0/3}{FT}
 \result{34}{--}{--}{0/3}{FT}
 \result{36}{--}{--}{0/3}{FT}
@@ -23393,7 +23225,6 @@ The tables read the published indexed archives and declared current profiles. Ex
 \par\noindent\impl{21}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{22}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{25}: r0: timeout, r1: timeout, r2: timeout.
-\par\noindent\impl{28}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{31}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{34}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{36}: r0: timeout, r1: timeout, r2: timeout.
@@ -23421,6 +23252,8 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{9}{165521.000}{108.973}{3/3}{R}
 \result{8}{166068.000}{109.302}{3/3}{R}
 \result{40}{173793.881}{834.241}{3/3}{RT}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{28}{139612.000}{96.608}{3/3}{RTV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
 \result{1}{--}{--}{0/3}{D}
 \result{4}{--}{--}{0/3}{D}
@@ -23433,7 +23266,6 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{21}{--}{--}{0/3}{D}
 \result{22}{--}{--}{0/3}{FT}
 \result{25}{--}{--}{0/3}{FT}
-\result{28}{--}{--}{0/3}{T}
 \result{31}{--}{--}{0/3}{FT}
 \result{34}{--}{--}{0/3}{FT}
 \result{36}{--}{--}{0/3}{FT}
@@ -23454,7 +23286,6 @@ The tables read the published indexed archives and declared current profiles. Ex
 \par\noindent\impl{21}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{22}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{25}: r0: timeout, r1: timeout, r2: timeout.
-\par\noindent\impl{28}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{31}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{34}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{36}: r0: timeout, r1: timeout, r2: timeout.
@@ -23481,6 +23312,8 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{7}{164079.000}{109.232}{3/3}{R}
 \result{9}{165500.000}{109.074}{3/3}{R}
 \result{8}{166362.000}{109.959}{3/3}{R}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{28}{150639.000}{96.956}{3/3}{RTV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
 \result{1}{--}{--}{0/3}{D}
 \result{4}{--}{--}{0/3}{D}
@@ -23493,7 +23326,6 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{21}{--}{--}{0/3}{D}
 \result{22}{--}{--}{0/3}{FT}
 \result{25}{--}{--}{0/3}{FT}
-\result{28}{--}{--}{0/3}{T}
 \result{31}{--}{--}{0/3}{FT}
 \result{34}{--}{--}{0/3}{FT}
 \result{36}{--}{--}{0/3}{FT}
@@ -23515,7 +23347,6 @@ The tables read the published indexed archives and declared current profiles. Ex
 \par\noindent\impl{21}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{22}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{25}: r0: timeout, r1: timeout, r2: timeout.
-\par\noindent\impl{28}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{31}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{34}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{36}: r0: timeout, r1: timeout, r2: timeout.
@@ -23543,6 +23374,8 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{7}{164761.000}{108.201}{3/3}{R}
 \result{9}{165643.000}{108.262}{3/3}{R}
 \result{8}{166145.000}{109.678}{3/3}{R}
+\midrule\multicolumn{5}{@{}l}{\textit{Historical reporting protocol (V)}}\\
+\result{28}{156127.000}{97.393}{3/3}{RTV}
 \midrule\multicolumn{5}{@{}l}{\textit{Partial or nonnumeric current outcomes}}\\
 \result{1}{--}{--}{0/3}{D}
 \result{4}{--}{--}{0/3}{D}
@@ -23555,7 +23388,6 @@ The tables read the published indexed archives and declared current profiles. Ex
 \result{21}{--}{--}{0/3}{D}
 \result{22}{--}{--}{1/3}{RFT}
 \result{25}{--}{--}{0/3}{FT}
-\result{28}{--}{--}{0/3}{T}
 \result{31}{--}{--}{0/3}{FT}
 \result{34}{--}{--}{0/3}{FT}
 \result{36}{--}{--}{0/3}{FT}
@@ -23577,7 +23409,6 @@ The tables read the published indexed archives and declared current profiles. Ex
 \par\noindent\impl{21}: r0: unsupported\_dimension, r1: unsupported\_dimension, r2: unsupported\_dimension.
 \par\noindent\impl{22}: r0: 178370.000/145.424, r1: timeout, r2: timeout.
 \par\noindent\impl{25}: r0: timeout, r1: timeout, r2: timeout.
-\par\noindent\impl{28}: r0: skipped\_after\_timeout, r1: skipped\_after\_timeout, r2: skipped\_after\_timeout.
 \par\noindent\impl{31}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{34}: r0: timeout, r1: timeout, r2: timeout.
 \par\noindent\impl{36}: r0: timeout, r1: timeout, r2: timeout.

@@ -34,6 +34,27 @@ def prefer_complete_history(records,historical,legacy=False):
     if sum(timed(r) for r in records)<3 and len(historical)==3 and all(timed(r) for r in historical):
         return historical,True
     return records,legacy
+
+def historical_alternatives(sources, instance):
+    """Keep complete final sets from one named source for the same catalogued input."""
+    eligible = {}
+    for source, wrappers in sources.items():
+        if not source or source == 'unspecified' or set(wrappers) != {0, 1, 2}:
+            continue
+        records = [wrappers[i]['record'] for i in range(3)]
+        if not all(timed(record) for record in records):
+            continue
+        for record in records:
+            payload = native(record)
+            if (record.get('dimension', instance['dimension']) != instance['dimension']
+                    or payload.get('queries') != instance['queries']
+                    or payload.get('n', instance['n']) != instance['n']
+                    or (record.get('input_sha256') and instance.get('input_sha256')
+                        and record['input_sha256'] != instance['input_sha256'])):
+                break
+        else:
+            eligible[source] = wrappers
+    return eligible
 def ms(value):
     if value is None:return '--'
     amount=value*1000
@@ -73,7 +94,7 @@ def collect(root,geometry,cache_dir=None):
             for bundle in read(index).get('bundles',[]):paths += [index.parent/part['path'] for part in bundle.get('parts',[bundle])]
         for path in sorted(set(p for p in paths if p.is_file())):
             with path.open('rb') as stream:sources[path.relative_to(root).as_posix()]=hashlib.file_digest(stream,'sha256').hexdigest()
-        sources['collect_code']=hashlib.sha256(marshal.dumps(collect.__code__)+marshal.dumps(counts.__code__)).hexdigest()
+        sources['report_code']=hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
         sources['excluded']=sorted(EXCLUDED_ALGORITHMS)
         fingerprint=hashlib.sha256(json.dumps(sources,sort_keys=True).encode()).hexdigest()
         cache=cache_dir/(geometry+'-'+fingerprint+'.json.gz')
@@ -88,8 +109,12 @@ def collect(root,geometry,cache_dir=None):
     for dataset,target in ((current,selected),(historical,old)):
         for row in dataset['selected']:target.setdefault(key(row),[]).append(row['record'])
     pending=defaultdict(list)
+    archived_sources=defaultdict(lambda:defaultdict(dict))
+    instance_catalog={(r['campaign'],r['case']):r for r in catalog}
     for (c,case,a,source,rep),wrapper in archive.items():
         if source==REPAIR:pending[c,case,a].append(wrapper['record'])
+        if geometry=='disk' and source!=REPAIR and timed(wrapper['record']):
+            archived_sources[c,case,a][source][rep]=wrapper
     profiles=data.current_case_profiles(root,'current_native')
     current_map={key(r):r for r in current['summaries']}
     control_counts=defaultdict(lambda:defaultdict(set))
@@ -112,9 +137,23 @@ def collect(root,geometry,cache_dir=None):
         elif summary['status']=='current_native_contract_gap':rr=old.get(identity,[]);legacy=bool(rr)
         rr,legacy=prefer_complete_history(rr,old.get(identity,[]),legacy)
         if not rr and identity not in profiles:continue
+        provenance=None
+        if geometry=='disk' and sum(map(timed,rr))<3:
+            alternatives=historical_alternatives(archived_sources.get(identity,{}),instance_catalog[c,case])
+            if alternatives:
+                # The declared historical selection was exhausted above. Choose a stable
+                # source name here without using the magnitude of any measured time.
+                source=min(alternatives)
+                wrappers=alternatives[source]
+                rr=[wrappers[i]['record'] for i in range(3)]
+                legacy=True
+                provenance=dict(campaign=c,case=case,algorithm=a,source=source,
+                                eligible_sources=sorted(alternatives),
+                                records=[dict(wrappers[i]['source'],repetition=i,
+                                              recorded_input_sha256=rr[i].get('input_sha256')) for i in range(3)])
         family=SQUARE_ALIASES.get(a,a) if geometry=='square' else summary['family']
         unsupported=not summary.get('native_dimension_supported',True) or profiles.get(identity,{}).get('unsupported_dimension',False)
-        value=dict(algorithm=a,records=rr,legacy=legacy,unsupported=unsupported,reference=controls.get((c,case)))
+        value=dict(algorithm=a,records=rr,legacy=legacy,unsupported=unsupported,reference=controls.get((c,case)),historical_alternative=provenance)
         previous=choices[c,case].get(family)
         if previous is not None:
             if previous['unsupported'] and not unsupported:choices[c,case][family]=value
@@ -240,7 +279,7 @@ The Runs column counts final repetitions with numeric query timings. Its denomin
 \textbf{Protocol versions.} V marks historical-protocol values. They describe the earlier benchmark and appear in a separate group; they are not current-native head-to-head results. When the current version lacks three numeric query timings and a complete historical result is available, we show that historical result. Partial results are shown only when no complete historical result is available. Every input-instance median uses a single selected source version. Screening and repeated captures are not extra final repetitions.
 
 \medskip
-The tables read the published indexed archives and declared current profiles. Exact source, input, program and native-output fingerprints remain in those archives. The active repair snapshot is:
+The tables read the published indexed archives and declared current profiles. The manifest identifies additional historical sources by campaign, case, implementation and repetition. Some older runs lack an input hash. The latest timestamped capture is:
 \par\noindent\texttt{'''+tex(snapshot)+r'''}.
 \par
 \bigskip
@@ -272,12 +311,13 @@ The tables read the published indexed archives and declared current profiles. Ex
     if modular:
         loader=r'\IfFileExists{results-tables/static/001-normal-normal-k1.tex}{\def\resultdir{results-tables/}}{\def\resultdir{}}\newcommand{\loadresult}[1]{\input{\resultdir#1}}'+'\n'
         (modular/'main.tex').write_text(preamble+loader+intro+listing+''.join(r'\loadresult{'+t['file']+'}\n' for t in schema['templates'])+r'\end{document}'+'\n')
-    manifest=dict(geometry=geometry,snapshot=snapshot,captured_utc=stamp,parameter_configurations=len(summary),input_instances=len(catalog),
+    alternatives=[v['historical_alternative'] for rows in choices.values() for v in rows.values() if v.get('historical_alternative')]
+    manifest=dict(geometry=geometry,snapshot=snapshot,captured_utc=stamp,parameter_configurations=len(summary),input_instances=len(catalog),historical_alternatives=sorted(alternatives,key=key),
                   tables=summary,tex_sha256=hashlib.sha256(source.encode()).hexdigest(),
                   current_profiles_sha256=hashlib.sha256((root/'config/current-result-profiles.json').read_bytes()).hexdigest() if (root/'config/current-result-profiles.json').exists() else None,
                   generator_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
     (root/'docs/results-report-manifest.json').write_text(json.dumps(manifest,indent=2)+'\n')
-    print(json.dumps({k:v for k,v in manifest.items() if k!='tables'}),flush=True)
+    print(json.dumps({k:v for k,v in manifest.items() if k not in ('tables','historical_alternatives')}),flush=True)
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--output',type=Path,default=ROOT/'results.tex');p.add_argument('--modular',type=Path)
