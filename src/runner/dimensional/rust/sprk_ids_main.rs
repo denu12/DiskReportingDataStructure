@@ -1,4 +1,5 @@
 #![allow(dead_code)]
+#[path="../../startup_audit.rs"] mod startup;
 #[path="../../../third_party/esa2026/src/dvec.rs"] pub mod dvec;
 #[path="../../../third_party/esa2026/src/query.rs"] pub mod query;
 pub use query::Query;

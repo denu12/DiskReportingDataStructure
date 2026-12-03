@@ -26,7 +26,7 @@ def prepare(source, destination, workspace):
         return '#[path=' + json.dumps(str(path)) + ']'
     text = re.sub(r'#\[path="([^"]+)"\]', relocate, text)
     text += ('fn main(){let args:Vec<_>=std::env::args().collect();'
-             'let mut f=std::fs::File::open(&args[1]).unwrap();let d=u32_read(&mut f);'
+             'startup::bind(&args[1],&args[2]);let mut f=std::fs::File::open(&args[1]).unwrap();let d=startup::dimension(&mut f);'
              'let bench=args.iter().any(|a|a=="--bench");match d{' +
              ''.join(f'{d}=>run::<{d}>(&mut f,&args[2],bench),' for d in DIMENSIONS) +
              '_=>panic!("Unsupported native driver dimension")}}\n')

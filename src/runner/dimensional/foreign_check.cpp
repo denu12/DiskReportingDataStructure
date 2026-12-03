@@ -1,3 +1,4 @@
+#include "../startup_audit.hpp"
 // Dimensional interfaces. Reporting adaptations are documented in docs/REPORTING-ADAPTATIONS.md.
 #include <algorithm>
 #include <array>
@@ -21,7 +22,7 @@ using Point=std::vector<std::uint32_t>;
 template<class T> T read(std::istream& f){T x{};if(!f.read((char*)&x,sizeof x))throw std::runtime_error("Truncated input");return x;}
 struct Data {
  unsigned d; std::vector<Point> points,centers;std::vector<Wide> radii;
- explicit Data(const char* path){std::ifstream f(path,std::ios::binary);d=read<unsigned>(f);
+ explicit Data(const char* path){if(drr_audit::enabled()){d=drr_audit::dimension;points.push_back(drr_audit::first_point);return;}std::ifstream f(path,std::ios::binary);d=read<unsigned>(f);
  auto n=read<std::uint64_t>(f),q=read<std::uint64_t>(f);
  for(std::size_t i=0;i<n+q;++i){Point p(d);for(auto& x:p)x=read<std::uint32_t>(f);
  if(i<n)points.push_back(p);else{centers.push_back(p);Wide r=read<std::uint64_t>(f);r|=Wide(read<std::uint64_t>(f))<<64;radii.push_back(r);}}
@@ -255,18 +256,21 @@ int main(int argc,char** argv){try{
  const bool bench=argc==4;
  const std::string algorithm=argv[2];
 
- Data data(argv[1]);auto start=std::chrono::steady_clock::now();
+ drr_audit::bind(argv[1],algorithm);
+ Data data(argv[1]);auto start=drr_audit::now<std::chrono::steady_clock>();
  Query query=create(data,algorithm);
- double build_seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
- double query_seconds=0;std::size_t answers=0;const auto batch_start=std::chrono::steady_clock::now();
+ if(drr_audit::enabled()){asm volatile("" :: "r"(&query) : "memory");}
+ drr_audit::checkpoint("disk::foreign_selected_create(first_real_point)");
+ double build_seconds=std::chrono::duration<double>(drr_audit::now<std::chrono::steady_clock>()-start).count();
+ double query_seconds=0;std::size_t answers=0;const auto batch_start=drr_audit::now<std::chrono::steady_clock>();
  for(std::size_t q=0;q<data.centers.size();++q){
-  if(!bench)start=std::chrono::steady_clock::now();
+  if(!bench)start=drr_audit::now<std::chrono::steady_clock>();
   query.report(q);
-  if(!bench)query_seconds+=std::chrono::duration<double>(std::chrono::steady_clock::now()-start).count();
+  if(!bench)query_seconds+=std::chrono::duration<double>(drr_audit::now<std::chrono::steady_clock>()-start).count();
   answers+=query.size();
   if(!bench && !query.correct(q)){std::cout<<"{\"status\":\"incorrect\",\"query\":"<<q<<"}\n";return 2;}
  }
- if(bench)query_seconds=std::chrono::duration<double>(std::chrono::steady_clock::now()-batch_start).count();
+ if(bench)query_seconds=std::chrono::duration<double>(drr_audit::now<std::chrono::steady_clock>()-batch_start).count();
  std::cout<<"{\"status\":\"success\",\"dimension\":"<<data.d<<",\"queries\":"<<data.centers.size()
           <<",\"answers\":"<<answers<<",\"build_seconds\":"<<build_seconds<<",\"query_seconds\":"<<query_seconds
           <<",\"output_contract\":\""<<output_contract<<"\",\"output_representation\":\""<<output_representation<<"\",\"membership_contract\":\""<<membership_contract<<"\"}\n";

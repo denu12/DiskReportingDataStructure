@@ -8,7 +8,7 @@ The original source is included unchanged as the Git submodule `src/third_party/
 
 Upstream provides PostgreSQL PL/pgSQL functions, including `GetNextJumpIn`, `GetNextJumpOut`, `RefineZOrderRange`, and `LoosenZOrderRange`, plus pgTAP tests and installation scripts. `RefineZOrderRange` returns Z-order interval endpoints, rather than materialized distance-query answers. It limits the combined coordinate encoding to 63 bits. The `postgres_zrange` integration preserves the original functions and retains full input coordinates alongside coarser index cells. See [PostgreSQL integration](POSTGRESQL.md) for key precision, exact filtering and timing.
 
-Status: original source acquired; no benchmark runner, correctness validation, or timings yet. This is not an additional measured competitor. The pinned upstream revision contains no explicit license file; this project's license does not apply to it.
+Status: integrated and measured as `postgres_zrange`. The [adapter and setup guide](POSTGRESQL.md) and [recorded validation](../config/postgresql-validation.json) describe its runner and correctness checks; retained measurements include failures and timeouts as well as successful runs. The pinned upstream revision contains no explicit license file; this project's license does not apply to it.
 
 External source retains its original copyright and license notices. The project license does not replace them. Bazel revisions and hashes are in `src/MODULE.bazel`; Rust versions are in `src/third_party/esa2026/Cargo.lock`; Python versions are in its `python-requirements.txt`.
 

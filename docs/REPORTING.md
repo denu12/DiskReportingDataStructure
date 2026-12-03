@@ -34,8 +34,10 @@ The f32 margin covers coordinate quantization and distance arithmetic. Higher-di
 SPRK (original) is eligible to set the query normalization baseline, despite its
 separately disclosed ID-reporting contract. For a graph, choose one reference by
 geometric-mean query time across all plotted x-coordinates and divide every
-algorithm by that reference at each coordinate. Show only the best-average Boost
-variant in graphs. Tables normalize each row to its fastest displayed result.
+algorithm by that reference at each coordinate. The manuscript's named figure
+generator fixes Boost linear as its representative, as declared in the main
+competitor table; all Boost variants remain in the full ranking population and
+the exported data. Tables normalize each row to its fastest displayed result.
 Use common successful cases and disclose missing coverage. Scan controls never
 set the construction baseline and have no construction ratio.
 

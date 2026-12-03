@@ -48,6 +48,7 @@ def main():
                 if args.offline:cmd.append('--offline')
             else:
                 cpp,hpp=cpp_sources(original,header,backend,d)
+                cpp=cpp.replace('#include \"../startup_audit.hpp\"','#include \"'+str(ROOT/'src/runner/startup_audit.hpp')+'\"')
                 (unit/'foreign_check.cpp').write_text(cpp);(unit/'additional_indexes.h').write_text(hpp)
                 cmd=cpp_command(args,unit,backend,binary)
             env=dict(os.environ,RUSTFLAGS=os.environ.get('RUSTFLAGS','-C target-cpu=native'))

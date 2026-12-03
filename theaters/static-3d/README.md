@@ -8,10 +8,15 @@ This theater lifts the synthetic 2D scaling and fixed-size designs to three-dime
 | [radius_scaling](../../campaigns/radius_scaling_3d/README.md) | 35 | Four million uniform points; seven fixed radii; five seeds; 1,000 queries per instance. |
 | [Static3D](../../campaigns/Static3D/README.md) | 100 | Four million points; all 20 distribution/centre/output combinations; five seeds. |
 
-Each instance has 1,000 queries. The current roster contains Morton, Morton
-(simd), Morton (plus), SPRK (original), SPRK (adapted), and three Boost variants.
-Morton uses readable compiler-vectorized scans. SIMD and Plus use the validated
-AVX-512 upgrades. See [implementation and timing evidence](../../docs/MORTON-3D-UPGRADE.md).
+Each instance has 1,000 queries. The static 3D definition roster has 41 entries,
+including its scan control and explicitly unsupported entries, with the current
+Morton/Plus, SPRK variants and external competitors. See the actual
+`tools/workloads.py` roster and the generation manifests; it is not restricted
+to the selected libraries shown in paper figures. The removed MortonSIMD family
+is not a current entry. Morton uses readable compiler-vectorized scans; disk
+Plus uses its fixed AVX-512 kernel. See
+[implementation and timing evidence](../../docs/MORTON-3D-UPGRADE.md) and the
+[complete reproduction guide](../../docs/REPRODUCING.md).
 Input scaling and fixed-size suites calibrate output sizes; radius scaling uses
 fixed radii. Nonuniform inputs have uniform and distribution-matched queries.
 Completed older runs retain their original source versions and names.

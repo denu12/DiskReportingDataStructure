@@ -24,24 +24,32 @@ from benchmark_layout import select,resolve_input,run_directory,save_native
 def geometry():return json.loads((ROOT/'config/benchmark.json').read_text())['geometry']
 
 
-def algorithms(dimension):
+def algorithms(dimension,campaign=None):
     if geometry()=='square':
         from run_theater import BACKENDS
         return [a for a,(_,dims) in BACKENDS.items() if dimension in dims]
-    from workloads import STATIC,STATIC_3D,DIMENSIONAL
-    sys.path.insert(0,str(ROOT/'tools/esa'))
-    from importlib.util import spec_from_file_location,module_from_spec
-    spec=spec_from_file_location('esa_support',ROOT/'tools/esa/run.py');m=module_from_spec(spec);spec.loader.exec_module(m)
-    return [a for a in (STATIC if dimension==2 else STATIC_3D if dimension==3 else DIMENSIONAL)
-            if m.supported(a,{'dimension':dimension},dimension==2)]
+    # Campaign previews and plans need no numerical packages or executable probing.
+    if campaign and campaign!='standalone':
+        definition=json.loads((ROOT/'campaigns'/campaign/'generation.json').read_text())
+        names=[a['name'] if isinstance(a,dict) else a for a in definition['algorithms']]
+    else:
+        from workloads import STATIC,STATIC_3D,DIMENSIONAL
+        names=STATIC if dimension==2 else STATIC_3D if dimension==3 else DIMENSIONAL
+    import ast
+    tree=ast.parse((ROOT/'tools/esa/run.py').read_text())
+    constants={'COMPILED_DIMS','SPRK_DIMS','DYNAMIC_DIMENSION'}
+    nodes=[n for n in tree.body if isinstance(n,ast.FunctionDef) and n.name=='supported' or isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id in constants for t in n.targets)]
+    namespace={}
+    exec(compile(ast.Module(nodes,type_ignores=[]),'declared-capability-policy','exec'),namespace)
+    return [a for a in names if namespace['supported'](a,{'dimension':dimension},dimension==2)]
 
 
-def command(algorithm,dimension,case,temporary,build,bench=True):
+def command(algorithm,dimension,case,temporary,build,bench=True,startup=False):
     if geometry()=='square':
         from run_theater import executable
         return [str(executable(build,algorithm)),str(case),algorithm]+(['--bench'] if bench else [])
     from benchmark_backend import resolve
-    return resolve(ROOT,algorithm,dimension,case,temporary,bench)
+    return resolve(ROOT,algorithm,dimension,case,temporary,bench,startup=startup)
 
 
 def make_fixture(path,dimension,count=8):
@@ -110,8 +118,8 @@ def main():
         rows=[dict(campaign='standalone',case='standalone',dimension=args.dimension,path='campaigns/standalone/input-instances/standalone')]
     evidence=[];failed=False
     for instance in rows:
-        d=instance['dimension'];names=args.algorithms or algorithms(d)
-        unknown=set(names)-set(algorithms(d))
+        d=instance['dimension'];names=args.algorithms or algorithms(d,instance['campaign'])
+        unknown=set(names)-set(algorithms(d,instance['campaign']))
         if unknown:p.error('Unsupported algorithm/dimension selection: '+', '.join(sorted(unknown)))
         with tempfile.TemporaryDirectory(prefix='reporting-run-') as directory:
             temporary=Path(directory)

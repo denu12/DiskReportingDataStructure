@@ -2,6 +2,45 @@
 
 Research code and experiments for **Practical Distance Reporting by Sorting Along a Space-Filling Curve**.
 
+## Reproduce the paper
+
+Start with the [complete reproduction guide](docs/REPRODUCING.md). Use sibling
+`disk/` and `square/` checkouts, run from the disk root on provisioned Linux/WSL,
+and activate the pinned Python/Rust environment described there.
+
+```sh
+audit_dir="$PWD/reproduction-$(date -u +%Y%m%dT%H%M%SZ)"
+mkdir -p "$audit_dir"
+# Offline analysis of archived observations; no benchmarks or native build.
+python3 -m pip install -r config/requirements-analysis.txt
+python3 tools/paper_results.py --output "$audit_dir/paper" --companion ../square
+
+# Real native builds and a separate real-input startup audit.
+python3 reproduce.py build --square ../square --report-dir "$audit_dir/build"
+python3 reproduce.py startup --square ../square --data-root "$PWD/data" --square-data-root "$PWD/../square/data" --report-dir "$audit_dir/startup" --cpu 1
+```
+
+Prepare inputs first using [input acquisition and identities](docs/INPUT-REPRODUCTION.md).
+The frozen GeographyLarge source is currently unavailable at its recorded URL;
+do not replace it silently or claim all original inputs are available. Startup
+means partial first-record entry into reviewed selected implementations, not full
+construction/query correctness or timing. Independent receipt reconciliation is
+required; controller candidates do not authorize their own operation registry.
+
+The complete definition target is 51,231 disk+square pairs / 153,693 startup
+slots, including controls and compiler auxiliaries. Paper comparison exclusions
+give 50,067 pairs / 150,201 slots. Missing/failed keys stay visible.
+Archived figures, native builds, startup and production runs are separate evidence.
+The deliberately long foreground production command is:
+
+```sh
+python3 reproduce.py run --square ../square --run "paper-$(date -u +%Y%m%dT%H%M%SZ)" --cpu 1 --execute
+```
+
+This command requires prepared production inputs and native user systemd; it was
+not run as a smoke test. See the guide for input-root limitations, exact scopes,
+prerequisites and interpretation of incomplete reports.
+
 Distance reporting asks which stored points lie within a given distance of a query location. In two dimensions, this means listing every point inside a disk. This project studies a simple index: sort integer points in Morton (Z-)order, locate short contiguous ranges of candidates, and scan those ranges while checking the actual distance. We compare construction and query costs with established spatial indexes. A separate dynamic theater studies updates in external indexes; there is no dynamic Morton implementation.
 
 For closed, axis-aligned squares in 2D and cubes in 3D, see the companion
@@ -14,11 +53,11 @@ are recorded in [publication status](docs/PUBLICATION.md).
 
 ## Start here
 
-- **Sugiura–Ishikawa original implementation:** [upstream PostgreSQL code](src/third_party/psql-refine-z-range/README.md), included unchanged as a pinned Git submodule. Initialise it with `git submodule update --init src/third_party/psql-refine-z-range`. The `postgres_zrange` adapter runs their unchanged SQL with a PostgreSQL B-tree and exact distance filtering. See [PostgreSQL setup and timing](docs/POSTGRESQL.md). See [third-party credits](docs/THIRD_PARTY.md#sugiuraishikawa-z-ordered-range-refinement).
+- **Sugiura–Ishikawa original implementation:** [upstream PostgreSQL code](src/third_party/psql-refine-z-range/), included unchanged as a pinned Git submodule. Initialise it with `git submodule update --init src/third_party/psql-refine-z-range`. The `postgres_zrange` adapter runs their unchanged SQL with a PostgreSQL B-tree and exact distance filtering. See [PostgreSQL setup and timing](docs/POSTGRESQL.md). See [third-party credits](docs/THIRD_PARTY.md#sugiuraishikawa-z-ordered-range-refinement).
 
 - **Our code:** Morton variants and tests in [2d](src/morton/2d/README.md), [3d](src/morton/3d/README.md), [d_dim](src/morton/d_dim/README.md), and [dynamic](src/morton/dynamic/README.md).
 - **Use an index directly:** [standalone 2D example](docs/MORTON.md) and [Morton directory guide](src/morton/README.md).
-- **Run experiments:** [`run_theater.py`](run_theater.py) is the single top-level entry point. [Build and preparation instructions](docs/RUNNING.md) explain how to supply its inputs.
+- **Run or verify experiments:** [`reproduce.py`](reproduce.py) is the combined disk/companion front door. [`run_theater.py`](run_theater.py) remains the disk production theater controller; [`run_benchmark.py`](run_benchmark.py) is the lower-level hierarchy interface. [Reproduction](docs/REPRODUCING.md) separates their modes and [build/preparation details](docs/RUNNING.md) describe their inputs.
 - **Understand the comparison:** [reporting contract and adaptations](docs/REPORTING.md), [experimental protocol](docs/EXPERIMENTS.md), and [third-party credits](docs/THIRD_PARTY.md).
 
 ## Recorded measurements
@@ -46,7 +85,7 @@ handling. The [repository audit](docs/REPOSITORY-AUDIT-2026-11-22.md) records th
 
 ## Checked-in algorithm rosters
 
-The checked-in 2D roster has 49 entries and the 3D roster has 40, including controls and
+The checked-in 2D roster has 49 entries and the static 3D roster has 41, including controls and
 entries with explicit unsupported outcomes. All implementations are listed below; native-output policy is described in
 [the original-API campaign](docs/ORIGINAL-CAMPAIGN.md).
 The October additions, their output types and validation limitations are listed
@@ -220,9 +259,9 @@ The [Arch Docker image](Dockerfile) builds the 2D programs. Native user systemd 
 
 Non-SPRK competitors now materialize their native output: points or indices, whichever their API returns. No conversion from indices to coordinates is required inside query timing. Membership checks and native output writes remain timed; correctness-only conversion is outside timing. SPRK configurations are unchanged. Build, query and update times are separate; memory caps are enforced but peak memory is not measured, so these results support no space claim; input loading and correctness verification are outside those algorithm timings.
 
-## Original-API campaign (15 October 2026)
+## Historical original-API campaign (15 October 2026)
 
-The full competitor roster is restored: 30 entries in 2D and 24 in 3D, including
+That historical competitor roster had 30 entries in 2D and 24 in 3D, including
 scan controls. Morton uses the retained implementations; SPRK stays as configured.
 Other competitors use original search implementations and native outputs. Necessary
 file-format and box-to-disk query plumbing is still part of this benchmark harness.
@@ -290,8 +329,8 @@ The [project license](LICENSE) applies to project code. Third-party code retains
 
 Publication labels and modification categories are specified in the [adapter catalog](docs/ADAPTERS.md). Use **STANN (adapted)** and **Chan (adapted)** consistently across dimensions; machine IDs remain unchanged.
 
-The latest [measurement snapshot, captured on 22 November 2026](measurements/2026-11-22/README.md),
-preserves completed campaigns and the recorded progress of ongoing queues.
+The [22 November 2026 snapshot](measurements/2026-11-22/README.md)
+preserves historical completed campaigns and the then-recorded progress of queues.
 Historical, incorrect and timed-out outcomes remain labelled in the raw records.
 
 To check complete returned point multisets across a frozen queue, use the separate [output-verification script](verify_outputs.py). It compares every original query with exact integer geometry, including duplicates and the cheating diagnostic; see [usage and coverage](docs/OUTPUT-VERIFICATION.md).
@@ -317,4 +356,7 @@ results on 29 November 2026. Morton and MortonPlus remain available.
 
 Use the clean-history `anonymous-review` branch when preparing a blind review link. See [review snapshot and audit scope](docs/ANONYMOUS-REVIEW.md).
 
-Latest recorded results: [30 November 2026](measurements/2026-11-30/README.md).
+Latest recorded results: [3 December 2026 full 3D MBR rerun](measurements/2026-12-03-mbr-3d/README.md),
+alongside the [other 3 December 3D replacements](measurements/2026-12-03/README.md).
+An anonymous snapshot can lag this main revision; keep its download/revision receipt
+and do not silently combine different publication states.

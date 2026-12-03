@@ -6,13 +6,21 @@ import sys
 import time
 import numpy as np
 
-with open(sys.argv[1], 'rb') as f:
-    d,n,q=struct.unpack('<IQQ',f.read(20))
-    p=np.frombuffer(f.read(n*d*4),dtype='<u4').reshape(n,d).copy()
-    queries=[]
-    for _ in range(q):
-        c=np.frombuffer(f.read(d*4),dtype='<u4').copy()
-        lo,hi=struct.unpack('<QQ',f.read(16));queries.append((c,lo+(hi<<64)))
+from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+import startup_audit as native_audit
+probe=native_audit.Probe(sys.argv[1],sys.argv[2]) if native_audit.enabled() else None
+if probe:
+    d,n,q=probe.dimension,1,0
+    p=np.array([probe.point],dtype='<u4');queries=[]
+else:
+    with open(sys.argv[1], 'rb') as f:
+        d,n,q=struct.unpack('<IQQ',f.read(20))
+        p=np.frombuffer(f.read(n*d*4),dtype='<u4').reshape(n,d).copy()
+        queries=[]
+        for _ in range(q):
+            c=np.frombuffer(f.read(d*4),dtype='<u4').copy()
+            lo,hi=struct.unpack('<QQ',f.read(16));queries.append((c,lo+(hi<<64)))
 kind=sys.argv[2]
 bench='--bench' in sys.argv[3:]
 # Import/runtime setup is excluded consistently with the native bridge.
@@ -20,7 +28,7 @@ if kind=='esa_snn':
     import snnpy
 elif kind!='brute_force':
     from sklearn.neighbors import KDTree,BallTree
-build_start=time.perf_counter()
+build_start=None if probe else time.perf_counter()
 coords=p.astype(np.float64)/2**32
 tree=None
 if n:
@@ -30,6 +38,13 @@ if n:
     elif kind!='brute_force':
         from sklearn.neighbors import KDTree,BallTree
         tree=(KDTree if kind=='esa_sklearn_kd' else BallTree)(coords)
+if probe:
+    probe.selected_native_type=dict(module=type(tree).__module__,qualname=type(tree).__qualname__,constructor=('snnpy.build_snn_model' if kind=='esa_snn' else kind))
+    if kind=='brute_force':
+        center,r2=probe.first_query()
+        hit=sum((int(x)-int(y))**2 for x,y in zip(p[0],center))<=r2
+        probe.complete('python::brute_force_exact_distance(first_real_point,first_real_query)')
+    probe.complete('python::selected_native_constructor(first_real_point)')
 build_seconds=time.perf_counter()-build_start
 answers=0;query_seconds=0.0
 batch_start=time.perf_counter()

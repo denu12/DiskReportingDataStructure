@@ -1,3 +1,4 @@
+#include "../startup_audit.hpp"
 #include "manual_adapters.hpp"
 #include <fstream>
 #include <iostream>
@@ -15,6 +16,7 @@ template<std::size_t D, template<std::size_t> class Algorithm> int run(std::istr
   using I = Algorithm<D>;
   using P = typename I::Point;
   using W = unsigned __int128;
+  if(drr_audit::enabled()){if(D!=drr_audit::dimension)throw std::runtime_error("Startup dimension mismatch");P p;std::copy(drr_audit::first_point.begin(),drr_audit::first_point.end(),p.begin());std::vector<P> prefix{p};I index(prefix);asm volatile("" :: "r"(&index) : "memory");drr_audit::checkpoint("disk::selected_dimensional_native_constructor(first_real_point)");}
   auto n = read<std::uint64_t>(in), q = read<std::uint64_t>(in);
   std::vector<P> points(n);
   for (auto& p : points) for (auto& x : p) x = read<std::uint32_t>(in);
@@ -67,6 +69,7 @@ int main(int argc, char** argv) {
     if (argc < 2 || argc > 4) throw std::runtime_error("Usage: ddim_check CASE.bin [ALGORITHM] [--bench]");
     benchmark_mode=argc==4 && std::string(argv[3])=="--bench";
     const std::string algorithm = argc >= 3 ? argv[2] : "chan_sss_ddim_MANUALLY_ADAPTED";
+    drr_audit::bind(argv[1],algorithm);
     std::ifstream in(argv[1], std::ios::binary);
     auto d = read<std::uint32_t>(in);
     switch (d) {

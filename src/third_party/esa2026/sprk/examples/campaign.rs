@@ -1,3 +1,4 @@
+#[path="../../../../runner/startup_audit.rs"] mod startup;
 use std::{fs::File,io::{Read,Seek,SeekFrom,BufReader},hint::black_box,time::Instant};
 // use sprk::integer_reporting::IntegerPointSprk; and ALGORITHM are replaced when the two independent runners are generated.
 use sprk::integer_reporting::IntegerPointSprk;
@@ -15,6 +16,7 @@ fn run()->Result<(),Box<dyn std::error::Error>>{
  let args:Vec<_>=std::env::args().collect();
  let (path,bench,dest)=if args.len()==5&&args[1]==ALGORITHM {if !["bench","verify"].contains(&args[3].as_str()){return Err("Bad mode".into())}(&args[2],args[3]=="bench",Some(&args[4]))}
  else if (args.len()==3||args.len()==4)&&args[2]==ALGORITHM{if args.len()==4&&args[3]!="--bench"{return Err("Bad mode".into())}(&args[1],args.len()==4,None)}else{return Err("Bad arguments".into())};
+ startup::bind(path,ALGORITHM);if startup::enabled(){let p=vec![startup::point::<2>()];let tree=IntegerPointSprk::new(&p);black_box(&tree);startup::complete("rust::IntegerPointSprk_new(first_real_point)");}
  let mut f=BufReader::new(File::open(path)?);let magic=read::<8>(&mut f)?;if &magic!=b"ESA2D01\0"{f.seek(SeekFrom::Start(0))?;if u32r(&mut f)?!=2{return Err("Unsupported dimension".into())}}
  let n=u64r(&mut f)?;let q=u64r(&mut f)?;if n>1000000000||q>1000000000{return Err("Bad counts".into())}
  let p:Vec<_>=(0..n).map(|_|point(&mut f)).collect::<Result<_,_>>()?;

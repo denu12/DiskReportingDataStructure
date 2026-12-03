@@ -1,10 +1,14 @@
 """Build the dimensional correctness adapters on Arch; do not run cases."""
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import argparse
 import json
 import os
 from pathlib import Path
 import subprocess
 
+parser=argparse.ArgumentParser(description=__doc__)
+parser.add_argument('--core-only',action='store_true',help='Compile core dimensional units only; orchestration schedules dependent units independently')
+args=parser.parse_args()
 root=Path(__file__).resolve().parents[1]
 out=root/'build/dimensional';out.mkdir(parents=True,exist_ok=True)
 external=root/'src/bazel-src/external'
@@ -36,7 +40,8 @@ with ThreadPoolExecutor(max_workers=2) as pool:
         (out/'build-status.json').write_text(json.dumps(report,indent=2))
         print(name,result['returncode'],flush=True)
 if any(v['returncode'] for v in report.values()):raise SystemExit(1)
-subprocess.run([os.environ.get('PYTHON','python3'),str(root/'tools/build_indexicon.py')],check=True)
-subprocess.run([os.environ.get('PYTHON','python3'),str(root/'tools/build_sprk_ddim.py')],check=True)
-subprocess.run([os.environ.get('PYTHON','python3'),str(root/'tools/build_native_rust.py')],check=True)
-subprocess.run([os.environ.get('PYTHON','python3'),str(root/'tools/build_runner_extensions.py')],check=True)
+if not args.core_only:
+    subprocess.run([os.environ.get('PYTHON','python3'),str(root/'tools/build_indexicon.py')],check=True)
+    subprocess.run([os.environ.get('PYTHON','python3'),str(root/'tools/build_sprk_ddim.py')],check=True)
+    subprocess.run([os.environ.get('PYTHON','python3'),str(root/'tools/build_native_rust.py')],check=True)
+    subprocess.run([os.environ.get('PYTHON','python3'),str(root/'tools/build_runner_extensions.py')],check=True)

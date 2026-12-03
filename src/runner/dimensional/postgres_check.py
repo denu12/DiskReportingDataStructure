@@ -139,6 +139,24 @@ def read_case(filename):
     return d, points, queries
 
 
+def startup(filename):
+    sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
+    import startup_audit as native_audit
+    probe=native_audit.Probe(filename,'postgres_zrange')
+    d=probe.dimension
+    if not 2<=d<=63:raise ValueError('Original SQL dimension is unsupported')
+    bits=min(31,63//d);shift=32-bits
+    # Same native SQL, cell mapping and generated key as production; one real row.
+    # SystemExit is deliberately inside database() so its finally stops the server.
+    with database() as db:
+        encoded=','.join(f'(coords[{a}] >> {shift})::int4' for a in range(1,d+1))
+        db.execute(f'CREATE TEMP TABLE points (id bigint, coords bigint[], z bigint GENERATED ALWAYS AS (GenZOrderCode(ARRAY[{encoded}], {bits})) STORED)')
+        db.copy_points([probe.point])
+        db.execute('CREATE INDEX points_z ON points (z)')
+        import hashlib
+        probe.selected_native_type=dict(implementation='PostgreSQL original GenZOrderCode SQL + indexed real row',server_version=db.execute('SHOW server_version')[0][0],bits_per_coordinate=bits,sql_sources=[dict(path=str(p.resolve()),sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in sorted(SOURCE.glob('*.sql'))],runtime_artifacts=[dict(path=str(p.resolve()),sha256=hashlib.sha256(p.read_bytes()).hexdigest()) for p in dependency_files() if p.is_file()])
+        probe.complete('postgresql::GenZOrderCode_insert_and_index(first_real_point)')
+
 def run(filename, bench):
     d, points, queries = read_case(filename)
     if points is None:
@@ -190,6 +208,7 @@ def run(filename, bench):
 
 
 if __name__ == '__main__':
+    if 'DRR_STARTUP_CONTEXT' in os.environ:startup(sys.argv[1])
     result = run(sys.argv[1], '--bench' in sys.argv[3:])
     print(json.dumps(result))
     raise SystemExit(2 if result['status']=='incorrect' else 0)

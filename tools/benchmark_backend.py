@@ -22,7 +22,7 @@ def prepare_format(source,required,destination):
     return Path(destination)
 
 
-def resolve(root,algorithm,dimension,case,temporary,bench=True):
+def resolve(root,algorithm,dimension,case,temporary,bench=True,startup=False):
     root=Path(root);temporary=Path(temporary)
     from runner_dimensions import RUST,extension_dimensions,extension_backend
     from original_runner import PYTHON,FOREIGN
@@ -74,6 +74,7 @@ def resolve(root,algorithm,dimension,case,temporary,bench=True):
     elif dimension==2:
         prefix=[str(root/'bin/esa2d/esa_runner')];required='esa2d';legacy=True
     else:raise ValueError('No backend for '+algorithm+' at dimension '+str(dimension))
-    native=prepare_format(case,required,temporary/'native-input.bin')
+    # Real-input startup hooks read the original ABI directly and never copy full inputs.
+    native=Path(case) if startup else prepare_format(case,required,temporary/'native-input.bin')
     if legacy:return prefix+[algorithm,str(native),'bench' if bench else 'verify',str(temporary/'result.json')]
     return prefix+[str(native),algorithm]+(['--bench'] if bench else [])

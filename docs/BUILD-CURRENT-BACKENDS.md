@@ -1,5 +1,11 @@
 # Build the current campaign backends
 
+The combined command is `python3 reproduce.py build --square ../square
+--report-dir /ABS/NEW_BUILD_REPORT` from the disk root after provisioning the
+environment. See [REPRODUCING.md](REPRODUCING.md) for all modes and limitations.
+This page retains individual build-profile commands for diagnosis; successful
+builds are not query correctness or complete startup receipts.
+
 The central runner uses the same source profiles as the retained measurements
 and the queued precision/match-policy repairs. Building a generic upstream
 adapter is not a substitute for a selected frozen profile.

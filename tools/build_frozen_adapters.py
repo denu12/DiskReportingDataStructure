@@ -65,6 +65,9 @@ def main():
         if 'pgm' in algorithm:flags+=['-mbmi2']
         if algorithm in ('spatialindex','lsi_3d'):libs+=['-lspatialindex']
         if 'cgal' in algorithm:flags+=['-frounding-math'];libs+=['-lgmp','-lmpfr']
+        # Audit hooks live in a generated driver copy; captured source remains byte-identical.
+        from startup_instrumentation import instrument
+        file=instrument(file,out/'audit-sources'/(algorithm+'.cpp'),ROOT,args.profile)
         command=common+flags+[str(file)]+libs+['-o',str(out/algorithm)]
         print('Building',args.profile,algorithm,flush=True)
         subprocess.run(command,check=True)

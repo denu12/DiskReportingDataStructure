@@ -55,7 +55,7 @@ def rust_source(original, algorithm, dimension):
               'let mut tail=[0;4];f.read_exact(&mut tail).unwrap();assert_eq!(&tail,b"D01\\0");2'
               '}else{prefix};') if dimension==2 else 'let d=u32_read(&mut f);'
     text += ('fn main(){let args:Vec<_>=std::env::args().collect();'
-             'let mut f=std::fs::File::open(&args[1]).unwrap();'+header+
+             'startup::bind(&args[1],&args[2]);let mut f=std::fs::File::open(&args[1]).unwrap();'+header+
              f'assert_eq!(d,{dimension});'
              'let bench=args.iter().any(|a|a=="--bench");'
              f'run::<{dimension}>(&mut f,&args[2],bench);}}\n')

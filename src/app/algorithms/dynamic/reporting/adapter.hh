@@ -57,8 +57,9 @@ struct DynSFCInMemory
       ::esa_campaign::registry()[name]=[name](const ::esa_campaign::Dataset& d,bool verify){
         Concrete adapter;
         diskreport::app::app_io::AlgorithmConfig config;
-        auto start=std::chrono::steady_clock::now();T index(config.double_params(),config.int64_params());
+        auto start=drr_audit::now<std::chrono::steady_clock>();T index(config.double_params(),config.int64_params());
         for(auto p:d.points)index.handle_insertion(adapter.point_constructor(p.x,p.y));
+        if(drr_audit::enabled()){asm volatile("" :: "r"(&index) : "memory");drr_audit::checkpoint("legacy::selected_handle_insertion(first_real_point)");}
         ::esa_campaign::Result r;r.build_seconds=::esa_campaign::elapsed(start);
         return ::esa_campaign::dynamic_queries<P>(d,verify,::esa_campaign::ours(name),index,
           [&](auto p){return adapter.point_constructor(p.x,p.y);},r);

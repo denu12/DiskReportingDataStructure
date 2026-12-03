@@ -32,6 +32,9 @@ prepared inputs associated with an existing measurement.
 
 The ESA ZIP downloader checks the sizes and MD5 checksums published by
 [Zenodo record 21243483](https://zenodo.org/records/21243483), then records SHA256.
+That dataset record declares CC BY 4.0. OpenML version-1 source identifiers and
+the license metadata returned for the five clustering datasets are retained in
+[`openml-source-metadata-20261203.json`](validation/openml-source-metadata-20261203.json).
 Clustering and nearest-neighbor conversion use the three unchanged upstream
 scripts at rembed revision `a81b216a2a63bde3d4447e4053b4ca31081fe286`.
 Their expected SHA256 values are already recorded in the imported campaign

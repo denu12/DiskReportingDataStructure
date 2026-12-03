@@ -4,9 +4,10 @@ The repository includes the source, documented adaptations and [dated measuremen
 
 ## Remaining source-permission question
 
-The recovered Chan source (`src/third_party/chan_sss/sss-original.cc`) and STANN
-mirror do not contain an explicit redistribution license in the files available
-here. Their author notices are preserved; this project's MIT license does not
+The recovered Chan source (`src/third_party/chan_sss/sss-original.cc`), STANN
+mirror, and pinned PostgreSQL range-refinement SQL do not contain an explicit
+redistribution license in the files available here. Their author notices are
+preserved; this project's MIT license does not
 supply a license for those sources. Resolve permission with the source owners or
 replace/remove the affected source before public release. STANN is an active
 build dependency, so removing its files alone would break the current roster.
@@ -14,9 +15,9 @@ See [third-party credits](THIRD_PARTY.md) and the corresponding `NOTICE.txt` fil
 
 ## Release contents
 
-- Eight retained standalone Morton implementations under `src/morton/2d`, `3d`, and `d_dim`; `dynamic` documents the absence of an active dynamic Morton.
+- Six retained standalone Morton implementations under `src/morton/2d`, `3d`, and `d_dim`; `dynamic` documents the absence of an active dynamic Morton.
 - Paper-facing campaigns, suites, parameter configurations, input instances and run views under `campaigns/`; theaters remain compatibility groups.
-- Central orchestration through `run_benchmark.py`; `run_theater.py` retains compatibility.
+- Combined reproduction commands through `reproduce.py`, production disk theaters through `run_theater.py`, and per-instance hierarchy access through `run_benchmark.py`.
 - Explicit adapter provenance and both SPRK output contracts.
 - Arch build scripts, dependency pins, Dockerfile and upstream notices.
 

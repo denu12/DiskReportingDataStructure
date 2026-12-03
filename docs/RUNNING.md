@@ -1,5 +1,11 @@
 # Paper hierarchy and central runner
 
+For a complete disk+companion operation, begin with [REPRODUCING.md](REPRODUCING.md).
+It gives the combined build, original-input startup audit, offline paper-output
+regeneration and deliberately long production launch commands. Commands below
+are lower-level building blocks. The tiny `--startup-check` fixture is not the
+real-input, all-combination startup proof.
+
 Build the [current selected backend profiles](BUILD-CURRENT-BACKENDS.md), including frozen adapters and the precision/match-policy repairs, before running the campaign entry points.
 
 Use [campaigns/](../campaigns/README.md) to navigate campaigns, suites, parameter configurations, input instances and their recorded runs. A run builds one implementation and answers the original query list; final timing uses three repetitions. The new hierarchy retains original instance IDs, data checksums, native output formats and archived timings.

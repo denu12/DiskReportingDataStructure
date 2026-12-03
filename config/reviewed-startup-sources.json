@@ -1,0 +1,2959 @@
+{
+  "schema_version": 1,
+  "review_version": "2026-12-03/r4/v2",
+  "scope": "57 source-reviewed square routes; fresh matching build receipt and actual per-key native execution remain separate requirements. Honest compiler/library/build process assumed.",
+  "build_receipt_producer": {
+    "path": "tools/build_receipts.py",
+    "sha256": "20872259bbd4be66c490154caca18bca78dd419e108156cde4cc81845126cdb7"
+  },
+  "templates": [
+    {
+      "geometry": "square",
+      "algorithm_variant": "scan",
+      "dimension": 2,
+      "backend_profile": "square/scan",
+      "target": "square_scan",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "index": "none",
+        "predicate": "closed_box_contains",
+        "query_source": "first_original_query"
+      },
+      "name": "square::Box::contains(first_real_point,first_real_query)",
+      "implementation_source": "src/square/main.cpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [],
+      "compile_flags": [
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "scan",
+      "dimension": 3,
+      "backend_profile": "square/scan",
+      "target": "square_scan",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 3,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "index": "none",
+        "predicate": "closed_box_contains",
+        "query_source": "first_original_query"
+      },
+      "name": "square::Box::contains(first_real_point,first_real_query)",
+      "implementation_source": "src/square/main.cpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [],
+      "compile_flags": [
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "morton",
+      "dimension": 2,
+      "backend_profile": "square/morton",
+      "target": "square_morton",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "diskreport::morton_Morton::Morton",
+        "arguments": [
+          "nonempty production-converted point range"
+        ],
+        "template_arguments": "selected frozen 2D/3D class, uint32 coordinates"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/main.cpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/morton/2d/morton.cc": "47450595220bc951b40f209961a656193d3e4f298df86547d153f07b72cab1ed",
+        "src/morton/2d/mortonplus.hpp": "ac44163b11361b5a956bdff90215cfb93326ab85de61595d59fd7766f8b31ac9",
+        "src/morton/3d/morton3D.cc": "36e163e878ee6e42a63d62edc757df3319ba1649c1b4ba6819fa72a37add4d66",
+        "src/morton/3d/mortonplus3d.hpp": "57c784210af73244986bafee92b00262b2d52054cdc2c7fca6f8b56db0ff20ac",
+        "src/morton/box_refinement.hpp": "0e4f183384630086f74a7bea253a042fcfaa8e97c03654c78e0513c97e2857d6",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [],
+      "compile_flags": [
+        "-DSQ_MORTON",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-mbmi2"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "morton_3d",
+      "dimension": 3,
+      "backend_profile": "square/morton",
+      "target": "square_morton",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 3,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "diskreport::morton3d::Morton3D",
+        "arguments": [
+          "nonempty production-converted point range"
+        ],
+        "template_arguments": "selected frozen 2D/3D class, uint32 coordinates"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/main.cpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/morton/2d/morton.cc": "47450595220bc951b40f209961a656193d3e4f298df86547d153f07b72cab1ed",
+        "src/morton/2d/mortonplus.hpp": "ac44163b11361b5a956bdff90215cfb93326ab85de61595d59fd7766f8b31ac9",
+        "src/morton/3d/morton3D.cc": "36e163e878ee6e42a63d62edc757df3319ba1649c1b4ba6819fa72a37add4d66",
+        "src/morton/3d/mortonplus3d.hpp": "57c784210af73244986bafee92b00262b2d52054cdc2c7fca6f8b56db0ff20ac",
+        "src/morton/box_refinement.hpp": "0e4f183384630086f74a7bea253a042fcfaa8e97c03654c78e0513c97e2857d6",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [],
+      "compile_flags": [
+        "-DSQ_MORTON",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-mbmi2"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "morton_plus",
+      "dimension": 2,
+      "backend_profile": "square/morton",
+      "target": "square_morton",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "mortonplus::MortonPlus",
+        "arguments": [
+          "nonempty production-converted point range"
+        ],
+        "template_arguments": "selected frozen 2D/3D class, uint32 coordinates"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/main.cpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/morton/2d/morton.cc": "47450595220bc951b40f209961a656193d3e4f298df86547d153f07b72cab1ed",
+        "src/morton/2d/mortonplus.hpp": "ac44163b11361b5a956bdff90215cfb93326ab85de61595d59fd7766f8b31ac9",
+        "src/morton/3d/morton3D.cc": "36e163e878ee6e42a63d62edc757df3319ba1649c1b4ba6819fa72a37add4d66",
+        "src/morton/3d/mortonplus3d.hpp": "57c784210af73244986bafee92b00262b2d52054cdc2c7fca6f8b56db0ff20ac",
+        "src/morton/box_refinement.hpp": "0e4f183384630086f74a7bea253a042fcfaa8e97c03654c78e0513c97e2857d6",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [],
+      "compile_flags": [
+        "-DSQ_MORTON",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-mbmi2"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "morton_plus_3d",
+      "dimension": 3,
+      "backend_profile": "square/morton",
+      "target": "square_morton",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 3,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "mortonplus3d::MortonPlus",
+        "arguments": [
+          "nonempty production-converted point range"
+        ],
+        "template_arguments": "selected frozen 2D/3D class, uint32 coordinates"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/main.cpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/morton/2d/morton.cc": "47450595220bc951b40f209961a656193d3e4f298df86547d153f07b72cab1ed",
+        "src/morton/2d/mortonplus.hpp": "ac44163b11361b5a956bdff90215cfb93326ab85de61595d59fd7766f8b31ac9",
+        "src/morton/3d/morton3D.cc": "36e163e878ee6e42a63d62edc757df3319ba1649c1b4ba6819fa72a37add4d66",
+        "src/morton/3d/mortonplus3d.hpp": "57c784210af73244986bafee92b00262b2d52054cdc2c7fca6f8b56db0ff20ac",
+        "src/morton/box_refinement.hpp": "0e4f183384630086f74a7bea253a042fcfaa8e97c03654c78e0513c97e2857d6",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [],
+      "compile_flags": [
+        "-DSQ_MORTON",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-mbmi2"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "boost_linear",
+      "dimension": 2,
+      "backend_profile": "square/boost",
+      "target": "square_boost",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "index": "boost::geometry::index::rtree",
+        "split": "linear",
+        "max_elements": 16,
+        "min_elements": 4,
+        "construction": "range_bulk"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/main.cpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "boost/geometry/index/parameters.hpp"
+      ],
+      "compile_flags": [
+        "-DSQ_BOOST",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only.",
+      "dependency_parameter_rules": [
+        {
+          "suffix": "boost/geometry/index/parameters.hpp",
+          "required_regexes": [
+            "struct default_min_elements_s\\s*\\{.*?\\(MaxElements\\s*\\*\\s*3\\)\\s*/\\s*10",
+            "struct default_rstar_reinserted_elements_s\\s*\\{.*?\\(MaxElements\\s*\\*\\s*3\\)\\s*/\\s*10",
+            "OverlapCostThreshold\\s*=\\s*32"
+          ]
+        }
+      ]
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "boost_linear",
+      "dimension": 3,
+      "backend_profile": "square/boost",
+      "target": "square_boost",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 3,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "index": "boost::geometry::index::rtree",
+        "split": "linear",
+        "max_elements": 16,
+        "min_elements": 4,
+        "construction": "range_bulk"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/main.cpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "boost/geometry/index/parameters.hpp"
+      ],
+      "compile_flags": [
+        "-DSQ_BOOST",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only.",
+      "dependency_parameter_rules": [
+        {
+          "suffix": "boost/geometry/index/parameters.hpp",
+          "required_regexes": [
+            "struct default_min_elements_s\\s*\\{.*?\\(MaxElements\\s*\\*\\s*3\\)\\s*/\\s*10",
+            "struct default_rstar_reinserted_elements_s\\s*\\{.*?\\(MaxElements\\s*\\*\\s*3\\)\\s*/\\s*10",
+            "OverlapCostThreshold\\s*=\\s*32"
+          ]
+        }
+      ]
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "boost_quadratic",
+      "dimension": 2,
+      "backend_profile": "square/boost",
+      "target": "square_boost",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "index": "boost::geometry::index::rtree",
+        "split": "quadratic",
+        "max_elements": 16,
+        "min_elements": 4,
+        "construction": "range_bulk"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/main.cpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "boost/geometry/index/parameters.hpp"
+      ],
+      "compile_flags": [
+        "-DSQ_BOOST",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only.",
+      "dependency_parameter_rules": [
+        {
+          "suffix": "boost/geometry/index/parameters.hpp",
+          "required_regexes": [
+            "struct default_min_elements_s\\s*\\{.*?\\(MaxElements\\s*\\*\\s*3\\)\\s*/\\s*10",
+            "struct default_rstar_reinserted_elements_s\\s*\\{.*?\\(MaxElements\\s*\\*\\s*3\\)\\s*/\\s*10",
+            "OverlapCostThreshold\\s*=\\s*32"
+          ]
+        }
+      ]
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "boost_quadratic",
+      "dimension": 3,
+      "backend_profile": "square/boost",
+      "target": "square_boost",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 3,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "index": "boost::geometry::index::rtree",
+        "split": "quadratic",
+        "max_elements": 16,
+        "min_elements": 4,
+        "construction": "range_bulk"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/main.cpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "boost/geometry/index/parameters.hpp"
+      ],
+      "compile_flags": [
+        "-DSQ_BOOST",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only.",
+      "dependency_parameter_rules": [
+        {
+          "suffix": "boost/geometry/index/parameters.hpp",
+          "required_regexes": [
+            "struct default_min_elements_s\\s*\\{.*?\\(MaxElements\\s*\\*\\s*3\\)\\s*/\\s*10",
+            "struct default_rstar_reinserted_elements_s\\s*\\{.*?\\(MaxElements\\s*\\*\\s*3\\)\\s*/\\s*10",
+            "OverlapCostThreshold\\s*=\\s*32"
+          ]
+        }
+      ]
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "boost_rstar",
+      "dimension": 2,
+      "backend_profile": "square/boost",
+      "target": "square_boost",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "index": "boost::geometry::index::rtree",
+        "split": "rstar",
+        "max_elements": 16,
+        "min_elements": 4,
+        "construction": "range_bulk",
+        "reinserted_elements": 4,
+        "overlap_cost_threshold": 32
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/main.cpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "boost/geometry/index/parameters.hpp"
+      ],
+      "compile_flags": [
+        "-DSQ_BOOST",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only.",
+      "dependency_parameter_rules": [
+        {
+          "suffix": "boost/geometry/index/parameters.hpp",
+          "required_regexes": [
+            "struct default_min_elements_s\\s*\\{.*?\\(MaxElements\\s*\\*\\s*3\\)\\s*/\\s*10",
+            "struct default_rstar_reinserted_elements_s\\s*\\{.*?\\(MaxElements\\s*\\*\\s*3\\)\\s*/\\s*10",
+            "OverlapCostThreshold\\s*=\\s*32"
+          ]
+        }
+      ]
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "boost_rstar",
+      "dimension": 3,
+      "backend_profile": "square/boost",
+      "target": "square_boost",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 3,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "index": "boost::geometry::index::rtree",
+        "split": "rstar",
+        "max_elements": 16,
+        "min_elements": 4,
+        "construction": "range_bulk",
+        "reinserted_elements": 4,
+        "overlap_cost_threshold": 32
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/main.cpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "boost/geometry/index/parameters.hpp"
+      ],
+      "compile_flags": [
+        "-DSQ_BOOST",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only.",
+      "dependency_parameter_rules": [
+        {
+          "suffix": "boost/geometry/index/parameters.hpp",
+          "required_regexes": [
+            "struct default_min_elements_s\\s*\\{.*?\\(MaxElements\\s*\\*\\s*3\\)\\s*/\\s*10",
+            "struct default_rstar_reinserted_elements_s\\s*\\{.*?\\(MaxElements\\s*\\*\\s*3\\)\\s*/\\s*10",
+            "OverlapCostThreshold\\s*=\\s*32"
+          ]
+        }
+      ]
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "cgal_range",
+      "dimension": 2,
+      "backend_profile": "square/cgal",
+      "target": "square_cgal",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "kernel": "CGAL::Simple_cartesian<double>",
+        "constructor": "CGAL::Range_tree_2<CGAL::Range_segment_tree_set_traits_2<K>>",
+        "arguments": [
+          "points.begin()",
+          "points.end()"
+        ],
+        "post_constructor": "none"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/other_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/other_backends.hpp": "649283620c01f9387908ceaabe4b37e4c3017e099cb9b4ec6b49c1980ba9bfe1",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "CGAL/Range_tree_k.h"
+      ],
+      "compile_flags": [
+        "-DCGAL_USE_GMPXX=1",
+        "-DSQ_CGAL",
+        "-DSQ_OTHER",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-frounding-math"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "cgal_kd",
+      "dimension": 2,
+      "backend_profile": "square/cgal",
+      "target": "square_cgal",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "kernel": "CGAL::Simple_cartesian<double>",
+        "constructor": "CGAL::Kd_tree<CGAL::Search_traits_2<K>>",
+        "arguments": [
+          "points.begin()",
+          "points.end()"
+        ],
+        "post_constructor": "tree.build() on nonempty points"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/other_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/other_backends.hpp": "649283620c01f9387908ceaabe4b37e4c3017e099cb9b4ec6b49c1980ba9bfe1",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "CGAL/Kd_tree.h"
+      ],
+      "compile_flags": [
+        "-DCGAL_USE_GMPXX=1",
+        "-DSQ_CGAL",
+        "-DSQ_OTHER",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-frounding-math"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "cgal_kd",
+      "dimension": 3,
+      "backend_profile": "square/cgal",
+      "target": "square_cgal",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 3,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "kernel": "CGAL::Simple_cartesian<double>",
+        "constructor": "CGAL::Kd_tree<CGAL::Search_traits_3<K>>",
+        "arguments": [
+          "points.begin()",
+          "points.end()"
+        ],
+        "post_constructor": "tree.build() on nonempty points"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/other_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/other_backends.hpp": "649283620c01f9387908ceaabe4b37e4c3017e099cb9b4ec6b49c1980ba9bfe1",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "CGAL/Kd_tree.h"
+      ],
+      "compile_flags": [
+        "-DCGAL_USE_GMPXX=1",
+        "-DSQ_CGAL",
+        "-DSQ_OTHER",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-frounding-math"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "phtree",
+      "dimension": 2,
+      "backend_profile": "square/phtree",
+      "target": "square_phtree",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "improbable::phtree::PhTreeMultiMap<2,size_t>",
+        "arguments": [],
+        "first_native_record_operation": "tree.emplace(converted first point,0)",
+        "converter": "default ConverterNoOp<D,scalar_64_t>",
+        "bucket": "default b_plus_tree_hash_set<Id>"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/main.cpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "phtree/phtree_multimap.h"
+      ],
+      "compile_flags": [
+        "-DSQ_PH_TREE",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "phtree",
+      "dimension": 3,
+      "backend_profile": "square/phtree",
+      "target": "square_phtree",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 3,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "improbable::phtree::PhTreeMultiMap<3,size_t>",
+        "arguments": [],
+        "first_native_record_operation": "tree.emplace(converted first point,0)",
+        "converter": "default ConverterNoOp<D,scalar_64_t>",
+        "bucket": "default b_plus_tree_hash_set<Id>"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/main.cpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "phtree/phtree_multimap.h"
+      ],
+      "compile_flags": [
+        "-DSQ_PH_TREE",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "pgm",
+      "dimension": 2,
+      "backend_profile": "square/pgm",
+      "target": "square_pgm",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "pgm::MultidimensionalPGMIndex<2,uint64_t,64>",
+        "arguments": [
+          "nonempty cells.begin()",
+          "cells.end()"
+        ],
+        "epsilon": 64,
+        "coordinate_right_shift": 1,
+        "id_mapping": "sorted Morton code/source-position mapping"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/other_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/other_backends.hpp": "649283620c01f9387908ceaabe4b37e4c3017e099cb9b4ec6b49c1980ba9bfe1",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "pgm/pgm_index_variants.hpp"
+      ],
+      "compile_flags": [
+        "-DSQ_OTHER",
+        "-DSQ_PGM",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-mbmi2"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "pgm",
+      "dimension": 3,
+      "backend_profile": "square/pgm",
+      "target": "square_pgm",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 3,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "pgm::MultidimensionalPGMIndex<3,uint64_t,64>",
+        "arguments": [
+          "nonempty cells.begin()",
+          "cells.end()"
+        ],
+        "epsilon": 64,
+        "coordinate_right_shift": 12,
+        "id_mapping": "sorted Morton code/source-position mapping"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/other_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/other_backends.hpp": "649283620c01f9387908ceaabe4b37e4c3017e099cb9b4ec6b49c1980ba9bfe1",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "pgm/pgm_index_variants.hpp"
+      ],
+      "compile_flags": [
+        "-DSQ_OTHER",
+        "-DSQ_PGM",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-mbmi2"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "psi_kd",
+      "dimension": 2,
+      "backend_profile": "square/psi",
+      "target": "square_psi",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "psi::kd_tree<tree_traits<P,orthogonal_split_rule<max_stretch_dim<P>,object_median<P>>>>",
+        "arguments": [],
+        "point_type": "psi::aug_point<int64_t,2,PsiId>",
+        "first_native_record_operation": "tree.build(parlay::make_slice(nonempty converted points))"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/other_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/other_backends.hpp": "649283620c01f9387908ceaabe4b37e4c3017e099cb9b4ec6b49c1980ba9bfe1",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "psi/kd_tree.h",
+        "psi/orth_tree.h",
+        "psi/p_tree.h"
+      ],
+      "compile_flags": [
+        "-DPARLAY_SEQUENTIAL",
+        "-DSQ_OTHER",
+        "-DSQ_PSI",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-mcx16",
+        "-mbmi2"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "psi_kd",
+      "dimension": 3,
+      "backend_profile": "square/psi",
+      "target": "square_psi",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 3,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "psi::kd_tree<tree_traits<P,orthogonal_split_rule<max_stretch_dim<P>,object_median<P>>>>",
+        "arguments": [],
+        "point_type": "psi::aug_point<int64_t,3,PsiId>",
+        "first_native_record_operation": "tree.build(parlay::make_slice(nonempty converted points))"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/other_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/other_backends.hpp": "649283620c01f9387908ceaabe4b37e4c3017e099cb9b4ec6b49c1980ba9bfe1",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "psi/kd_tree.h",
+        "psi/orth_tree.h",
+        "psi/p_tree.h"
+      ],
+      "compile_flags": [
+        "-DPARLAY_SEQUENTIAL",
+        "-DSQ_OTHER",
+        "-DSQ_PSI",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-mcx16",
+        "-mbmi2"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "psi_orth",
+      "dimension": 2,
+      "backend_profile": "square/psi",
+      "target": "square_psi",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "psi::orth_tree<orth_tree_traits<P,orthogonal_split_rule<rotate_dim<P>,spatial_median<P>>,box_leaf_aug<B>,box_interior_aug<B>>>",
+        "arguments": [],
+        "point_type": "psi::aug_point<int64_t,2,PsiId>",
+        "first_native_record_operation": "tree.build(parlay::make_slice(nonempty converted points))"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/other_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/other_backends.hpp": "649283620c01f9387908ceaabe4b37e4c3017e099cb9b4ec6b49c1980ba9bfe1",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "psi/kd_tree.h",
+        "psi/orth_tree.h",
+        "psi/p_tree.h"
+      ],
+      "compile_flags": [
+        "-DPARLAY_SEQUENTIAL",
+        "-DSQ_OTHER",
+        "-DSQ_PSI",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-mcx16",
+        "-mbmi2"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "psi_orth",
+      "dimension": 3,
+      "backend_profile": "square/psi",
+      "target": "square_psi",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 3,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "psi::orth_tree<orth_tree_traits<P,orthogonal_split_rule<rotate_dim<P>,spatial_median<P>>,box_leaf_aug<B>,box_interior_aug<B>>>",
+        "arguments": [],
+        "point_type": "psi::aug_point<int64_t,3,PsiId>",
+        "first_native_record_operation": "tree.build(parlay::make_slice(nonempty converted points))"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/other_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/other_backends.hpp": "649283620c01f9387908ceaabe4b37e4c3017e099cb9b4ec6b49c1980ba9bfe1",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "psi/kd_tree.h",
+        "psi/orth_tree.h",
+        "psi/p_tree.h"
+      ],
+      "compile_flags": [
+        "-DPARLAY_SEQUENTIAL",
+        "-DSQ_OTHER",
+        "-DSQ_PSI",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-mcx16",
+        "-mbmi2"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "psi_spac_z",
+      "dimension": 2,
+      "backend_profile": "square/psi",
+      "target": "square_psi",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "psi::p_tree<tree_traits<P,spatial_filling_curve<morton_curve<P>>>>",
+        "arguments": [],
+        "point_type": "psi::aug_point<int64_t,2,PsiId>",
+        "first_native_record_operation": "tree.build(parlay::make_slice(nonempty converted points))"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/other_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/other_backends.hpp": "649283620c01f9387908ceaabe4b37e4c3017e099cb9b4ec6b49c1980ba9bfe1",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "psi/kd_tree.h",
+        "psi/orth_tree.h",
+        "psi/p_tree.h"
+      ],
+      "compile_flags": [
+        "-DPARLAY_SEQUENTIAL",
+        "-DSQ_OTHER",
+        "-DSQ_PSI",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-mcx16",
+        "-mbmi2"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "psi_spac_z",
+      "dimension": 3,
+      "backend_profile": "square/psi",
+      "target": "square_psi",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 3,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "psi::p_tree<tree_traits<P,spatial_filling_curve<morton_curve<P>>>>",
+        "arguments": [],
+        "point_type": "psi::aug_point<int64_t,3,PsiId>",
+        "first_native_record_operation": "tree.build(parlay::make_slice(nonempty converted points))"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/other_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/other_backends.hpp": "649283620c01f9387908ceaabe4b37e4c3017e099cb9b4ec6b49c1980ba9bfe1",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "psi/kd_tree.h",
+        "psi/orth_tree.h",
+        "psi/p_tree.h"
+      ],
+      "compile_flags": [
+        "-DPARLAY_SEQUENTIAL",
+        "-DSQ_OTHER",
+        "-DSQ_PSI",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-mcx16",
+        "-mbmi2"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "psi_spac_h",
+      "dimension": 2,
+      "backend_profile": "square/psi",
+      "target": "square_psi",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "psi::p_tree<tree_traits<P,spatial_filling_curve<hilbert_curve<P>>>>",
+        "arguments": [],
+        "point_type": "psi::aug_point<int64_t,2,PsiId>",
+        "first_native_record_operation": "tree.build(parlay::make_slice(nonempty converted points))"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/other_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/other_backends.hpp": "649283620c01f9387908ceaabe4b37e4c3017e099cb9b4ec6b49c1980ba9bfe1",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "psi/kd_tree.h",
+        "psi/orth_tree.h",
+        "psi/p_tree.h"
+      ],
+      "compile_flags": [
+        "-DPARLAY_SEQUENTIAL",
+        "-DSQ_OTHER",
+        "-DSQ_PSI",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-mcx16",
+        "-mbmi2"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "psi_spac_h",
+      "dimension": 3,
+      "backend_profile": "square/psi",
+      "target": "square_psi",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 3,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "psi::p_tree<tree_traits<P,spatial_filling_curve<hilbert_curve<P>>>>",
+        "arguments": [],
+        "point_type": "psi::aug_point<int64_t,3,PsiId>",
+        "first_native_record_operation": "tree.build(parlay::make_slice(nonempty converted points))"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/other_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/other_backends.hpp": "649283620c01f9387908ceaabe4b37e4c3017e099cb9b4ec6b49c1980ba9bfe1",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "psi/kd_tree.h",
+        "psi/orth_tree.h",
+        "psi/p_tree.h"
+      ],
+      "compile_flags": [
+        "-DPARLAY_SEQUENTIAL",
+        "-DSQ_OTHER",
+        "-DSQ_PSI",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-mcx16",
+        "-mbmi2"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "lsi_linear",
+      "dimension": 2,
+      "backend_profile": "square/spatialindex",
+      "target": "square_spatialindex",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "storage": "SpatialIndex::StorageManager::createNewMemoryStorageManager()",
+        "index_capacity": 16,
+        "leaf_capacity": 16,
+        "fill_factor": 0.5,
+        "variant": "RV_LINEAR",
+        "constructor": "RTree::createNewRTree(storage,fill,16,16,D,variant,id)",
+        "first_native_record_operation": "insertData(0,nullptr,point_region,0)"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/other_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/other_backends.hpp": "649283620c01f9387908ceaabe4b37e4c3017e099cb9b4ec6b49c1980ba9bfe1",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "spatialindex/SpatialIndex.h"
+      ],
+      "compile_flags": [
+        "-DSQ_OTHER",
+        "-DSQ_SPATIALINDEX",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only.",
+      "runtime_library_names": [
+        "libspatialindex"
+      ]
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "lsi_linear",
+      "dimension": 3,
+      "backend_profile": "square/spatialindex",
+      "target": "square_spatialindex",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 3,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "storage": "SpatialIndex::StorageManager::createNewMemoryStorageManager()",
+        "index_capacity": 16,
+        "leaf_capacity": 16,
+        "fill_factor": 0.5,
+        "variant": "RV_LINEAR",
+        "constructor": "RTree::createNewRTree(storage,fill,16,16,D,variant,id)",
+        "first_native_record_operation": "insertData(0,nullptr,point_region,0)"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/other_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/other_backends.hpp": "649283620c01f9387908ceaabe4b37e4c3017e099cb9b4ec6b49c1980ba9bfe1",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "spatialindex/SpatialIndex.h"
+      ],
+      "compile_flags": [
+        "-DSQ_OTHER",
+        "-DSQ_SPATIALINDEX",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only.",
+      "runtime_library_names": [
+        "libspatialindex"
+      ]
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "lsi_quadratic",
+      "dimension": 2,
+      "backend_profile": "square/spatialindex",
+      "target": "square_spatialindex",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "storage": "SpatialIndex::StorageManager::createNewMemoryStorageManager()",
+        "index_capacity": 16,
+        "leaf_capacity": 16,
+        "fill_factor": 0.5,
+        "variant": "RV_QUADRATIC",
+        "constructor": "RTree::createNewRTree(storage,fill,16,16,D,variant,id)",
+        "first_native_record_operation": "insertData(0,nullptr,point_region,0)"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/other_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/other_backends.hpp": "649283620c01f9387908ceaabe4b37e4c3017e099cb9b4ec6b49c1980ba9bfe1",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "spatialindex/SpatialIndex.h"
+      ],
+      "compile_flags": [
+        "-DSQ_OTHER",
+        "-DSQ_SPATIALINDEX",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only.",
+      "runtime_library_names": [
+        "libspatialindex"
+      ]
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "lsi_quadratic",
+      "dimension": 3,
+      "backend_profile": "square/spatialindex",
+      "target": "square_spatialindex",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 3,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "storage": "SpatialIndex::StorageManager::createNewMemoryStorageManager()",
+        "index_capacity": 16,
+        "leaf_capacity": 16,
+        "fill_factor": 0.5,
+        "variant": "RV_QUADRATIC",
+        "constructor": "RTree::createNewRTree(storage,fill,16,16,D,variant,id)",
+        "first_native_record_operation": "insertData(0,nullptr,point_region,0)"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/other_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/other_backends.hpp": "649283620c01f9387908ceaabe4b37e4c3017e099cb9b4ec6b49c1980ba9bfe1",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "spatialindex/SpatialIndex.h"
+      ],
+      "compile_flags": [
+        "-DSQ_OTHER",
+        "-DSQ_SPATIALINDEX",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only.",
+      "runtime_library_names": [
+        "libspatialindex"
+      ]
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "lsi_rstar",
+      "dimension": 2,
+      "backend_profile": "square/spatialindex",
+      "target": "square_spatialindex",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "storage": "SpatialIndex::StorageManager::createNewMemoryStorageManager()",
+        "index_capacity": 16,
+        "leaf_capacity": 16,
+        "fill_factor": 0.7,
+        "variant": "RV_RSTAR",
+        "constructor": "RTree::createNewRTree(storage,fill,16,16,D,variant,id)",
+        "first_native_record_operation": "insertData(0,nullptr,point_region,0)"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/other_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/other_backends.hpp": "649283620c01f9387908ceaabe4b37e4c3017e099cb9b4ec6b49c1980ba9bfe1",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "spatialindex/SpatialIndex.h"
+      ],
+      "compile_flags": [
+        "-DSQ_OTHER",
+        "-DSQ_SPATIALINDEX",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only.",
+      "runtime_library_names": [
+        "libspatialindex"
+      ]
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "lsi_rstar",
+      "dimension": 3,
+      "backend_profile": "square/spatialindex",
+      "target": "square_spatialindex",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 3,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "storage": "SpatialIndex::StorageManager::createNewMemoryStorageManager()",
+        "index_capacity": 16,
+        "leaf_capacity": 16,
+        "fill_factor": 0.7,
+        "variant": "RV_RSTAR",
+        "constructor": "RTree::createNewRTree(storage,fill,16,16,D,variant,id)",
+        "first_native_record_operation": "insertData(0,nullptr,point_region,0)"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/other_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/other_backends.hpp": "649283620c01f9387908ceaabe4b37e4c3017e099cb9b4ec6b49c1980ba9bfe1",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "spatialindex/SpatialIndex.h"
+      ],
+      "compile_flags": [
+        "-DSQ_OTHER",
+        "-DSQ_SPATIALINDEX",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only.",
+      "runtime_library_names": [
+        "libspatialindex"
+      ]
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "lsi_str",
+      "dimension": 2,
+      "backend_profile": "square/spatialindex",
+      "target": "square_spatialindex",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "storage": "SpatialIndex::StorageManager::createNewMemoryStorageManager()",
+        "index_capacity": 16,
+        "leaf_capacity": 16,
+        "fill_factor": 0.7,
+        "variant": "RV_RSTAR",
+        "constructor": "RTree::createAndBulkLoadNewRTree(BLM_STR,stream,storage,fill,16,16,D,RV_RSTAR,id)",
+        "first_native_record_operation": "nonempty bulk stream"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/other_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/other_backends.hpp": "649283620c01f9387908ceaabe4b37e4c3017e099cb9b4ec6b49c1980ba9bfe1",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "spatialindex/SpatialIndex.h"
+      ],
+      "compile_flags": [
+        "-DSQ_OTHER",
+        "-DSQ_SPATIALINDEX",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only.",
+      "runtime_library_names": [
+        "libspatialindex"
+      ]
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "lsi_str",
+      "dimension": 3,
+      "backend_profile": "square/spatialindex",
+      "target": "square_spatialindex",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 3,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "storage": "SpatialIndex::StorageManager::createNewMemoryStorageManager()",
+        "index_capacity": 16,
+        "leaf_capacity": 16,
+        "fill_factor": 0.7,
+        "variant": "RV_RSTAR",
+        "constructor": "RTree::createAndBulkLoadNewRTree(BLM_STR,stream,storage,fill,16,16,D,RV_RSTAR,id)",
+        "first_native_record_operation": "nonempty bulk stream"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/other_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/other_backends.hpp": "649283620c01f9387908ceaabe4b37e4c3017e099cb9b4ec6b49c1980ba9bfe1",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "spatialindex/SpatialIndex.h"
+      ],
+      "compile_flags": [
+        "-DSQ_OTHER",
+        "-DSQ_SPATIALINDEX",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only.",
+      "runtime_library_names": [
+        "libspatialindex"
+      ]
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "thst_quadtree",
+      "dimension": 2,
+      "backend_profile": "square/thst",
+      "target": "square_thst",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "spatial::QuadTree<int64_t,ThstPoint,2,ThstIndexable>",
+        "arguments": [
+          "lo={0,0},hi={UINT32_MAX,UINT32_MAX}",
+          "nonempty points.begin()",
+          "points.end()"
+        ]
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/other_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/other_backends.hpp": "649283620c01f9387908ceaabe4b37e4c3017e099cb9b4ec6b49c1980ba9bfe1",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "THST/QuadTree.h",
+        "THST/RTree.h"
+      ],
+      "compile_flags": [
+        "-DSQ_OTHER",
+        "-DSQ_THST",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "thst_rtree",
+      "dimension": 2,
+      "backend_profile": "square/thst",
+      "target": "square_thst",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "spatial::RTree<int64_t,ThstPoint,2,8,4,ThstIndexable>",
+        "arguments": [
+          "nonempty points.begin()",
+          "points.end()"
+        ]
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/other_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/other_backends.hpp": "649283620c01f9387908ceaabe4b37e4c3017e099cb9b4ec6b49c1980ba9bfe1",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "THST/QuadTree.h",
+        "THST/RTree.h"
+      ],
+      "compile_flags": [
+        "-DSQ_OTHER",
+        "-DSQ_THST",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "indexicon_rtree_point",
+      "dimension": 2,
+      "backend_profile": "square/indexicon_rpoint",
+      "target": "square_indexicon_rpoint",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "max_elements": 128,
+        "min_elements": 38,
+        "reinsert_count": 38,
+        "overlap_cost_threshold": 32,
+        "max_fanout": 128,
+        "min_fanout": 38,
+        "record_shape": "point",
+        "constructor": "RTree<size_t,double,2>",
+        "arguments": [
+          "nonempty records.begin()",
+          "records.end()"
+        ],
+        "coordinate_conversion": "ldexp(double(uint32),-32)"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/indexicon_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/indexicon_backends.hpp": "d26f61a516a9d4e3c9d0c9609db69d8b32fb4e1f0d2c2b979f661fc60c9c5fae",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79",
+        "src/third_party/indexicon/indexes/rtree_point.hpp": "a5dbb5020526e06de7e7b131f3b9916083ecbf0d74d68715ba9270c6f02f63bb"
+      },
+      "library_headers": [
+        "rtree_point.hpp"
+      ],
+      "compile_flags": [
+        "-DSQ_INDEXICON",
+        "-DSQ_INDEXICON_RPOINT",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "indexicon_rtree_point",
+      "dimension": 3,
+      "backend_profile": "square/indexicon_rpoint",
+      "target": "square_indexicon_rpoint",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 3,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "max_elements": 128,
+        "min_elements": 38,
+        "reinsert_count": 38,
+        "overlap_cost_threshold": 32,
+        "max_fanout": 128,
+        "min_fanout": 38,
+        "record_shape": "point",
+        "constructor": "RTree<size_t,double,3>",
+        "arguments": [
+          "nonempty records.begin()",
+          "records.end()"
+        ],
+        "coordinate_conversion": "ldexp(double(uint32),-32)"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/indexicon_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/indexicon_backends.hpp": "d26f61a516a9d4e3c9d0c9609db69d8b32fb4e1f0d2c2b979f661fc60c9c5fae",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79",
+        "src/third_party/indexicon/indexes/rtree_point.hpp": "a5dbb5020526e06de7e7b131f3b9916083ecbf0d74d68715ba9270c6f02f63bb"
+      },
+      "library_headers": [
+        "rtree_point.hpp"
+      ],
+      "compile_flags": [
+        "-DSQ_INDEXICON",
+        "-DSQ_INDEXICON_RPOINT",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "indexicon_rtree_mbr",
+      "dimension": 2,
+      "backend_profile": "square/indexicon_rmbr",
+      "target": "square_indexicon_rmbr",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "max_elements": 128,
+        "min_elements": 38,
+        "reinsert_count": 38,
+        "overlap_cost_threshold": 32,
+        "max_fanout": 128,
+        "min_fanout": 38,
+        "record_shape": "zero-extent MBR",
+        "constructor": "RTree<size_t,double,2>",
+        "arguments": [
+          "nonempty records.begin()",
+          "records.end()"
+        ],
+        "coordinate_conversion": "ldexp(double(uint32),-32)"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/indexicon_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/indexicon_backends.hpp": "d26f61a516a9d4e3c9d0c9609db69d8b32fb4e1f0d2c2b979f661fc60c9c5fae",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79",
+        "src/third_party/indexicon/indexes/rtree_mbr.hpp": "735852a103f66d48bbc0067ee926e9664aaf7019d4107ea875e5ed2aeb379086"
+      },
+      "library_headers": [
+        "rtree_mbr.hpp"
+      ],
+      "compile_flags": [
+        "-DSQ_INDEXICON",
+        "-DSQ_INDEXICON_RMBR",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "indexicon_rtree_mbr",
+      "dimension": 3,
+      "backend_profile": "square/indexicon_rmbr",
+      "target": "square_indexicon_rmbr",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 3,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "max_elements": 128,
+        "min_elements": 38,
+        "reinsert_count": 38,
+        "overlap_cost_threshold": 32,
+        "max_fanout": 128,
+        "min_fanout": 38,
+        "record_shape": "zero-extent MBR",
+        "constructor": "RTree<size_t,double,3>",
+        "arguments": [
+          "nonempty records.begin()",
+          "records.end()"
+        ],
+        "coordinate_conversion": "ldexp(double(uint32),-32)"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/indexicon_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/indexicon_backends.hpp": "d26f61a516a9d4e3c9d0c9609db69d8b32fb4e1f0d2c2b979f661fc60c9c5fae",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79",
+        "src/third_party/indexicon/indexes/rtree_mbr.hpp": "735852a103f66d48bbc0067ee926e9664aaf7019d4107ea875e5ed2aeb379086"
+      },
+      "library_headers": [
+        "rtree_mbr.hpp"
+      ],
+      "compile_flags": [
+        "-DSQ_INDEXICON",
+        "-DSQ_INDEXICON_RMBR",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "indexicon_kdtree_adaptive",
+      "dimension": 2,
+      "backend_profile": "square/indexicon_kd",
+      "target": "square_indexicon_kd",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "KDTree<double,size_t,2,128,KDSplit::ADAPTIVE>",
+        "arguments": [
+          "nonempty records.begin()",
+          "records.end()"
+        ],
+        "coordinate_conversion": "ldexp(double(uint32),-32)"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/indexicon_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/indexicon_backends.hpp": "d26f61a516a9d4e3c9d0c9609db69d8b32fb4e1f0d2c2b979f661fc60c9c5fae",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79",
+        "src/third_party/indexicon/indexes/kdtree.hpp": "09b2c7405506c5e7cd49eb4f5954713fdc82cfb35a97fb75b8259837d0bae01a"
+      },
+      "library_headers": [
+        "kdtree.hpp"
+      ],
+      "compile_flags": [
+        "-DSQ_INDEXICON",
+        "-DSQ_INDEXICON_KD",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "indexicon_kdtree_adaptive",
+      "dimension": 3,
+      "backend_profile": "square/indexicon_kd",
+      "target": "square_indexicon_kd",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 3,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "KDTree<double,size_t,3,128,KDSplit::ADAPTIVE>",
+        "arguments": [
+          "nonempty records.begin()",
+          "records.end()"
+        ],
+        "coordinate_conversion": "ldexp(double(uint32),-32)"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/indexicon_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/indexicon_backends.hpp": "d26f61a516a9d4e3c9d0c9609db69d8b32fb4e1f0d2c2b979f661fc60c9c5fae",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79",
+        "src/third_party/indexicon/indexes/kdtree.hpp": "09b2c7405506c5e7cd49eb4f5954713fdc82cfb35a97fb75b8259837d0bae01a"
+      },
+      "library_headers": [
+        "kdtree.hpp"
+      ],
+      "compile_flags": [
+        "-DSQ_INDEXICON",
+        "-DSQ_INDEXICON_KD",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "indexicon_kdtree_round_robin",
+      "dimension": 2,
+      "backend_profile": "square/indexicon_kd",
+      "target": "square_indexicon_kd",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "KDTree<double,size_t,2,128,KDSplit::ROUND_ROBIN>",
+        "arguments": [
+          "nonempty records.begin()",
+          "records.end()"
+        ],
+        "coordinate_conversion": "ldexp(double(uint32),-32)"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/indexicon_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/indexicon_backends.hpp": "d26f61a516a9d4e3c9d0c9609db69d8b32fb4e1f0d2c2b979f661fc60c9c5fae",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79",
+        "src/third_party/indexicon/indexes/kdtree.hpp": "09b2c7405506c5e7cd49eb4f5954713fdc82cfb35a97fb75b8259837d0bae01a"
+      },
+      "library_headers": [
+        "kdtree.hpp"
+      ],
+      "compile_flags": [
+        "-DSQ_INDEXICON",
+        "-DSQ_INDEXICON_KD",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "indexicon_kdtree_round_robin",
+      "dimension": 3,
+      "backend_profile": "square/indexicon_kd",
+      "target": "square_indexicon_kd",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 3,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "KDTree<double,size_t,3,128,KDSplit::ROUND_ROBIN>",
+        "arguments": [
+          "nonempty records.begin()",
+          "records.end()"
+        ],
+        "coordinate_conversion": "ldexp(double(uint32),-32)"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/indexicon_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/indexicon_backends.hpp": "d26f61a516a9d4e3c9d0c9609db69d8b32fb4e1f0d2c2b979f661fc60c9c5fae",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79",
+        "src/third_party/indexicon/indexes/kdtree.hpp": "09b2c7405506c5e7cd49eb4f5954713fdc82cfb35a97fb75b8259837d0bae01a"
+      },
+      "library_headers": [
+        "kdtree.hpp"
+      ],
+      "compile_flags": [
+        "-DSQ_INDEXICON",
+        "-DSQ_INDEXICON_KD",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "indexicon_kdtree_longest_axis",
+      "dimension": 2,
+      "backend_profile": "square/indexicon_kd",
+      "target": "square_indexicon_kd",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "KDTree<double,size_t,2,128,KDSplit::LONGEST_AXIS>",
+        "arguments": [
+          "nonempty records.begin()",
+          "records.end()"
+        ],
+        "coordinate_conversion": "ldexp(double(uint32),-32)"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/indexicon_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/indexicon_backends.hpp": "d26f61a516a9d4e3c9d0c9609db69d8b32fb4e1f0d2c2b979f661fc60c9c5fae",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79",
+        "src/third_party/indexicon/indexes/kdtree.hpp": "09b2c7405506c5e7cd49eb4f5954713fdc82cfb35a97fb75b8259837d0bae01a"
+      },
+      "library_headers": [
+        "kdtree.hpp"
+      ],
+      "compile_flags": [
+        "-DSQ_INDEXICON",
+        "-DSQ_INDEXICON_KD",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "indexicon_kdtree_longest_axis",
+      "dimension": 3,
+      "backend_profile": "square/indexicon_kd",
+      "target": "square_indexicon_kd",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 3,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "KDTree<double,size_t,3,128,KDSplit::LONGEST_AXIS>",
+        "arguments": [
+          "nonempty records.begin()",
+          "records.end()"
+        ],
+        "coordinate_conversion": "ldexp(double(uint32),-32)"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/indexicon_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/indexicon_backends.hpp": "d26f61a516a9d4e3c9d0c9609db69d8b32fb4e1f0d2c2b979f661fc60c9c5fae",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79",
+        "src/third_party/indexicon/indexes/kdtree.hpp": "09b2c7405506c5e7cd49eb4f5954713fdc82cfb35a97fb75b8259837d0bae01a"
+      },
+      "library_headers": [
+        "kdtree.hpp"
+      ],
+      "compile_flags": [
+        "-DSQ_INDEXICON",
+        "-DSQ_INDEXICON_KD",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "indexicon_quadtree_pr",
+      "dimension": 2,
+      "backend_profile": "square/indexicon_quad",
+      "target": "square_indexicon_quad",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "QuadTreeNode<double,size_t,128,SplitStrategy::PR>",
+        "arguments": [
+          "nonempty records.begin()",
+          "records.end()"
+        ],
+        "coordinate_conversion": "ldexp(double(uint32),-32)"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/indexicon_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/indexicon_backends.hpp": "d26f61a516a9d4e3c9d0c9609db69d8b32fb4e1f0d2c2b979f661fc60c9c5fae",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79",
+        "src/third_party/indexicon/indexes/quadtree.hpp": "1291939f2f54a7c58ce37fd0badedf9e0e51baa005899bd418bde7349179891d"
+      },
+      "library_headers": [
+        "quadtree.hpp"
+      ],
+      "compile_flags": [
+        "-DSQ_INDEXICON",
+        "-DSQ_INDEXICON_QUAD",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "indexicon_quadtree_pseudo_median",
+      "dimension": 2,
+      "backend_profile": "square/indexicon_quad",
+      "target": "square_indexicon_quad",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "QuadTreeNode<double,size_t,128,SplitStrategy::PSEUDO_MEDIAN>",
+        "arguments": [
+          "nonempty records.begin()",
+          "records.end()"
+        ],
+        "coordinate_conversion": "ldexp(double(uint32),-32)"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/indexicon_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/indexicon_backends.hpp": "d26f61a516a9d4e3c9d0c9609db69d8b32fb4e1f0d2c2b979f661fc60c9c5fae",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79",
+        "src/third_party/indexicon/indexes/quadtree.hpp": "1291939f2f54a7c58ce37fd0badedf9e0e51baa005899bd418bde7349179891d"
+      },
+      "library_headers": [
+        "quadtree.hpp"
+      ],
+      "compile_flags": [
+        "-DSQ_INDEXICON",
+        "-DSQ_INDEXICON_QUAD",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "indexicon_quadtree_longest_axis",
+      "dimension": 2,
+      "backend_profile": "square/indexicon_quad",
+      "target": "square_indexicon_quad",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "QuadTreeNode<double,size_t,128,SplitStrategy::POINT_LONGEST_AXIS>",
+        "arguments": [
+          "nonempty records.begin()",
+          "records.end()"
+        ],
+        "coordinate_conversion": "ldexp(double(uint32),-32)"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/indexicon_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/indexicon_backends.hpp": "d26f61a516a9d4e3c9d0c9609db69d8b32fb4e1f0d2c2b979f661fc60c9c5fae",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79",
+        "src/third_party/indexicon/indexes/quadtree.hpp": "1291939f2f54a7c58ce37fd0badedf9e0e51baa005899bd418bde7349179891d"
+      },
+      "library_headers": [
+        "quadtree.hpp"
+      ],
+      "compile_flags": [
+        "-DSQ_INDEXICON",
+        "-DSQ_INDEXICON_QUAD",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "indexicon_mxcif_quadtree",
+      "dimension": 2,
+      "backend_profile": "square/indexicon_mxcif",
+      "target": "square_indexicon_mxcif",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "capacity": 128,
+        "constructor": "MXCIFQuadTreeNode<double,size_t>",
+        "arguments": [
+          "nonempty records.begin()",
+          "records.end()"
+        ],
+        "coordinate_conversion": "ldexp(double(uint32),-32)"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/indexicon_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/indexicon_backends.hpp": "d26f61a516a9d4e3c9d0c9609db69d8b32fb4e1f0d2c2b979f661fc60c9c5fae",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79",
+        "src/third_party/indexicon/indexes/mxcif_quadtree.hpp": "e980caf4fab0b4161e80151a165848eb0a382eb8498988471e22fc5a80823dfd"
+      },
+      "library_headers": [
+        "mxcif_quadtree.hpp"
+      ],
+      "compile_flags": [
+        "-DSQ_INDEXICON",
+        "-DSQ_INDEXICON_MXCIF",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "indexicon_octree",
+      "dimension": 3,
+      "backend_profile": "square/indexicon_oct",
+      "target": "square_indexicon_oct",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 3,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "capacity": 128,
+        "constructor": "OctreeNode<double,size_t>",
+        "arguments": [
+          "nonempty records.begin()",
+          "records.end()"
+        ],
+        "coordinate_conversion": "ldexp(double(uint32),-32)"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/indexicon_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/indexicon_backends.hpp": "d26f61a516a9d4e3c9d0c9609db69d8b32fb4e1f0d2c2b979f661fc60c9c5fae",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79",
+        "src/third_party/indexicon/indexes/octtree.hpp": "e919f1941e9ebd1ecb2a1cf316046b313024d57525ca3dfd17fb417fc7ea099d"
+      },
+      "library_headers": [
+        "octtree.hpp"
+      ],
+      "compile_flags": [
+        "-DSQ_INDEXICON",
+        "-DSQ_INDEXICON_OCT",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "nanoflann",
+      "dimension": 2,
+      "backend_profile": "square/nanoflann",
+      "target": "square_nanoflann",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "nanoflann::KDTreeSingleIndexAdaptor<L2_Simple_Adaptor<double,Cloud<2>>,Cloud<2>,2,size_t>",
+        "arguments": [
+          2,
+          "Cloud{real prefix}",
+          "KDTreeSingleIndexAdaptorParams(16)"
+        ],
+        "leaf_max_size": 16,
+        "flags": "None",
+        "n_thread_build": 1,
+        "first_native_record_operation": "constructor invokes buildIndex because SkipInitialBuildIndex is not set"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/other_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/other_backends.hpp": "649283620c01f9387908ceaabe4b37e4c3017e099cb9b4ec6b49c1980ba9bfe1",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "nanoflann.hpp"
+      ],
+      "compile_flags": [
+        "-DSQ_NANOFLANN",
+        "-DSQ_OTHER",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "nanoflann",
+      "dimension": 3,
+      "backend_profile": "square/nanoflann",
+      "target": "square_nanoflann",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 3,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "nanoflann::KDTreeSingleIndexAdaptor<L2_Simple_Adaptor<double,Cloud<3>>,Cloud<3>,3,size_t>",
+        "arguments": [
+          3,
+          "Cloud{real prefix}",
+          "KDTreeSingleIndexAdaptorParams(16)"
+        ],
+        "leaf_max_size": 16,
+        "flags": "None",
+        "n_thread_build": 1,
+        "first_native_record_operation": "constructor invokes buildIndex because SkipInitialBuildIndex is not set"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/other_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/other_backends.hpp": "649283620c01f9387908ceaabe4b37e4c3017e099cb9b4ec6b49c1980ba9bfe1",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "nanoflann.hpp"
+      ],
+      "compile_flags": [
+        "-DSQ_NANOFLANN",
+        "-DSQ_OTHER",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "pam",
+      "dimension": 2,
+      "backend_profile": "square/pam",
+      "target": "square_pam",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "RangeQuery<uint32,uint32>::outer_map",
+        "arguments": [
+          "nonempty entries",
+          "duplicate combiner (uint32 a,uint32 b){return a+b;}"
+        ],
+        "entry": "{{point.x,point.y},1}",
+        "preparation": "PamIndex::reserve(prefix size)"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/rectangle_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/rectangle_backends.hpp": "3cae9e4133fbdf8897a451ee5093c553b3000416412c0a577b9ccab08d9b45da",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "pam/pam.h",
+        "range_tree.h"
+      ],
+      "compile_flags": [
+        "-DPARLAY_SEQUENTIAL",
+        "-DSQ_PAM",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20",
+        "-mcx16"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "pargeo",
+      "dimension": 2,
+      "backend_profile": "square/pargeo",
+      "target": "square_pargeo",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "pargeo::buildKdt<2>",
+        "arguments": [
+          "nonempty converted points",
+          false,
+          false,
+          "&items"
+        ],
+        "point_type": "pargeo::_point<2,double,pargeo::_empty,pargeo::_empty>"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/rectangle_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/rectangle_backends.hpp": "3cae9e4133fbdf8897a451ee5093c553b3000416412c0a577b9ccab08d9b45da",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "pargeo/kdTree.h"
+      ],
+      "compile_flags": [
+        "-DPARLAY_SEQUENTIAL",
+        "-DSQ_PARGEO",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    },
+    {
+      "geometry": "square",
+      "algorithm_variant": "pkd",
+      "dimension": 2,
+      "backend_profile": "square/pkd",
+      "target": "square_pkd",
+      "backend_parameters": {
+        "configuration": "declared_native_defaults"
+      },
+      "native_default_parameters": {
+        "coordinate_type": "uint32",
+        "dimension": 2,
+        "startup_consumed_records": 1,
+        "remaining_options": "upstream defaults at the recorded dependency source",
+        "constructor": "cpdd::ParallelKDtree<cpdd::PointType<uint32,2>>",
+        "arguments": [],
+        "first_native_record_operation": "index.build(parlay::make_slice(nonempty points),2)"
+      },
+      "name": "square::selected_native_constructor(first_real_point)",
+      "implementation_source": "src/square/rectangle_backends.hpp",
+      "source_fingerprints": {
+        "CMakeLists.txt": "5a82933101d0a1e94d7da7ce679b341ea04bd23b3f07955dc3e46ff65fe69363",
+        "src/square/case.hpp": "6319762dbf1acdb8ea849c4c112b232b7bfc2258d68375b6768e6df4ce331bee",
+        "src/square/main.cpp": "27423c82a7a7db722ce70c43d71a5c4d521720fae830ee65d664a925b217bd0b",
+        "src/square/rectangle_backends.hpp": "3cae9e4133fbdf8897a451ee5093c553b3000416412c0a577b9ccab08d9b45da",
+        "src/square/startup_audit.hpp": "870ffe69abf8f7b52712b510f02efa7ccbca37237acd39adceda0f40d95adb79"
+      },
+      "library_headers": [
+        "cpdd/cpdd.h"
+      ],
+      "compile_flags": [
+        "-DPARLAY_SEQUENTIAL",
+        "-DSQ_PKD",
+        "-O3",
+        "-DNDEBUG",
+        "-std=gnu++20"
+      ],
+      "include_directories": [
+        {
+          "base": "source",
+          "path": "src"
+        }
+      ],
+      "review_id": "r4-square-native-construction-20261203-v2",
+      "review_scope": "Reviewed selected production constructor/build/insert on real prefix; explicit choices recorded; unpassed options use defaults at captured dependency identity. Partial startup only."
+    }
+  ]
+}

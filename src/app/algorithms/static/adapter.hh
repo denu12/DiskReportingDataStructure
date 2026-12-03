@@ -106,7 +106,7 @@ struct Algo : public ::diskreport::app::algorithms::TwoPhaseAlgorithmImpl<
         if(!d.events.empty())throw std::runtime_error("Static entry cannot execute dynamic operations");
         Concrete adapter;
         if constexpr(requires { DataStructure::prepare_runtime(); })DataStructure::prepare_runtime();
-        auto start=std::chrono::steady_clock::now();
+        auto start=drr_audit::now<std::chrono::steady_clock>();
         std::vector<typename DataStructure::PointType> points;points.reserve(d.points.size());
         for(auto p:d.points)points.push_back(adapter.point_constructor(p.x,p.y));
         auto index=[&] {
@@ -118,6 +118,7 @@ struct Algo : public ::diskreport::app::algorithms::TwoPhaseAlgorithmImpl<
             return DataStructure(points,d.queries.empty()?0.0:double(sum/d.queries.size()));
           } else return DataStructure(points);
         }();
+        if(drr_audit::enabled() && name!="naive"){asm volatile("" :: "r"(&index) : "memory");drr_audit::checkpoint("legacy::selected_DataStructure_constructor(first_real_point)");}
         ::esa_campaign::Result r;r.build_seconds=::esa_campaign::elapsed(start);
         constexpr bool exact_circle=[] {
           if constexpr(requires { DataStructure::reports_exact_circle; })return DataStructure::reports_exact_circle;

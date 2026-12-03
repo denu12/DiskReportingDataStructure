@@ -1,4 +1,5 @@
 #pragma once
+#include "benchmark/startup_audit.hh"
 #include <algorithm>
 #include <chrono>
 #include <cmath>
@@ -25,6 +26,7 @@ inline bool selected(const std::string& name) {
 }
 inline bool ours(const std::string& n) { return n == "Morton"; }
 inline Dataset load(const std::string& path) {
+  if(drr_audit::enabled()){if(drr_audit::dimension!=2)throw std::runtime_error("Legacy startup dimension mismatch");Dataset d;d.points.push_back({drr_audit::first_point.at(0),drr_audit::first_point.at(1)});if(drr_audit::declared_q)d.queries.push_back({drr_audit::query_low.at(0),drr_audit::query_low.at(1),drr_audit::radius_lo,drr_audit::radius_hi});return d;}
   std::ifstream f(path,std::ios::binary);
   char magic[8]; uint64_t n=0,q=0;
   f.read(magic,8); f.read(reinterpret_cast<char*>(&n),8); f.read(reinterpret_cast<char*>(&q),8);
@@ -52,7 +54,7 @@ inline std::pair<XY,XY> bounds(const Circle& c) {
   return {{uint32_t(c.x>r?c.x-r:0),uint32_t(c.y>r?c.y-r:0)},
           {uint32_t(std::min<uint64_t>(UINT32_MAX,uint64_t(c.x)+r)),uint32_t(std::min<uint64_t>(UINT32_MAX,uint64_t(c.y)+r))}};
 }
-inline double elapsed(std::chrono::steady_clock::time_point t) {return std::chrono::duration<double>(std::chrono::steady_clock::now()-t).count();}
+inline double elapsed(std::chrono::steady_clock::time_point t) {return std::chrono::duration<double>(drr_audit::now<std::chrono::steady_clock>()-t).count();}
 // Independent oracle: signed wide-integer arithmetic, no call to contains().
 inline std::vector<uint64_t> truth(const Dataset& d,const Circle& c) {
   std::vector<uint64_t> out;
@@ -70,13 +72,14 @@ template<class P> struct CircleOutput {
 
 template<class P,class Query> Result queries(const Dataset& d,bool verify,bool integrated,Query query,Result r,std::vector<P>* reusable=nullptr,bool native_radius=false) {
   std::vector<P> local_output;auto& output=reusable?*reusable:local_output;
-  auto batch_start=std::chrono::steady_clock::now();
+  auto batch_start=drr_audit::now<std::chrono::steady_clock>();
   for(size_t i=0;i<d.queries.size();++i){const auto& c=d.queries[i];
-    auto start=verify?std::chrono::steady_clock::now():batch_start;
+    auto start=verify?drr_audit::now<std::chrono::steady_clock>():batch_start;
     auto [lo,hi]=native_radius?std::pair{XY{c.x,c.y},XY{c.x,c.y}}:bounds(c);
     active_circle=&c;
     output.clear();query(lo,hi,output);
     active_circle=nullptr;
+    if(drr_audit::enabled()){asm volatile("" :: "r"(output.data()),"r"(output.size()) : "memory");drr_audit::checkpoint("legacy::Naive_query(first_real_point,first_real_query)");}
     // Rectangle-only competitors use the standard timed circle adapter.
     if(!integrated)std::erase_if(output,[&](const auto& p){auto a=xy(p);return !c.contains(a.x,a.y);});
     r.answers+=output.size();++r.queries;if(verify)r.query_seconds+=elapsed(start);
@@ -99,7 +102,7 @@ template<class P,class Index,class Convert> Result dynamic_queries(const Dataset
       if(!r.correct){r.failed_query=query_number;return r;}
       ++query_number;
     }else{
-      auto start=std::chrono::steady_clock::now();
+      auto start=drr_audit::now<std::chrono::steady_clock>();
       if(e.kind==0){index.handle_insertion(point(p));++r.insertions;}
       else{index.handle_deletion(point(p));++r.deletions;}
       r.update_seconds+=elapsed(start);

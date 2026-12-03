@@ -1,4 +1,5 @@
 #![allow(dead_code)]
+#[path="../startup_audit.rs"] mod startup;
 #[path="../../../reproducibility/2026-11-22/original-native/src/third_party/esa2026-workloads/src/dvec.rs"] pub mod dvec;
 #[path="../../third_party/esa2026/src/query.rs"] pub mod query;
 #[path="../../../reproducibility/2026-11-22/original-native/src/third_party/esa2026-workloads/src/kiddo.rs"] pub mod kiddo;
@@ -17,10 +18,11 @@ use std::io::Read;
 fn u32_read(f:&mut impl Read)->u32{let mut b=[0;4];f.read_exact(&mut b).unwrap();u32::from_le_bytes(b)}
 fn u64_read(f:&mut impl Read)->u64{let mut b=[0;8];f.read_exact(&mut b).unwrap();u64::from_le_bytes(b)}
 fn run<const D:usize>(f:&mut impl Read,kind:&str,bench:bool){
- let n=u64_read(f) as usize;let q=u64_read(f) as usize;
- let points:Vec<[u32;D]>=(0..n).map(|_|std::array::from_fn(|_|u32_read(f))).collect();
+ let declared_n=u64_read(f) as usize;let declared_q=u64_read(f) as usize;
+ let audit=startup::enabled();let n=if audit{1}else{declared_n};let q=if audit{0}else{declared_q};
+ let points:Vec<[u32;D]>=if audit{vec![startup::point::<D>()]}else{(0..n).map(|_|std::array::from_fn(|_|u32_read(f))).collect()};
  let queries:Vec<([u32;D],u128)>=(0..q).map(|_|{let c=std::array::from_fn(|_|u32_read(f));let low=u64_read(f) as u128;(c,low|((u64_read(f) as u128)<<64))}).collect();
- let start=std::time::Instant::now();
+ let start=if audit{None}else{Some(std::time::Instant::now())};
  let e=Embedding{positions:points.iter().map(|p|dvec::DVec::new(p.map(|x|(x as f64/4294967296.0) as f32))).collect(),graph:&GRAPH};
  let index:Option<Box<dyn Query<D>>>=if n==0{None}else{Some(match kind {
  "esa_kiddo"=>Box::new(kiddo::Kiddo::new(e)),
@@ -31,7 +33,8 @@ fn run<const D:usize>(f:&mut impl Read,kind:&str,bench:bool){
  "esa_grid"=>Box::new(grid::Grid::new(e)),
  "esa_snn_rust"=>Box::new(snn::Snn::new(&e)),
  _=>panic!("Unknown original implementation")})};
- let build_seconds=start.elapsed().as_secs_f64();let mut ids=Vec::new();let mut answers=0;let mut query_seconds=0.0;
+ if audit{std::hint::black_box(&index);startup::complete("rust::selected_Query_new(first_real_point)");}
+ let build_seconds=start.unwrap().elapsed().as_secs_f64();let mut ids=Vec::new();let mut answers=0;let mut query_seconds=0.0;
  let batch=std::time::Instant::now();
  for (j,(center,r2)) in queries.iter().enumerate(){
   let start=std::time::Instant::now();ids.clear();
@@ -45,4 +48,4 @@ fn run<const D:usize>(f:&mut impl Read,kind:&str,bench:bool){
  if bench{query_seconds=batch.elapsed().as_secs_f64();}
  println!("{{\"status\":\"success\",\"queries\":{},\"answers\":{},\"build_seconds\":{},\"query_seconds\":{},\"output_contract\":\"point_ids_only\",\"membership_contract\":\"original_f32_api\"}}",q,answers,build_seconds,query_seconds);
 }
-fn main(){let args:Vec<_>=std::env::args().collect();let mut f=std::fs::File::open(&args[1]).unwrap();let d=u32_read(&mut f);let bench=args.iter().any(|a|a=="--bench");match d{2=>run::<2>(&mut f,&args[2],bench),3=>run::<3>(&mut f,&args[2],bench),4=>run::<4>(&mut f,&args[2],bench),5=>run::<5>(&mut f,&args[2],bench),6=>run::<6>(&mut f,&args[2],bench),7=>run::<7>(&mut f,&args[2],bench),8=>run::<8>(&mut f,&args[2],bench),9=>run::<9>(&mut f,&args[2],bench),10=>run::<10>(&mut f,&args[2],bench),11=>run::<11>(&mut f,&args[2],bench),12=>run::<12>(&mut f,&args[2],bench),13=>run::<13>(&mut f,&args[2],bench),14=>run::<14>(&mut f,&args[2],bench),15=>run::<15>(&mut f,&args[2],bench),16=>run::<16>(&mut f,&args[2],bench),32=>run::<32>(&mut f,&args[2],bench),_=>panic!("Unsupported native driver dimension")}}
+fn main(){let args:Vec<_>=std::env::args().collect();startup::bind(&args[1],&args[2]);let mut f=std::fs::File::open(&args[1]).unwrap();let d=startup::dimension(&mut f);let bench=args.iter().any(|a|a=="--bench");match d{2=>run::<2>(&mut f,&args[2],bench),3=>run::<3>(&mut f,&args[2],bench),4=>run::<4>(&mut f,&args[2],bench),5=>run::<5>(&mut f,&args[2],bench),6=>run::<6>(&mut f,&args[2],bench),7=>run::<7>(&mut f,&args[2],bench),8=>run::<8>(&mut f,&args[2],bench),9=>run::<9>(&mut f,&args[2],bench),10=>run::<10>(&mut f,&args[2],bench),11=>run::<11>(&mut f,&args[2],bench),12=>run::<12>(&mut f,&args[2],bench),13=>run::<13>(&mut f,&args[2],bench),14=>run::<14>(&mut f,&args[2],bench),15=>run::<15>(&mut f,&args[2],bench),16=>run::<16>(&mut f,&args[2],bench),32=>run::<32>(&mut f,&args[2],bench),_=>panic!("Unsupported native driver dimension")}}

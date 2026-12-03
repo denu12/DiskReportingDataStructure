@@ -6,6 +6,7 @@ fn contains<const D:usize>(p:&[u32;D],c:&[u32;D],r2:u128)->bool {
 }
 fn run<const D:usize>(f:&mut impl Read,kind:&str){
  let n=u64_read(f) as usize;let q=u64_read(f) as usize;
+ if startup::enabled(){let p=vec![startup::point::<D>()];let selected=if IDS_ONLY{"esa_sprk"}else{kind};let tree=engine(&p,selected,0.001);std::hint::black_box(&tree);startup::complete("rust::Sprk_engine_new(first_real_point)");}
  let points:Vec<[u32;D]>=(0..n).map(|_|std::array::from_fn(|_|u32_read(f))).collect();
  let queries:Vec<([u32;D],u128)>=(0..q).map(|_|{
   let center=std::array::from_fn(|_|u32_read(f));let low=u64_read(f) as u128;
@@ -54,6 +55,6 @@ fn run<const D:usize>(f:&mut impl Read,kind:&str){
  if bench{query_seconds=batch_start.elapsed().as_secs_f64();}
  println!("{{\"status\":\"success\",\"queries\":{},\"answers\":{},\"build_seconds\":{},\"query_seconds\":{},\"output_contract\":\"{}\",\"membership_contract\":\"{}\",\"integer_mismatch_queries\":{}}}",q,answers,build_seconds,query_seconds,if IDS_ONLY{"point_ids_only"}else{"integer_points"},if IDS_ONLY{"expanded_f64_ball"}else{"closed_integer_ball"},integer_mismatch_queries);
 }
-fn main(){let args:Vec<String>=std::env::args().collect();let mut f=std::fs::File::open(&args[1]).unwrap();let d=u32_read(&mut f);
+fn main(){let args:Vec<String>=std::env::args().collect();startup::bind(&args[1],&args[2]);let mut f=std::fs::File::open(&args[1]).unwrap();let d=startup::dimension(&mut f);
  match d{3=>run::<3>(&mut f,&args[2]),4=>run::<4>(&mut f,&args[2]),5=>run::<5>(&mut f,&args[2]),6=>run::<6>(&mut f,&args[2]),7=>run::<7>(&mut f,&args[2]),8=>run::<8>(&mut f,&args[2]),9=>run::<9>(&mut f,&args[2]),10=>run::<10>(&mut f,&args[2]),11=>run::<11>(&mut f,&args[2]),12=>run::<12>(&mut f,&args[2]),13=>run::<13>(&mut f,&args[2]),14=>run::<14>(&mut f,&args[2]),15=>run::<15>(&mut f,&args[2]),16=>run::<16>(&mut f,&args[2]),32=>run::<32>(&mut f,&args[2]),34=>run::<34>(&mut f,&args[2]),96=>run::<96>(&mut f,&args[2]),100=>run::<100>(&mut f,&args[2]),128=>run::<128>(&mut f,&args[2]),784=>run::<784>(&mut f,&args[2]),960=>run::<960>(&mut f,&args[2]),_=>panic!("Unsupported dimension")}
 }

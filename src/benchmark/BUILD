@@ -4,6 +4,7 @@ cc_library(
         "common.hh",
         "circle.hh",
         "esa_campaign.hh",
+        "startup_audit.hh",
     ],
     visibility = ["//visibility:public"],
     deps = [

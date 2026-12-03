@@ -1,3 +1,4 @@
+#include "startup_audit.hpp"
 #include "morton.cc"
 #include "mortonplus.hpp"
 #include <fstream>
@@ -14,6 +15,7 @@ template<class P>std::uint64_t key(const P& p){if constexpr(requires{p.x;})retur
 template<class P>bool contains(const P& p,std::array<std::uint32_t,2> c,Wide r){const auto k=key(p);const __int128 dx=__int128(k>>32)-c[0],dy=__int128(std::uint32_t(k))-c[1];return Wide(dx*dx+dy*dy)<=r;}
 struct Query{std::array<std::uint32_t,2> c;Wide r;};
 template<class Index,class Point,class Output>int run(std::istream& f,std::uint64_t n,std::uint64_t q,bool bench,const std::string& algorithm,const std::string& dest){
+ if(drr_audit::enabled()){std::vector<Point> prefix{point<Point>(drr_audit::first_point.at(0),drr_audit::first_point.at(1))};Index index(prefix);asm volatile("" :: "r"(&index) : "memory");drr_audit::checkpoint("disk::selected_2d_native_constructor(first_real_point)");}
  std::vector<Point> points;points.reserve(n);
  for(std::uint64_t i=0;i<n;++i){auto x=read<std::uint32_t>(f);auto y=read<std::uint32_t>(f);points.push_back(point<Point>(x,y));}
  std::vector<Query> queries;queries.reserve(q);for(std::uint64_t i=0;i<q;++i){auto x=read<std::uint32_t>(f),y=read<std::uint32_t>(f);auto lo=read<std::uint64_t>(f),hi=read<std::uint64_t>(f);queries.push_back({{x,y},Wide(lo)|Wide(hi)<<64});}
@@ -36,6 +38,7 @@ int main(int argc,char** argv){try{
  if(argc==5){algorithm=argv[1];path=argv[2];std::string mode=argv[3];if(mode!="bench"&&mode!="verify")throw std::runtime_error("Bad mode");bench=mode=="bench";dest=argv[4];}
  else if(argc==3||argc==4){path=argv[1];algorithm=argv[2];if(argc==4&&std::string(argv[3])!="--bench")throw std::runtime_error("Bad mode");bench=argc==4;}
  else throw std::runtime_error("Bad arguments");
+ drr_audit::bind(path,algorithm);
  std::ifstream f(path,std::ios::binary);char magic[8];f.read(magic,8);if(!f)throw std::runtime_error("Bad header");if(std::string(magic,8)!=std::string("ESA2D01\0",8)){f.seekg(0);if(read<std::uint32_t>(f)!=2)throw std::runtime_error("Unsupported dimension");}
  auto n=read<std::uint64_t>(f),q=read<std::uint64_t>(f);if(n>1000000000||q>1000000000)throw std::runtime_error("Bad counts");
  if(algorithm=="MortonPlusCPP")return run<mortonplus::MortonPlus,mortonplus::Point,mortonplus::Results>(f,n,q,bench,algorithm,dest);
