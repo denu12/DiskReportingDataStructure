@@ -21,6 +21,11 @@ Imported ESA families contain 329 instances. GeographyLarge adds 100 instances.
 Preparation can require large downloads and more than 100 GB of temporary space.
 High-dimensional CSV conversion is substantially larger than its compressed inputs.
 
+Every paper instance pins its original prepared-binary SHA256 in the catalog and
+its `instance.json`. The [identity registry](../config/input-identities.json)
+links all 819 fingerprints to published complete-file receipts. Execution rejects
+a different seed or radius file even when its dimensions and array sizes match.
+
 ESA fetch and preparation accept `--data-root /absolute/path/to/data` to keep
 downloads, source CSVs and prepared manifests outside the checkout. The default
 is the repository's ignored `data/` directory. Synthetic generators instead
