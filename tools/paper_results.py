@@ -406,7 +406,6 @@ def claim_checks(dataset, configurations):
         added=[i for i in instances if not (i['campaign'].startswith('2D_ESA_') or i['campaign'].startswith('ESA_'))]
         claim('added input instances',490,len(added),'seven non-ESA primary campaigns')
         claim('added median n',4000000,stats.median(i['n'] for i in added),'one weight per input instance, independent of algorithms/repetitions')
-        claim('output-size terminology','median output size per query per input instance','mean output size per query, followed by a median across instances','Native batches retain total answers/queries, not individual-query counts. A within-instance count median cannot equal fractional values such as0.216.','wording_discrepancy')
         canonical={(r['campaign'],r['case']):r for r in dataset['summaries'] if r['family']=='Morton' and r['status']=='complete'}
         means=[canonical[i['campaign'],i['case']]['mean_output_size'] for i in added if (i['campaign'],i['case']) in canonical and canonical[i['campaign'],i['case']].get('mean_output_size') is not None]
         if len(means)==len(added):
@@ -443,15 +442,17 @@ def claim_checks(dataset, configurations):
         high=[i for i in instances if i['dimension']>=96]
         claim('96--960D input instances',30,len(high),'primary campaign catalog dimensional cohort')
         lookup={(r['campaign'],r['case'],r['algorithm']):r for r in dataset['summaries']}
-        for a in ('esa_sprk_CHEATING_IDS_ONLY','esa_sprk_RUST_EXACT_DDIM','esa_snn','esa_snn_rust','esa_grid','esa_vptree'):
+        for a in ('esa_sprk_CHEATING_IDS_ONLY','esa_sprk_RUST_EXACT_DDIM','esa_snn','esa_snn_rust','esa_grid','esa_vptree','pargeo'):
             rows=[lookup.get((i['campaign'],i['case'],a)) for i in high]
             complete=sum(r is not None and r['status']=='complete' for r in rows)
             unknown=sum(r is None or r['status'] in {'unresolved_source','missing_records','current_native_contract_gap'} for r in rows)
-            claim(f'96--960D complete instances {a}',15 if a=='esa_vptree' else 20,complete,'three numeric final repetitions required; no dimension limit classified as algorithm failure','unresolved_selection' if unknown else None)
+            claim(f'96--960D complete instances {a}',15 if a in ('esa_vptree','pargeo') else 20,complete,'three numeric final repetitions required; no dimension limit classified as algorithm failure','unresolved_selection' if unknown else None)
         for cohort in library_top_five(dataset):
+            if cohort['cohort']=='added_planar':
+                continue  # The paper specifies all 345 planar instances.
             expected=97.9 if cohort['cohort']=='added_3d' else 92.7
             value=cohort['percent']
-            claim('selected-library top-five share '+cohort['cohort'],expected,value,cohort['method']+'; planar manuscript cohort is linguistically ambiguous, so both all345 and added295 are reported','matches_rounded' if value is not None and round(value,1)==expected else 'different')
+            claim('selected-library top-five share '+cohort['cohort'],expected,value,cohort['method'],'matches_rounded' if value is not None and round(value,1)==expected else 'different')
     else:
         claim('scheduled final repetitions including scan control',48195,len(dataset['summaries'])*3,'all declared square BACKENDS supported per instance, three scheduled repetitions')
     walls=[r['record'].get('wall_seconds') for r in dataset['selected']]
@@ -580,13 +581,16 @@ def figures(dataset, configurations, out):
         for r in rs:
             if r['family'] in SELECTED:groups[r['dimension'],r['family']].append((r,ranks[r['algorithm']],len(rs)))
     rows=[dict(dimension=d,family=f,value=stats.mean(x[1] for x in rs),instances=len(rs),rank_populations=sorted({x[2] for x in rs})) for (d,f),rs in groups.items()]
+    imported_3d={(i['campaign'], i['case']) for i in dataset['instances']
+                 if i['dimension']==3 and i['campaign']=='ESA_graph_embeddings'}
+    esa_blocked=blocked_cases & imported_3d
     def esa_rank_plot(rows):
         fig=bars(rows,'Average per-instance query rank')
-        if blocked_cases:
+        if esa_blocked:
             fig.text(.5,.015,'Imported 3D full-field ranks blocked: current-native reporting coverage is incomplete.',ha='center',fontsize=8)
             fig._paper_layout_rect=(0,.10,1,.92 if dataset.get('selection_contract')=='historical' else 1)
         return fig
-    save('esa-planar-average-query-rank',rows,esa_rank_plot,'per-instance ranks against all complete timed implementations, then arithmetic mean','50 planar ESA instances; imported3D full-field ranks blocked by current-native gaps' if blocked_cases else '50 planar ESA instances and15 graph3D instances; coverage is explicit')
+    save('esa-planar-average-query-rank',rows,esa_rank_plot,'per-instance ranks against all complete timed implementations, then arithmetic mean','Coverage gaps affect imported 3D ranks' if esa_blocked else '50 planar ESA instances and 15 three-dimensional graph instances')
     manifest[-1]['blocked_current_native_cases']=[dict(campaign=c,case=k) for c,k in sorted(blocked_cases) if any(i['campaign']==c and i['case']==k and i['dimension']==3 for i in dataset['instances'])]
     # This figure illustrates generation distributions, not experimental timings.
     import random
@@ -647,14 +651,37 @@ def export_dataset(dataset, out, plots=True):
 
 def companion_comparison(disk,square,out):
     aliases={'Morton':'morton','Morton3D':'morton_3d','MortonPlusCPP':'morton_plus','MortonPlus3D':'morton_plus_3d',
-        'boost_lin':'boost_linear','boost_quad':'boost_quadratic','boost_star':'boost_rstar','cgal_rt':'cgal_range','pgm_multidimensional':'pgm','thst_quad':'thst_quadtree', 'thst_rtree':'thst_rtree'}
+        'boost_lin':'boost_linear','boost_quad':'boost_quadratic','boost_star':'boost_rstar','cgal_rt':'cgal_range','pgm_multidimensional':'pgm','thst_quad':'thst_quadtree', 'esa_nanoflann':'nanoflann'}
     sq={(r['campaign'],r['case'],r['algorithm']):r for r in square['summaries'] if r['status']=='complete'}
     rows=[]
     for r in disk['summaries']:
         s=sq.get((r['campaign'],r['case'],aliases.get(r['algorithm'],r['algorithm'])))
         if r['status']=='complete' and s:
             rows.append(dict(campaign=r['campaign'],case=r['case'],dimension=r['dimension'],disk_algorithm=r['algorithm'],square_algorithm=s['algorithm'],disk_source=r['source_run'],square_source=s['source_run'],disk_query_seconds=r['query_seconds'],square_query_seconds=s['query_seconds'],query_ratio=r['query_seconds']/s['query_seconds'],note='Different query geometry/output count: this is observed disk/box workload ratio, not pure adapter overhead'))
+            rows[-1].update(disk_mean_points_per_query=r['mean_output_size'],
+                            square_mean_points_per_query=s['mean_output_size'],
+                            disk_recorded_statuses=json.dumps(r['statuses'],sort_keys=True),
+                            square_recorded_statuses=json.dumps(s['statuses'],sort_keys=True),
+                            disk_correctness_admissions=json.dumps(r['correctness_admissions']),
+                            square_correctness_admissions=json.dumps(s['correctness_admissions']))
+    by_instance=defaultdict(list)
+    for row in rows:
+        by_instance[row['campaign'],row['case']].append(row)
+    for peers in by_instance.values():
+        for geometry in ('disk','square'):
+            ranks=average_ranks({r['disk_algorithm']: r[geometry+'_query_seconds'] for r in peers})
+            for row in peers:
+                row[geometry+'_paired_rank']=ranks[row['disk_algorithm']]
+                row['paired_competitors']=len(peers)
     write_csv(out/'disk-square-comparison.csv',rows)
+    summary=[]
+    for dimension in sorted({r['dimension'] for r in rows}):
+        samples=[r for r in rows if r['dimension']==dimension and r['paired_competitors']>=2]
+        changes=[abs(r['disk_paired_rank']-r['square_paired_rank']) for r in samples]
+        summary.append(dict(dimension=dimension,instances=len({(r['campaign'],r['case']) for r in samples}),
+                            implementation_instance_pairs=len(samples),same_rank=sum(d==0 for d in changes),
+                            within_one_rank=sum(d<=1 for d in changes),median_absolute_rank_difference=stats.median(changes)))
+    write(out/'disk-square-ranks.json',dict(selection=disk.get('selection_contract'),cohort='Complete timed results in both geometries on the same input instance, excluding scan controls. Each rank compares the same matched implementations. Each pair counts once; ties receive their average rank. Output sizes may differ.',dimensions=summary))
 
 
 def main():

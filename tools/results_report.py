@@ -48,8 +48,10 @@ def flags(row,reference=None):
     if 'screen' in status or status.startswith('skipped') and not any(v in status for v in ('timeout','error')):result.add('S')
     if any(v in status for v in ('error','crash','exception')):result.add('E')
     admission=' '.join(str(v) for k,v in row.items() if 'correct' in k or 'admission' in k).lower()
-    if any(v in status+' '+admission for v in ('count_mismatch','count_disagree','answer_count_mismatch','integer_query_mismatch')):result.add('C')
-    if reference is not None and counts(row) is not None and counts(row)!=reference:result.add('C')
+    if 'answer_count_mismatch' in status:result.add('B')
+    if timed(row):
+        if reference is None or counts(row) is None:result.add('R')
+        elif counts(row)!=reference:result.add('C')
     if payload.get('failed_query',-1) is not None and payload.get('failed_query',-1)>=0:result.add('C')
     if 'incorrect' in status or any(v in admission for v in ('failed','excluded','wrong_output','incorrect')):result.add('F')
     if 'timeout' in admission:result.add('T')
@@ -90,12 +92,16 @@ def collect(root,geometry,cache_dir=None):
         if source==REPAIR:pending[c,case,a].append(wrapper['record'])
     profiles=data.current_case_profiles(root,'current_native')
     current_map={key(r):r for r in current['summaries']}
-    controls={}
+    control_counts=defaultdict(lambda:defaultdict(set))
     for target in (old,selected):
         for (c,case,a),rr in target.items():
             if a not in ('scan','naive','brute_force'):continue
-            observed={counts(r) for r in rr if r.get('status')=='success' and counts(r) is not None}
-            if len(observed)==1:controls[c,case]=next(iter(observed))
+            for record in rr:
+                total=counts(record)
+                if timed(record) and isinstance(total,int) and total>=0:
+                    control_counts[c,case][str(record['repetition'])].add(total)
+    controls={case:{rep:next(iter(values)) for rep,values in by_rep.items() if len(values)==1}
+              for case,by_rep in control_counts.items()}
     choices=defaultdict(dict)
     for identity,summary in current_map.items():
         c,case,a=identity;legacy=False
@@ -136,7 +142,9 @@ def table_rows(instances,choices,ids):
             row['runs']+=len(successful);row['legacy']|=choice['legacy']
             if choice['legacy']:row['flags'].add('V')
             if choice['unsupported']:row['flags'].add('D')
-            for record in rr:row['flags'].update(flags(record,choice['reference']))
+            for record in rr:
+                references=choice['reference'] or {}
+                row['flags'].update(flags(record,references.get(str(record.get('repetition')))))
             if len(rr)<3 and not choice['unsupported']:row['flags'].add('P' if rr else 'N')
             builds=[native(r).get('build_seconds') for r in rr if timed(r) or (isinstance(native(r).get('build_seconds'),(int,float)) and native(r)['build_seconds']>0)]
             if len(builds)==3 and all(isinstance(b,(int,float)) and math.isfinite(b) and b>=0 for b in builds):bm.append(stats.median(builds))
@@ -173,7 +181,7 @@ def render_table(template,rows,geometry):
         if row['group']!=previous:
             label={1:'Historical reporting protocol (V)',2:'Partial or nonnumeric current outcomes',3:'Partial or nonnumeric historical outcomes (V)'}[row['group']]
             body.append(r'\midrule\multicolumn{5}{@{}l}{\textit{'+label+r'}}\\'+'\n');previous=row['group']
-        f=''.join(c for c in 'CFTEMDUSPNV' if c in row['flags'])
+        f=''.join(c for c in 'CBRFTEMDUSPNV' if c in row['flags'])
         body.append(r'\result{'+str(row['id'])+'}{'+ms(row['query'])+'}{'+ms(row['build'])+'}{'+str(row['runs'])+'/'+str(row['required'])+'}{'+f+'}\n')
     body.append(r'\bottomrule\end{tabular*}\endgroup'+'\n')
     partial=[r for r in rows if (r['query'] is None or r['build'] is None) and r['notes']]
@@ -226,7 +234,7 @@ def generate(root,output,modular=None,cache_dir=None):
 The Runs column counts final repetitions with numeric query timings. Its denominator is the three or fifteen timings required for a configuration median, not a claim that every physical attempt occurred. A partial set never forms a median. Individual available query/construction timings are listed below incomplete rows. A value shown as $<0.001$ is positive; missing values are shown as --.
 
 \medskip
-\textbf{Flags.} C denotes a recorded integer-query/count mismatch or a batch-output count different from the retained exact-scan control. Matching counts do not prove equal output sets. F denotes a recorded failed or excluded correctness admission; timings are retained. T denotes a timeout or timeout-related skipped outcome; E an error; M a memory limit; D an unsupported dimension; U an unsupported input; S screening-related skipping; P missing repetitions in the selected version; N a missing instance record.
+\textbf{Flags.} C marks a row whose answer count differs from the exact scan on the same instance and repetition, or whose native payload identifies a failed query. B marks an archived batch disagreement, which can include rows that matched the scan. R marks a timed repetition lacking a comparable count or an unambiguous scan reference. F marks failed or excluded correctness admission. T denotes a timeout or timeout-related skip, E an error, M a memory limit, D an unsupported dimension, U an unsupported input, S a screening skip, P missing repetitions, and N a missing instance record.
 
 \medskip
 \textbf{Protocol versions.} V marks historical-protocol values. They describe the earlier benchmark and appear in a separate group; they are not current-native head-to-head results. When the current version lacks three numeric query timings and a complete historical result is available, we show that historical result. Partial results are shown only when no complete historical result is available. Every input-instance median uses a single selected source version. Screening and repeated captures are not extra final repetitions.

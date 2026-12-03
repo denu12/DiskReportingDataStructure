@@ -1,0 +1,18 @@
+# Checking the manuscript against the archive
+
+The [configuration tables](../results-tables/README.md) include all 427 configurations. For the comparisons below, run the [current-native analysis](PAPER-RESULTS.md) with the square companion. The analysis writes its products even when it exits 2 because 1,454 higher-dimensional pairs lack current-version evidence.
+
+## Answer counts and high-dimensional completion
+
+1. The selected implementations agreed on many workloads. One graph workload gives a counterexample to universal agreement. On the [six-dimensional graph instance](../campaigns/ESA_graph_embeddings/suites/graph-n9994-14dd4dec/parameter-configurations/d6/input-instances/export-9184-at-710), original SPRK reported 527,297 points across the query batch. Adapted SPRK and the exact scan each reported 527,296. Compare their records for the same repetition in `disk/selected-runs.jsonl`. A batch total cannot identify which query or point accounts for the difference.
+2. VP-tree and ParGeo tied for second by completion on the 30 instances in 96–960 dimensions. Each completed 15. The five leaders each completed 20. See the completion check in `disk/claim-checks.json`.
+
+## Reading the comparisons
+
+The table flag **B** records a disagreement somewhere in an archived batch. **C** identifies an implementation whose count differed from the exact scan on the same instance and repetition, or whose payload identifies a failed query. **R** means a timed repetition lacked a comparable count or an unambiguous exact-scan reference. For example, on the first repetition of planar normal–normal, target 1, seed 1, the scan and Morton both returned 835 points, and Pkd returned 1,066. The batch flag alone cannot tell these rows apart. **V** marks a complete historical selection or a row containing historical values. The standalone supplement and the current-native analysis make different selections.
+
+The disk–square comparison includes both Morton implementations and timed results with correctness flags. The paired CSV gives the recorded status and correctness admissions for each geometry. Each rank uses the same timed competitors on the same input instance in both geometries. In 2D the ranks were identical for 3,707 of 10,701 pairs and within one place for 6,538. In 3D the corresponding counts were 1,917 and 3,127 of 4,484. The median absolute change was one place in each dimension. See `disk-square-ranks.json` for denominators and `disk-square-comparison.csv` for individual pairs and mean output sizes. Disks and boxes can report different points, so these measurements alone do not quantify adapter overhead.
+
+The companion square supplement uses its earlier flag legend, in which C can also denote a batch disagreement. Use the B/C/R legend above only for the disk supplement. The square guide also quotes an earlier plan and points to external geography downloads. For this release the [bundled geography pool](../snapshots/geography-large/README.md) recreates all 100 original geographic inputs offline.
+
+The primary plan contains 34,821 disk and 16,065 square implementation–instance pairs including controls, for 152,658 scheduled repetitions. Excluding the 819 disk control pairs gives 150,201 scheduled repetitions in the manuscript comparison. A scheduled repetition can end in a timeout or another nonnumeric outcome. The archived build and query timers alone do not establish the manuscript’s 31-day machine wall-time lower bound. That requires an accounting of elapsed intervals for retained work, including applicable screening, without double-counting overlaps or counting superseded experiments.

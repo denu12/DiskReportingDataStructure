@@ -45,7 +45,7 @@ python3 -m venv .venv
 python3 -m pip install -r tools/esa/requirements.txt
 rustup toolchain install 1.99.0 --profile minimal
 export RUSTUP_TOOLCHAIN=1.99.0
-audit_dir="$PWD/reproduction-$(date -u +%Y%m%dT%H%M%SZ)"
+audit_dir="${TMPDIR:-/tmp}/reproduction-$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$audit_dir"
 ```
 

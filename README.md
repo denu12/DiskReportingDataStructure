@@ -9,6 +9,8 @@ Research code and experiments for **Practical Distance Reporting by Sorting Alon
 Open the [combined PDF](results.pdf), browse the individual configuration PDFs through the index above, or use the [editable LaTeX source](results.tex). All files are included in the repository download; no installation or experiment execution is required to inspect them.
 The report uses complete historical results when current results are partial. Historical-protocol values are marked V and kept separate from current-native comparisons. Partial results are shown only when no complete historical result is available. The compiler-only SPRK variant is excluded.
 
+See the [checks against the manuscript](docs/REVIEW-CHECKS.md) for answer counts, completion rates and the disk–square comparison.
+
 Regenerate from the published archives without launching experiments:
 
 ```sh
@@ -25,7 +27,7 @@ Start with the [complete reproduction guide](docs/REPRODUCING.md). Use sibling
 and activate the pinned Python/Rust environment described there.
 
 ```sh
-audit_dir="$PWD/reproduction-$(date -u +%Y%m%dT%H%M%SZ)"
+audit_dir="${TMPDIR:-/tmp}/reproduction-$(date -u +%Y%m%dT%H%M%SZ)"
 mkdir -p "$audit_dir"
 # Offline analysis of archived observations; no benchmarks or native build.
 python3 -m venv .venv-analysis
@@ -34,7 +36,8 @@ python3 -m venv .venv-analysis
 # Explicit historical archive selection, in a different empty output directory.
 .venv-analysis/bin/python tools/paper_results.py --selection-contract historical --output "$audit_dir/paper-historical" --companion ../square
 
-# Real native builds and a separate real-input startup audit.
+# Before continuing, provision the native toolchain and prepare both input roots
+# following docs/REPRODUCING.md and docs/INPUT-REPRODUCTION.md.
 python3 reproduce.py build --square ../square --report-dir "$audit_dir/build"
 python3 tools/bind_disk_operations.py --disk . --square ../square --build-report "$audit_dir/build" --include-square --output "$audit_dir/reviewed-operations.json"
 challenge=$(python3 -c 'import secrets; print(secrets.token_hex(16))')
@@ -84,7 +87,7 @@ snapshot are recorded in [publication status](docs/PUBLICATION.md).
 
 ## Start here
 
-- **Sugiuraâ€“Ishikawa original implementation:** [upstream PostgreSQL code](src/third_party/psql-refine-z-range/), included unchanged as a pinned Git submodule. Initialise it with `git submodule update --init src/third_party/psql-refine-z-range`. The `postgres_zrange` adapter runs their unchanged SQL with a PostgreSQL B-tree and exact distance filtering. See [PostgreSQL setup and timing](docs/POSTGRESQL.md). See [third-party credits](docs/THIRD_PARTY.md#sugiuraishikawa-z-ordered-range-refinement).
+- **Sugiura–Ishikawa original implementation:** [upstream PostgreSQL code](src/third_party/psql-refine-z-range/), included unchanged as a pinned Git submodule. Initialise it with `git submodule update --init src/third_party/psql-refine-z-range`. The `postgres_zrange` adapter runs their unchanged SQL with a PostgreSQL B-tree and exact distance filtering. See [PostgreSQL setup and timing](docs/POSTGRESQL.md). See [third-party credits](docs/THIRD_PARTY.md#sugiuraishikawa-z-ordered-range-refinement).
 
 - **Our code:** Morton variants and tests in [2d](src/morton/2d/README.md), [3d](src/morton/3d/README.md), [d_dim](src/morton/d_dim/README.md), and [dynamic](src/morton/dynamic/README.md).
 - **Use an index directly:** [standalone 2D example](docs/MORTON.md) and [Morton directory guide](src/morton/README.md).
@@ -93,7 +96,7 @@ snapshot are recorded in [publication status](docs/PUBLICATION.md).
 
 ## Recorded measurements
 
-The [completed3D native-reporting repair](measurements/2026-12-03-native-reporting-3d/README.md) publishes267 successful final runs across89 disk implementation–instance pairs. All3D current-version provenance gaps are repaired;1,454 higher-dimensional pairs remain queued. This shared disk snapshot preserves geometry and does not replace square timings.
+The [completed 3D native-reporting repair](measurements/2026-12-03-native-reporting-3d/README.md) publishes 267 successful final runs across 89 disk implementation–instance pairs. All 3D current-version provenance gaps are repaired. The 1,454 higher-dimensional pairs remain open. This shared disk snapshot preserves geometry and does not replace square timings.
 
 The latest [full 3D Indexicon MBR R-tree rerun](measurements/2026-12-03-mbr-3d/README.md) adds 630 successful final runs across all 210 primary 3D instances. Current profiles and instance indexes select the updated MBR version, with three final repetitions per instance.
 
@@ -152,7 +155,7 @@ only in the build environment were read from benchmark-host's pinned dependency 
 | Morton (d-dimensional) | [This repository](src/morton/d_dim/morton_d_dim.cc) | C++ | 324 | Integer points |
 | Morton (plus, d-dimensional) | [Local C++ implementation of ESA MortonPlus](src/morton/d_dim/mortonplus_d_dim.hpp) | C++ | 348 | Integer points |
 | SPRK (original) | [SPRK 0.2.0](https://github.com/wembed-pdf/sprk) | Rust | 3,237 (library) | Point indices |
-| SPRK (adapted, 2D) | [ESA authorsâ€™ adaptation](https://github.com/TrueDoctor/DiskReportingDataStructure/tree/sprk-exact-point-reporting) | Rust | 3,625 (library + extension) | Integer points |
+| SPRK (adapted, 2D) | [ESA authors’ adaptation](https://github.com/TrueDoctor/DiskReportingDataStructure/tree/sprk-exact-point-reporting) | Rust | 3,625 (library + extension) | Integer points |
 | SPRK (adapted, 3D) | [Local 3D extension](src/third_party/esa2026/sprk/src/integer_reporting_3d.rs) | Rust | 3,789 (library + extensions) | Integer points |
 | SPRK (native f64, exact d-dimensional) | [Native-tree bridge](src/runner/dimensional/sprk_ddim/main.rs) | Rust | Not included in the October source-size snapshot | Integer points after timed exact filtering |
 | Indexicon (ten variants) | [Pinned headers and adapter guide](docs/INDEXICON.md) | C++ | Not included in the October source-size snapshot | Original point IDs after exact disk/ball filtering |
@@ -166,7 +169,7 @@ only in the build environment were read from benchmark-host's pinned dependency 
 | Pkd-tree | [Upstream source](https://github.com/ucrparlay/Pkd-tree/tree/62c8839aa6e87b8cbf652a341a472f1fcf789ec0/include) | C++ | 2,813 (component) | Points, then disk filtering |
 | PAM (repaired) | [Upstream source](https://github.com/cmuparlay/PAM/tree/3574543ad84c34acb22edbeecb9d11a97a5eb87d) | C++ | 3,218 (component) | Coordinate pairs, then disk filtering |
 | ParGeo | [Upstream source](https://github.com/wangyiqiu/pargeo/tree/b87077ca253d28595e6887bb369501a64774712a) | C++ | 698 (component) | Point indices |
-| Chan (adapted) | [Chanâ€™s SSS source](src/third_party/chan_sss/sss-original.cc) | C++ | 98 | Original point IDs; fixed-radius adaptation of the original SSS search |
+| Chan (adapted) | [Chan’s SSS source](src/third_party/chan_sss/sss-original.cc) | C++ | 98 | Original point IDs; fixed-radius adaptation of the original SSS search |
 | STANN (adapted) | [Recovered STANN source](src/third_party/stann/upstream) | C++ | 6,204 (headers) | Original point IDs; fixed-box traversal and exact ball filter |
 | ANN | [ANN](https://www.cs.umd.edu/~mount/ANN/) | C++ | 5,496 (library) | Point indices |
 | nanoflann | [Vendored upstream header](src/third_party/esa2026/nanoflann.hpp) | C++ | 2,721 | Point indices and squared distances |
@@ -192,8 +195,8 @@ only in the build environment were read from benchmark-host's pinned dependency 
 | libspatialindex STR | [libspatialindex](https://github.com/libspatialindex/libspatialindex) | C++ | 28,316 (shared library) | Point indices |
 | Brute force (2D control) | [This repository](src/app/algorithms/static/naive.hh) | C++ | 21 | Integer points |
 | Brute force (dimensional control) | [Python runner](src/runner/dimensional/python_check.py) | Python | 57 (shared runner; scan is one expression) | Point indices |
-| PMQ â€” integration blocked | [Original PMQ](https://github.com/cicerolp/pmq) | C++ | 648 (PMQ.h only) | Records through a callback; external PMA dependency missing |
-| Sugiuraâ€“Ishikawa PostgreSQL Z-range refinement | [Original PostgreSQL implementation](https://github.com/dbgroup-nagoya-u/psql-refine-z-range) | PL/pgSQL | 575 (SQL functions) | Point IDs through the database adapter; original SQL returns interval endpoints |
+| PMQ — integration blocked | [Original PMQ](https://github.com/cicerolp/pmq) | C++ | 648 (PMQ.h only) | Records through a callback; external PMA dependency missing |
+| Sugiura–Ishikawa PostgreSQL Z-range refinement | [Original PostgreSQL implementation](https://github.com/dbgroup-nagoya-u/psql-refine-z-range) | PL/pgSQL | 575 (SQL functions) | Point IDs through the database adapter; original SQL returns interval endpoints |
 
 Morton is the former Morton (compiler SIMD), promoted without changing its
 four-cell search or reporting semantics. The old scalar Morton and experimental
@@ -228,7 +231,7 @@ notes](docs/MORTONPLUS-VERSIONS.md) for the lock, APIs, and validation.
 
 ## Campaigns and experimental setup
 
-The experiment hierarchy follows the paper: **campaign â†’ suite â†’ parameter configuration â†’ input instance â†’ run**. Browse [campaigns/](campaigns/README.md), including the original instance IDs and retained run timings. Native search code, prepared input identities and raw measurement files are unchanged.
+The experiment hierarchy follows the paper: **campaign → suite → parameter configuration → input instance → run**. Browse [campaigns/](campaigns/README.md), including the original instance IDs and retained run timings. Native search code, prepared input identities and raw measurement files are unchanged.
 
 ```sh
 python run_benchmark.py --campaign static

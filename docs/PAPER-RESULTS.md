@@ -36,7 +36,7 @@ source selection. Its outputs are labeled historical and written separately.
 It can complete while the current-native export remains incomplete. Neither a
 shared historical run label nor the mere presence of a numeric payload proves
 the adapter version; eligibility uses reviewed source and per-repetition input,
-program and dispatch evidence. The completed3D repair supplies all89 previously missing current-version pairs; imported3D full-field ranks can now use those measurements. The remaining1,454 gaps are higher-dimensional. Partial-population ranks are not complete comparison ranks.
+program and dispatch evidence. The completed 3D repair supplies all 89 previously missing current-version pairs; imported 3D full-field ranks can now use those measurements. The remaining 1,454 gaps are higher-dimensional. Partial-population ranks are not complete comparison ranks.
 
 `current_native` certifies reporting-output eligibility, not zero wrapper
 overhead or that every check is outside timing. The retained
@@ -73,7 +73,9 @@ listed as explanatory vector assets rather than results regenerated from timings
   values remain separate, with matches, rounded matches, discrepancies or a
   precise reason why a claim has not been established.
 - `disk-square-comparison.csv` when a companion is supplied: paired case/version
-  identities and measured disk-to-box query ratios. The two geometries can report
+  identities, output sizes, query-time ratios and ranks within common timed competitors.
+  The companion product `disk-square-ranks.json` counts identical ranks and changes
+  of at most one place for each dimension. The two geometries can report
   different numbers of points; this ratio alone does not isolate adapter cost.
 - `coverage-gaps.json`: each selected pair without a complete numeric timing,
   including the exact declared source and missing-repetition/timeout/error status.

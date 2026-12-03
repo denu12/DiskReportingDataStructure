@@ -8,6 +8,17 @@ def outcome(rep,query,build,status='success'):
     return dict(repetition=rep,status=status,result=dict(query_seconds=query,build_seconds=build))
 
 class ReportMath(unittest.TestCase):
+    def test_batch_flag_distinguishes_matching_different_and_missing_scan(self):
+        records = [outcome(i, 1, 2, 'answer_count_mismatch') for i in range(3)]
+        for record, total in zip(records, (835, 1066, 835)):
+            record['result']['answers'] = total
+        from results_report import flags
+        self.assertEqual(flags(records[0], 835), {'B'})
+        self.assertEqual(flags(records[1], 835), {'B', 'C'})
+        self.assertEqual(flags(records[2]), {'B', 'R'})
+        instances, choices = self.fixture([records])
+        choices['fixture', '0']['library']['reference'] = {'0': 835, '1': 1066, '2': 835}
+        self.assertEqual(table_rows(instances, choices, {'library': 1})[0]['flags'], {'B'})
     def test_complete_history_replaces_partial_current_without_mixing(self):
         current=[outcome(0,100,200)]
         history=[outcome(j,j+1,j+2) for j in range(3)]
