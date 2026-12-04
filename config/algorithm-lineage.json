@@ -1,0 +1,21 @@
+{
+  "date": "2026-10-15",
+  "Morton": {
+    "implementation": "compiler-vectorized 32-point scan",
+    "historical_measurement_id": "MortonAutoSIMD",
+    "historical_campaign": "morton-auto-simd-pair-2d-20261015",
+    "warning": "Historical measurements with ID Morton before this promotion are the previous scalar version; do not pool them.",
+    "archived_scalar_source_removed": "archive/2026-10-15-morton-ablation/morton.cc"
+  },
+  "Morton3D": {
+    "implementation": "readable compiler-vectorized 3D Morton",
+    "version": "2026-10-15",
+    "warning": "Earlier Morton3D measurements use the retired handwritten AVX2 implementation; do not pool old and new series.",
+    "previous_source_removed": "archive/2026-10-15-morton-3d/morton3D.cc"
+  },
+  "MortonPlus3D": {
+    "implementation": "AVX-512 rank/filter/output; 512-point split cutoff",
+    "version": "2026-10-15",
+    "previous_source_removed": "archive/2026-10-15-morton-3d/mortonplus3d.hpp"
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "policy_release": "2026-12-03/native-contract-r3",
+  "manuscript_revision_checked": "618ac9233b7a5a19ea89ca37731d5823962738be",
+  "baseline_status": "New explicit artifact curation policy. Source choice is based on declared full campaigns, implementation lineage and completed exports, independently of timing values. This does not prove which historical source every manuscript calculation originally used; numerical drift is reported.",
+  "precedence": [
+    "explicit current-result-profiles.json case",
+    "reviewed published planar/higher-dimensional case selection",
+    "exact archived replacement-queue plan scope",
+    "declared archived baseline",
+    "only retained source"
+  ],
+  "policy": "Select a source before inspecting its times. Never pool source versions, choose the fastest run, or borrow historical timings after a selected failure. Ambiguous sources remain unresolved.",
+  "archived_baselines": [
+    {
+      "campaigns": [
+        "Static3D",
+        "input_scaling_3d",
+        "radius_scaling_3d"
+      ],
+      "algorithms": [
+        "Morton3D",
+        "MortonPlus3D",
+        "ann_fr",
+        "esa_sprk_CHEATING_IDS_ONLY",
+        "esa_sprk_RUST_EXACT_3D"
+      ],
+      "source_run": "original-all-3d-20261015",
+      "evidence": [
+        "config/algorithm-lineage.json: 15 October Morton3D/Plus3D versions supersede earlier intrinsics versions",
+        "manuscript synthetic-dimension bars independently match this baseline; current adapter replacements override it"
+      ]
+    },
+    {
+      "campaigns": [
+        "ESA_clustering",
+        "ESA_graph_embeddings",
+        "ESA_high_dimensional",
+        "ESA_uniform_points"
+      ],
+      "algorithms": [
+        "pgm_multidimensional"
+      ],
+      "source_run": "reporting-adapted-d-dim-20261023",
+      "evidence": [
+        "docs/REPORTING-ADAPTATIONS.md: 23 October reporting adaptation replaces older unsupported PGM adapter outcomes; no older unsupported fallback"
+      ]
+    },
+    {
+      "campaigns": [
+        "ESA_clustering",
+        "ESA_graph_embeddings",
+        "ESA_high_dimensional",
+        "ESA_uniform_points"
+      ],
+      "algorithms": [
+        "morton_d_dim"
+      ],
+      "source_run": "morton-ddim-fast-20261012-d-dim",
+      "evidence": [
+        "Published _queue-morton-ddim-fast-20261012/export/summary.json explicitly names this completed algorithm/run and coverage; preserved in measurements/2026-11-03/current/_queue-morton-ddim-fast-20261012/export.jsonl.gz",
+        "Frozen completed generic Morton baseline; later adapter profiles do not borrow its timings"
+      ]
+    },
+    {
+      "campaigns": [
+        "ESA_clustering",
+        "ESA_graph_embeddings",
+        "ESA_high_dimensional",
+        "ESA_uniform_points"
+      ],
+      "algorithms": [
+        "ann_fr",
+        "boost_lin",
+        "boost_quad",
+        "boost_star",
+        "brute_force",
+        "cgal_kd",
+        "esa_sklearn_kd",
+        "esa_sklearn_ball",
+        "esa_snn",
+        "esa_nanoflann"
+      ],
+      "source_run": "ddim-all-three-sprk-20261012-v2",
+      "evidence": [
+        "Archived plan declares a three-repetition campaign, capabilities and supersession intent; a plan is not evidence that paused or missing finals occurred.",
+        "Historical as-written baseline only: current_native applies per-case plan/input/version eligibility, preserves native Boost points and proven follow-ups, and exposes remaining pre-native/missing outcomes as contract gaps. No timing-based selection or older-success fallback."
+      ]
+    }
+  ],
+  "replacement_queue_plans": [
+    {
+      "source_run": "_queue-disk-remaining-260-20261123",
+      "path": "_queue-disk-remaining-260-20261123/plan.json",
+      "matching": "pairs",
+      "evidence": "config/disk-remaining-260-20261123.json; explicit exact-case replacement/follow-up scope"
+    },
+    {
+      "source_run": "_queue-disk-version-repair-20261123",
+      "path": "_queue-disk-version-repair-20261123/plan.json",
+      "matching": "pairs",
+      "evidence": "docs/RESULT-VERSIONS.md newer-version reruns only; exact archived plan pairs define the repaired native versions"
+    },
+    {
+      "source_run": "_queue-measure-inexact-and-ddim-20261120",
+      "path": "_queue-measure-inexact-and-ddim-20261120/plan.json",
+      "matching": "campaign_algorithm_groups",
+      "evidence": "measurements/2026-11-22/README.md and archived plan: native-output reruns and MortonPlus/native SPRK dimensional measurements; superseded by later exact-case profiles/plans first"
+    }
+  ],
+  "measured_algorithm_aliases": {
+    "chan_sss_ddim_MANUALLY_ADAPTED": {
+      "measured_algorithm": "chan_sss",
+      "evidence": "tools/original_runner.py REPORTING routes both names to the same current original reporting adaptation; docs/REPORTING-ADAPTATIONS.md and config/reporting-validation.json"
+    },
+    "stann_fr_ddim_MANUALLY_ADAPTED": {
+      "measured_algorithm": "stann_fr",
+      "evidence": "tools/original_runner.py REPORTING routes both names to the same current original reporting adaptation; docs/REPORTING-ADAPTATIONS.md and config/reporting-validation.json"
+    }
+  },
+  "selected_figure_families": [
+    "MortonPlus",
+    "SPRK adapted",
+    "PGM",
+    "Morton",
+    "SPRK original",
+    "CGAL k-d",
+    "Kiddo",
+    "Boost linear",
+    "Adaptive k-d"
+  ],
+  "representative_boost": "boost_lin",
+  "representative_evidence": "Manuscript Table good_competitors and its explanatory paragraph select Boost linear by the overall planar ranking. Other variants remain in the full ranking population.",
+  "timed_statuses": [
+    "success",
+    "incorrect",
+    "answer_count_mismatch"
+  ],
+  "repetitions_required": 3,
+  "ties": "average rank for exactly equal numeric scores; no rounding before ranking",
+  "configuration_reduction": "median of three final repetitions per instance, then median of the five seed-instance medians",
+  "construction_reduction": "arithmetic mean of the per-instance construction medians across the stated campaign cohort",
+  "headline_ranking": "geometric mean of per-instance query medians on the complete common instance intersection",
+  "failure_policy": "No numeric score for timeout, unsupported, build error, missing repetition, unresolved source or nonpositive/nonfinite timing. Incorrect but timed results retain their correctness flags and are explicitly counted.",
+  "output_size": "answers divided by queries is a mean per query, not a median; native batches do not generally retain each query's count",
+  "default_selection_contract": "current_native",
+  "historical_mode": "Explicit --selection-contract historical preserves the prior source choices for as-written reproduction; these are not relabelled current-native outputs.",
+  "native_reporting_contract": {
+    "primary_source": "ddim-all-three-sprk-20261012-v2",
+    "scope": "Imported dimensional broad-baseline rule only; preserve independently curated later current versions and native Boost point reporting",
+    "source_snapshots": [
+      {
+        "path": "config/reporting-contract-sources/native-python.py",
+        "sha256": "1be498545dde1e4f14e9678750ee6a9abf7a8d2301530fe30be84a101aaa3f25"
+      },
+      {
+        "path": "config/reporting-contract-sources/primary-foreign.cpp",
+        "sha256": "a811c36bec5a2a66d52895def0a7511ee89dde5b1ed42197383fdd460b860fbd"
+      },
+      {
+        "path": "config/reporting-contract-sources/primary-python.py",
+        "sha256": "ccaae3ee197da3d54fa1f5fd1c854ef3a4cc747f03d053860f333adeb4838e80"
+      }
+    ],
+    "native_python_sha256": "1be498545dde1e4f14e9678750ee6a9abf7a8d2301530fe30be84a101aaa3f25",
+    "followup": {
+      "bundle": "measurements/2026-12-01/current/_metadata.jsonl.gz",
+      "plan": "_queue-timeout-repeats-20261124/plan.json",
+      "hashes": "_queue-timeout-repeats-20261124/source-and-binary-sha256.json",
+      "jobs": "_queue-timeout-repeats-20261124/jobs.jsonl"
+    },
+    "primary_provenance": {
+      "bundle": "measurements/2026-11-03/current/_metadata.jsonl.gz",
+      "source_hashes": "_queue-ddim-all-three-sprk-20261012/source-sha256.json",
+      "binary_hashes": "_queue-ddim-all-three-sprk-20261012/binary-sha256.json",
+      "foreign_sha256": "a811c36bec5a2a66d52895def0a7511ee89dde5b1ed42197383fdd460b860fbd",
+      "boost_binary_sha256": "540a2bd6d0d815d5a4e0b2d17903de4ed250c8ab983107be445350857716bff7"
+    },
+    "failure_policy": "Require complete exact per-repetition plan/input/version evidence. Preserve native terminal outcomes including all-timeout cases; never fill their times from older versions. Unproved primary reporting modes become explicit current-native contract gaps."
+  }
+}

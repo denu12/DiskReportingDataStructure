@@ -1,0 +1,144 @@
+{
+  "started_utc": "2026-12-01T08:37:59.564862+00:00",
+  "cpu": 0,
+  "nice": 19,
+  "io_priority": "idle",
+  "input_files_read": false,
+  "trimmed_partial_tails": [],
+  "finished_utc": "2026-12-01T08:37:59.956183+00:00",
+  "queues": {
+    "_queue-timeout-repeats-20261124": {
+      "files": 6,
+      "bytes": 4616911,
+      "recorded_rows": 2847,
+      "outcomes": {
+        "timeout": 2227,
+        "success": 582,
+        "error": 38
+      },
+      "status": {
+        "status": "complete",
+        "cpu": 1,
+        "workers": 1,
+        "counts": {
+          "timeout": 2227,
+          "success": 582,
+          "error": 38
+        },
+        "updated_unix": 1795974356.5086534,
+        "after_service": "drr-disk-remaining-260-20261123.service",
+        "total_jobs": 2847,
+        "completed_repetitions": 2847,
+        "all_requested_attempts_recorded": true,
+        "cleanup_overlap_rechecked": true
+      }
+    },
+    "_queue-kiddo-f64-20261129": {
+      "files": 6,
+      "bytes": 2896075,
+      "recorded_rows": 2457,
+      "outcomes": {
+        "success": 2391,
+        "timeout": 66
+      },
+      "status": {
+        "status": "complete",
+        "cpu": 1,
+        "workers": 1,
+        "updated_unix": 1796000244.918298,
+        "completed": 2457,
+        "total_jobs": 2457,
+        "counts": {
+          "success": 2391,
+          "timeout": 66
+        }
+      }
+    },
+    "_queue-nabo-reporting-20261129": {
+      "files": 7,
+      "bytes": 2932817,
+      "recorded_rows": 2457,
+      "outcomes": {
+        "success": 2403,
+        "timeout": 54
+      },
+      "status": {
+        "status": "complete",
+        "cpu": 1,
+        "workers": 1,
+        "updated_unix": 1796025885.0303705,
+        "completed": 2457,
+        "total_jobs": 2457,
+        "counts": {
+          "success": 2403,
+          "timeout": 54
+        }
+      }
+    },
+    "_queue-sprk-original-highdim-20261129": {
+      "files": 8,
+      "bytes": 121201,
+      "recorded_rows": 105,
+      "outcomes": {
+        "success": 75,
+        "timeout": 30
+      },
+      "status": {
+        "status": "complete",
+        "cpu": 1,
+        "workers": 1,
+        "updated_unix": 1796034370.1678267,
+        "completed": 105,
+        "total_jobs": 105,
+        "counts": {
+          "success": 75,
+          "timeout": 30
+        }
+      }
+    },
+    "_queue-runner-dimensions-20261129": {
+      "files": 6,
+      "bytes": 2530158,
+      "recorded_rows": 2169,
+      "outcomes": {
+        "success": 1457,
+        "error": 15,
+        "timeout": 322,
+        "unsupported_dimension": 375
+      },
+      "status": {
+        "status": "final",
+        "cpu": 1,
+        "workers": 1,
+        "updated_unix": 1796114211.1308172,
+        "completed": 2169,
+        "total_jobs": 2562,
+        "algorithm": "boost_lin",
+        "case": "fmn_r1000",
+        "repetition": 2
+      }
+    },
+    "_source-cleanup-20261125": {
+      "files": 4,
+      "bytes": 29805,
+      "status": {
+        "status": "complete",
+        "after_service": "drr-nabo-reporting-20261129.service",
+        "cpu": 1,
+        "workers": 1,
+        "result": "timeout",
+        "replaced_observations": 1
+      }
+    },
+    "_mortonsimd-removal-20261129": {
+      "files": 3,
+      "bytes": 3517,
+      "status": {
+        "status": "complete",
+        "cpu": 1,
+        "workers": 1,
+        "replaced_observations": 3
+      }
+    }
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "verified_bundles": 1,
+  "verified_records": 40,
+  "compressed_bytes": 1086159,
+  "capture_started_utc": "2026-11-30T11:50:49.905759+00:00",
+  "capture_finished_utc": "2026-11-30T11:50:51.356913+00:00",
+  "failures": [],
+  "sensitive_paths": [],
+  "jsonl_artifacts": [
+    {
+      "source": "current",
+      "path": "_queue-kiddo-f64-20261129/jobs.jsonl",
+      "rows": 2457,
+      "invalid_lines": 0,
+      "outcomes": {
+        "final:success": 2391,
+        "final:timeout": 66
+      },
+      "algorithms": [
+        "esa_kiddo"
+      ]
+    },
+    {
+      "source": "current",
+      "path": "_queue-nabo-reporting-20261129/jobs.jsonl",
+      "rows": 2457,
+      "invalid_lines": 0,
+      "outcomes": {
+        "final:success": 2403,
+        "final:timeout": 54
+      },
+      "algorithms": [
+        "esa_nabo"
+      ]
+    },
+    {
+      "source": "current",
+      "path": "_queue-runner-dimensions-20261129/jobs.jsonl",
+      "rows": 527,
+      "invalid_lines": 0,
+      "outcomes": {
+        "final:success": 131,
+        "final:error": 5,
+        "final:timeout": 16,
+        "final:unsupported_dimension": 375
+      },
+      "algorithms": [
+        "boost_lin",
+        "boost_quad",
+        "boost_star",
+        "esa_grid",
+        "esa_neighbourhood",
+        "esa_orthtree",
+        "esa_snn_rust",
+        "esa_vptree",
+        "pargeo",
+        "pgm_multidimensional",
+        "psi_orth"
+      ]
+    },
+    {
+      "source": "current",
+      "path": "_queue-sprk-original-highdim-20261129/jobs.jsonl",
+      "rows": 105,
+      "invalid_lines": 0,
+      "outcomes": {
+        "final:success": 75,
+        "final:timeout": 30
+      },
+      "algorithms": [
+        "esa_sprk_CHEATING_IDS_ONLY"
+      ]
+    },
+    {
+      "source": "current",
+      "path": "_queue-timeout-repeats-20261124/jobs.jsonl",
+      "rows": 2832,
+      "invalid_lines": 0,
+      "outcomes": {
+        "final:timeout": 2218,
+        "final:success": 576,
+        "final:error": 38
+      },
+      "algorithms": [
+        "ann_fr",
+        "boost_lin",
+        "boost_quad",
+        "boost_star",
+        "brute_force",
+        "cgal_kd",
+        "cgal_rt",
+        "esa_grid",
+        "esa_nanoflann",
+        "esa_neighbourhood",
+        "esa_orthtree",
+        "esa_sklearn_ball",
+        "esa_sklearn_kd",
+        "esa_snn",
+        "esa_snn_rust",
+        "esa_sprk_CHEATING_IDS_ONLY",
+        "esa_sprk_RUST_EXACT_DDIM",
+        "esa_vptree",
+        "indexicon_kdtree_adaptive",
+        "indexicon_kdtree_longest_axis",
+        "indexicon_kdtree_round_robin",
+        "indexicon_rtree_mbr",
+        "indexicon_rtree_point",
+        "lsi_rstar",
+        "lsi_str",
+        "psi_kd",
+        "thst_quad",
+        "thst_rtree"
+      ]
+    }
+  ],
+  "queue_statuses": [
+    {
+      "source": "current",
+      "path": "_mortonsimd-removal-20261129/status.json",
+      "status": "complete"
+    },
+    {
+      "source": "current",
+      "path": "_queue-kiddo-f64-20261129/build-status.json"
+    },
+    {
+      "source": "current",
+      "path": "_queue-kiddo-f64-20261129/status.json",
+      "status": "complete",
+      "completed": 2457,
+      "total_jobs": 2457
+    },
+    {
+      "source": "current",
+      "path": "_queue-nabo-reporting-20261129/build-status.json"
+    },
+    {
+      "source": "current",
+      "path": "_queue-nabo-reporting-20261129/status.json",
+      "status": "complete",
+      "completed": 2457,
+      "total_jobs": 2457
+    },
+    {
+      "source": "current",
+      "path": "_queue-runner-dimensions-20261129/build-status.json"
+    },
+    {
+      "source": "current",
+      "path": "_queue-runner-dimensions-20261129/status.json",
+      "status": "final",
+      "completed": 527,
+      "total_jobs": 2562
+    },
+    {
+      "source": "current",
+      "path": "_queue-sprk-original-highdim-20261129/status.json",
+      "status": "complete",
+      "completed": 105,
+      "total_jobs": 105
+    },
+    {
+      "source": "current",
+      "path": "_queue-timeout-repeats-20261124/status.json",
+      "status": "complete",
+      "total_jobs": 2847
+    },
+    {
+      "source": "current",
+      "path": "_source-cleanup-20261125/overlap-rerun-status.json",
+      "status": "complete"
+    }
+  ]
+}
