@@ -296,7 +296,131 @@
           "finished_unix": 1796286016.4438612
         },
         "source": {
-          "bundle": "measurements/2026-12-03-native-reporting-progress-084047/current/_queue-native-reporting-repair-20261203/ESA_graph_embeddings.jsonl.gz",
+          "bundle": "measurements/2026-12-04-native-reporting-final/current/_queue-native-reporting-repair-20261203/ESA_graph_embeddings.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_graph_embeddings/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8751@510_dim-12",
+          "algorithm": "ann_fr",
+          "repetition": 1,
+          "dimension": 12,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796291491.605983,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+          "expected_output_contract": "point_ids_only",
+          "output_contract": "point_ids_only",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/bin/check_ann",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "ann_fr",
+            "--bench"
+          ],
+          "program_sha256": "87bd0f7d1a3167371fe86e1182d1d5e320870e43bab6d472a23a66b8d1163210",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "dimension": 12,
+            "queries": 10087,
+            "answers": 1199886,
+            "build_seconds": 0.426094,
+            "query_seconds": 30.7159,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_ann_indices",
+            "membership_contract": "original_f64_api"
+          },
+          "wall_seconds": 31.3429274559021,
+          "native_output_path": "ESA_graph_embeddings/native/ann_fr/4583a8559e1314094c7772c9.json",
+          "native_output_sha256": "2f5de0845fe919077798aeb6abcbe53b82ffc86fc19b4b2d4f06f702b8b66cb8",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+            "dimension": 12,
+            "n": 998525,
+            "queries": 10087,
+            "inode": 6396906,
+            "size": 48574788,
+            "mtime_ns": 1791392302752745252,
+            "error": null
+          },
+          "finished_unix": 1796291522.9493787
+        },
+        "source": {
+          "bundle": "measurements/2026-12-04-native-reporting-final/current/_queue-native-reporting-repair-20261203/ESA_graph_embeddings.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_graph_embeddings/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8751@510_dim-12",
+          "algorithm": "ann_fr",
+          "repetition": 2,
+          "dimension": 12,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796305038.6831317,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+          "expected_output_contract": "point_ids_only",
+          "output_contract": "point_ids_only",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/bin/check_ann",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "ann_fr",
+            "--bench"
+          ],
+          "program_sha256": "87bd0f7d1a3167371fe86e1182d1d5e320870e43bab6d472a23a66b8d1163210",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "dimension": 12,
+            "queries": 10087,
+            "answers": 1199886,
+            "build_seconds": 0.418144,
+            "query_seconds": 30.6263,
+            "output_contract": "point_ids_only",
+            "output_representation": "native_ann_indices",
+            "membership_contract": "original_f64_api"
+          },
+          "wall_seconds": 31.245368423871696,
+          "native_output_path": "ESA_graph_embeddings/native/ann_fr/f706944bbbc6a283618614eb.json",
+          "native_output_sha256": "338a2d2beeb10238773f75417f659a24c75e59ac5591f7630a9c5520c873f4a6",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+            "dimension": 12,
+            "n": 998525,
+            "queries": 10087,
+            "inode": 6396906,
+            "size": 48574788,
+            "mtime_ns": 1791392302752745252,
+            "error": null
+          },
+          "finished_unix": 1796305069.9289172
+        },
+        "source": {
+          "bundle": "measurements/2026-12-04-native-reporting-final/current/_queue-native-reporting-repair-20261203/ESA_graph_embeddings.jsonl.gz",
           "path": "_queue-native-reporting-repair-20261203/ESA_graph_embeddings/jobs.jsonl"
         }
       },
@@ -1148,6 +1272,192 @@
         }
       },
       {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8751@510_dim-12",
+          "algorithm": "cgal_kd",
+          "repetition": 0,
+          "dimension": 12,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796288936.751289,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+          "expected_output_contract": "floating_points",
+          "output_contract": "floating_points",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/bin/check_cgal",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "cgal_kd",
+            "--bench"
+          ],
+          "program_sha256": "6d6ac50204e0e749b2c5e2a4af37b0b3bc1d994f7debfce65f45b4fa2310724b",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "dimension": 12,
+            "queries": 10087,
+            "answers": 1199886,
+            "build_seconds": 0.633799,
+            "query_seconds": 14.1249,
+            "output_contract": "floating_points",
+            "output_representation": "native_cgal_points",
+            "membership_contract": "original_f64_api"
+          },
+          "wall_seconds": 15.019902131985873,
+          "native_output_path": "ESA_graph_embeddings/native/cgal_kd/030ee39d7f8ab6c0afc9435c.json",
+          "native_output_sha256": "d13c26679ca29339fc7d4550ab6da66cd7007f5f54ed013024108a86b78afdb3",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+            "dimension": 12,
+            "n": 998525,
+            "queries": 10087,
+            "inode": 6396906,
+            "size": 48574788,
+            "mtime_ns": 1791392302752745252,
+            "error": null
+          },
+          "finished_unix": 1796288951.771622
+        },
+        "source": {
+          "bundle": "measurements/2026-12-04-native-reporting-final/current/_queue-native-reporting-repair-20261203/ESA_graph_embeddings.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_graph_embeddings/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8751@510_dim-12",
+          "algorithm": "cgal_kd",
+          "repetition": 1,
+          "dimension": 12,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796303763.8674805,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+          "expected_output_contract": "floating_points",
+          "output_contract": "floating_points",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/bin/check_cgal",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "cgal_kd",
+            "--bench"
+          ],
+          "program_sha256": "6d6ac50204e0e749b2c5e2a4af37b0b3bc1d994f7debfce65f45b4fa2310724b",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "dimension": 12,
+            "queries": 10087,
+            "answers": 1199886,
+            "build_seconds": 0.631862,
+            "query_seconds": 14.0997,
+            "output_contract": "floating_points",
+            "output_representation": "native_cgal_points",
+            "membership_contract": "original_f64_api"
+          },
+          "wall_seconds": 14.992240626830608,
+          "native_output_path": "ESA_graph_embeddings/native/cgal_kd/e769431491d82631e919d252.json",
+          "native_output_sha256": "2b7bdd7a0af8da0b73ef405e83f83049ab5353ffb5bbd581402edc654bef83d7",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+            "dimension": 12,
+            "n": 998525,
+            "queries": 10087,
+            "inode": 6396906,
+            "size": 48574788,
+            "mtime_ns": 1791392302752745252,
+            "error": null
+          },
+          "finished_unix": 1796303778.860134
+        },
+        "source": {
+          "bundle": "measurements/2026-12-04-native-reporting-final/current/_queue-native-reporting-repair-20261203/ESA_graph_embeddings.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_graph_embeddings/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8751@510_dim-12",
+          "algorithm": "cgal_kd",
+          "repetition": 2,
+          "dimension": 12,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796291409.5183616,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+          "expected_output_contract": "floating_points",
+          "output_contract": "floating_points",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/bin/check_cgal",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "cgal_kd",
+            "--bench"
+          ],
+          "program_sha256": "6d6ac50204e0e749b2c5e2a4af37b0b3bc1d994f7debfce65f45b4fa2310724b",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "dimension": 12,
+            "queries": 10087,
+            "answers": 1199886,
+            "build_seconds": 0.637784,
+            "query_seconds": 14.1231,
+            "output_contract": "floating_points",
+            "output_representation": "native_cgal_points",
+            "membership_contract": "original_f64_api"
+          },
+          "wall_seconds": 15.020862563047558,
+          "native_output_path": "ESA_graph_embeddings/native/cgal_kd/0ed424bfe4b709fa1df7343a.json",
+          "native_output_sha256": "7f92b57209264a4e82daa25a24ee4ba762afdd857825b5238966bfa5134b517c",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+            "dimension": 12,
+            "n": 998525,
+            "queries": 10087,
+            "inode": 6396906,
+            "size": 48574788,
+            "mtime_ns": 1791392302752745252,
+            "error": null
+          },
+          "finished_unix": 1796291424.5396554
+        },
+        "source": {
+          "bundle": "measurements/2026-12-04-native-reporting-final/current/_queue-native-reporting-repair-20261203/ESA_graph_embeddings.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_graph_embeddings/jobs.jsonl"
+        }
+      },
+      {
         "source_run": "publication-remaining-20261007",
         "record": {
           "algorithm": "cgal_kd",
@@ -1850,6 +2160,192 @@
         }
       },
       {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8751@510_dim-12",
+          "algorithm": "esa_nanoflann",
+          "repetition": 0,
+          "dimension": 12,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796300411.8910878,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+          "expected_output_contract": "point_ids_and_distances",
+          "output_contract": "point_ids_and_distances",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/bin/check_nano",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "esa_nanoflann",
+            "--bench"
+          ],
+          "program_sha256": "82c1e1bac3486e0b0c675d50e648876d256756d572d7e20bd309cda17d70ad24",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "dimension": 12,
+            "queries": 10087,
+            "answers": 1199886,
+            "build_seconds": 0.197586,
+            "query_seconds": 7.54096,
+            "output_contract": "point_ids_and_distances",
+            "output_representation": "native_nanoflann_hits",
+            "membership_contract": "original_f64_api"
+          },
+          "wall_seconds": 7.893450447823852,
+          "native_output_path": "ESA_graph_embeddings/native/esa_nanoflann/35a97f901ea055a57d8b0a35.json",
+          "native_output_sha256": "01c3316952cd915f0511266425092cfc06ff6916472cde636653a744f68ea513",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+            "dimension": 12,
+            "n": 998525,
+            "queries": 10087,
+            "inode": 6396906,
+            "size": 48574788,
+            "mtime_ns": 1791392302752745252,
+            "error": null
+          },
+          "finished_unix": 1796300419.7849677
+        },
+        "source": {
+          "bundle": "measurements/2026-12-04-native-reporting-final/current/_queue-native-reporting-repair-20261203/ESA_graph_embeddings.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_graph_embeddings/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8751@510_dim-12",
+          "algorithm": "esa_nanoflann",
+          "repetition": 1,
+          "dimension": 12,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796295939.39136,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+          "expected_output_contract": "point_ids_and_distances",
+          "output_contract": "point_ids_and_distances",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/bin/check_nano",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "esa_nanoflann",
+            "--bench"
+          ],
+          "program_sha256": "82c1e1bac3486e0b0c675d50e648876d256756d572d7e20bd309cda17d70ad24",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "dimension": 12,
+            "queries": 10087,
+            "answers": 1199886,
+            "build_seconds": 0.198018,
+            "query_seconds": 7.53934,
+            "output_contract": "point_ids_and_distances",
+            "output_representation": "native_nanoflann_hits",
+            "membership_contract": "original_f64_api"
+          },
+          "wall_seconds": 7.897885804995894,
+          "native_output_path": "ESA_graph_embeddings/native/esa_nanoflann/8d2bd0347e27a4c550de381a.json",
+          "native_output_sha256": "7ca3c9b11b50730c94d549cf71610e0e29ab1812d1c260a3e52b43a0600bc1c5",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+            "dimension": 12,
+            "n": 998525,
+            "queries": 10087,
+            "inode": 6396906,
+            "size": 48574788,
+            "mtime_ns": 1791392302752745252,
+            "error": null
+          },
+          "finished_unix": 1796295947.2896264
+        },
+        "source": {
+          "bundle": "measurements/2026-12-04-native-reporting-final/current/_queue-native-reporting-repair-20261203/ESA_graph_embeddings.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_graph_embeddings/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8751@510_dim-12",
+          "algorithm": "esa_nanoflann",
+          "repetition": 2,
+          "dimension": 12,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796290266.5366397,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+          "expected_output_contract": "point_ids_and_distances",
+          "output_contract": "point_ids_and_distances",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/bin/check_nano",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "esa_nanoflann",
+            "--bench"
+          ],
+          "program_sha256": "82c1e1bac3486e0b0c675d50e648876d256756d572d7e20bd309cda17d70ad24",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "dimension": 12,
+            "queries": 10087,
+            "answers": 1199886,
+            "build_seconds": 0.198526,
+            "query_seconds": 7.54983,
+            "output_contract": "point_ids_and_distances",
+            "output_representation": "native_nanoflann_hits",
+            "membership_contract": "original_f64_api"
+          },
+          "wall_seconds": 7.90268858987838,
+          "native_output_path": "ESA_graph_embeddings/native/esa_nanoflann/3e3686a91ae060036a2b7609.json",
+          "native_output_sha256": "258c9362333ac3115a9704fc3a4122182139b3798a2fc5ce19766563257527c1",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+            "dimension": 12,
+            "n": 998525,
+            "queries": 10087,
+            "inode": 6396906,
+            "size": 48574788,
+            "mtime_ns": 1791392302752745252,
+            "error": null
+          },
+          "finished_unix": 1796290274.439716
+        },
+        "source": {
+          "bundle": "measurements/2026-12-04-native-reporting-final/current/_queue-native-reporting-repair-20261203/ESA_graph_embeddings.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_graph_embeddings/jobs.jsonl"
+        }
+      },
+      {
         "source_run": "publication-remaining-20261007",
         "record": {
           "algorithm": "esa_nanoflann",
@@ -2401,6 +2897,189 @@
         }
       },
       {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8751@510_dim-12",
+          "algorithm": "esa_sklearn_kd",
+          "repetition": 0,
+          "dimension": 12,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796288166.8459852,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+          "expected_output_contract": "point_ids_only",
+          "output_contract": "point_ids_only",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/SFC-Index/toolchains/esa-python/bin/python",
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/source/src/runner/dimensional/python_check.py",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "esa_sklearn_kd",
+            "--bench"
+          ],
+          "program_sha256": "1915c5af77ee77ad156196d8b9a13d3f2292182a81510c42f9fae1746a47935f",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "queries": 10087,
+            "answers": 1199886,
+            "build_seconds": 1.169852762017399,
+            "query_seconds": 21.817502872552723,
+            "output_contract": "point_ids_only",
+            "membership_contract": "original_f64_api"
+          },
+          "wall_seconds": 23.571134064346552,
+          "native_output_path": "ESA_graph_embeddings/native/esa_sklearn_kd/47a18728e1a3565b6aa307d1.json",
+          "native_output_sha256": "546115c44a454e95f17ca3f539b288c080d0cea60c879792980573e709d9da9d",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+            "dimension": 12,
+            "n": 998525,
+            "queries": 10087,
+            "inode": 6396906,
+            "size": 48574788,
+            "mtime_ns": 1791392302752745252,
+            "error": null
+          },
+          "finished_unix": 1796288190.4174554
+        },
+        "source": {
+          "bundle": "measurements/2026-12-04-native-reporting-final/current/_queue-native-reporting-repair-20261203/ESA_graph_embeddings.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_graph_embeddings/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8751@510_dim-12",
+          "algorithm": "esa_sklearn_kd",
+          "repetition": 1,
+          "dimension": 12,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796299026.1227744,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+          "expected_output_contract": "point_ids_only",
+          "output_contract": "point_ids_only",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/SFC-Index/toolchains/esa-python/bin/python",
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/source/src/runner/dimensional/python_check.py",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "esa_sklearn_kd",
+            "--bench"
+          ],
+          "program_sha256": "1915c5af77ee77ad156196d8b9a13d3f2292182a81510c42f9fae1746a47935f",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "queries": 10087,
+            "answers": 1199886,
+            "build_seconds": 1.1780626149848104,
+            "query_seconds": 22.06609287718311,
+            "output_contract": "point_ids_only",
+            "membership_contract": "original_f64_api"
+          },
+          "wall_seconds": 23.826125148683786,
+          "native_output_path": "ESA_graph_embeddings/native/esa_sklearn_kd/522f806ec4de1bd70262312e.json",
+          "native_output_sha256": "c4fbf90eb1d3aceb55a4e6652a09e83b66d77698de30033c82bc07674af759e2",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+            "dimension": 12,
+            "n": 998525,
+            "queries": 10087,
+            "inode": 6396906,
+            "size": 48574788,
+            "mtime_ns": 1791392302752745252,
+            "error": null
+          },
+          "finished_unix": 1796299049.949264
+        },
+        "source": {
+          "bundle": "measurements/2026-12-04-native-reporting-final/current/_queue-native-reporting-repair-20261203/ESA_graph_embeddings.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_graph_embeddings/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8751@510_dim-12",
+          "algorithm": "esa_sklearn_kd",
+          "repetition": 2,
+          "dimension": 12,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796299360.7160125,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+          "expected_output_contract": "point_ids_only",
+          "output_contract": "point_ids_only",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/SFC-Index/toolchains/esa-python/bin/python",
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/source/src/runner/dimensional/python_check.py",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "esa_sklearn_kd",
+            "--bench"
+          ],
+          "program_sha256": "1915c5af77ee77ad156196d8b9a13d3f2292182a81510c42f9fae1746a47935f",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "queries": 10087,
+            "answers": 1199886,
+            "build_seconds": 1.1735684177838266,
+            "query_seconds": 21.91525737196207,
+            "output_contract": "point_ids_only",
+            "membership_contract": "original_f64_api"
+          },
+          "wall_seconds": 23.671036609914154,
+          "native_output_path": "ESA_graph_embeddings/native/esa_sklearn_kd/485889e3f1663179e398749e.json",
+          "native_output_sha256": "3e35d7f916f7bfbb16d2cbb0275a02e43b391f3f8f5844e4b404c47059b2925a",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+            "dimension": 12,
+            "n": 998525,
+            "queries": 10087,
+            "inode": 6396906,
+            "size": 48574788,
+            "mtime_ns": 1791392302752745252,
+            "error": null
+          },
+          "finished_unix": 1796299384.3873835
+        },
+        "source": {
+          "bundle": "measurements/2026-12-04-native-reporting-final/current/_queue-native-reporting-repair-20261203/ESA_graph_embeddings.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_graph_embeddings/jobs.jsonl"
+        }
+      },
+      {
         "source_run": "publication-remaining-20261007",
         "record": {
           "algorithm": "esa_sklearn_kd",
@@ -2573,6 +3252,67 @@
           "campaign": "ESA_graph_embeddings",
           "case": "embedding_result_8751@510_dim-12",
           "algorithm": "esa_snn",
+          "repetition": 0,
+          "dimension": 12,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796289215.8306246,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+          "expected_output_contract": "point_ids_only",
+          "output_contract": "point_ids_only",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/SFC-Index/toolchains/esa-python/bin/python",
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/source/src/runner/dimensional/python_check.py",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "esa_snn",
+            "--bench"
+          ],
+          "program_sha256": "1915c5af77ee77ad156196d8b9a13d3f2292182a81510c42f9fae1746a47935f",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "queries": 10087,
+            "answers": 1199886,
+            "build_seconds": 0.1518806549720466,
+            "query_seconds": 19.983114594127983,
+            "output_contract": "point_ids_only",
+            "membership_contract": "original_f64_api"
+          },
+          "wall_seconds": 20.281471950933337,
+          "native_output_path": "ESA_graph_embeddings/native/esa_snn/5b314c366648704797465b4a.json",
+          "native_output_sha256": "ed09c1d2c89fea1ebe2ab64c9a5be0aebb7826e7790acfe7550f0f7835f697dd",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+            "dimension": 12,
+            "n": 998525,
+            "queries": 10087,
+            "inode": 6396906,
+            "size": 48574788,
+            "mtime_ns": 1791392302752745252,
+            "error": null
+          },
+          "finished_unix": 1796289236.112426
+        },
+        "source": {
+          "bundle": "measurements/2026-12-04-native-reporting-final/current/_queue-native-reporting-repair-20261203/ESA_graph_embeddings.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_graph_embeddings/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8751@510_dim-12",
+          "algorithm": "esa_snn",
           "repetition": 1,
           "dimension": 12,
           "geometry": "disk",
@@ -2621,7 +3361,68 @@
           "finished_unix": 1796285144.1878426
         },
         "source": {
-          "bundle": "measurements/2026-12-03-native-reporting-progress-084047/current/_queue-native-reporting-repair-20261203/ESA_graph_embeddings.jsonl.gz",
+          "bundle": "measurements/2026-12-04-native-reporting-final/current/_queue-native-reporting-repair-20261203/ESA_graph_embeddings.jsonl.gz",
+          "path": "_queue-native-reporting-repair-20261203/ESA_graph_embeddings/jobs.jsonl"
+        }
+      },
+      {
+        "source_run": "native-reporting-repair-20261203-v1",
+        "record": {
+          "phase": "final",
+          "source_run": "native-reporting-repair-20261203-v1",
+          "run": "native-reporting-repair-20261203-v1",
+          "campaign": "ESA_graph_embeddings",
+          "case": "embedding_result_8751@510_dim-12",
+          "algorithm": "esa_snn",
+          "repetition": 2,
+          "dimension": 12,
+          "geometry": "disk",
+          "cpu": 1,
+          "workers": 1,
+          "started_unix": 1796292692.9716837,
+          "source_revision": "12d2889855fd24a30f57e325b7b156129c371122",
+          "input_sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+          "expected_output_contract": "point_ids_only",
+          "output_contract": "point_ids_only",
+          "timeout_seconds": 180,
+          "controller_sha256": "ab4464e9f8eeb3c46ff76fc423320c372a2c5d7a8d6f41e9e7be71657f50a5ec",
+          "command": [
+            "<HOME>/Projects/SFC-Index/toolchains/esa-python/bin/python",
+            "<HOME>/Projects/DiskRangeReport/results/_queue-native-reporting-repair-20261203/source/src/runner/dimensional/python_check.py",
+            "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "esa_snn",
+            "--bench"
+          ],
+          "program_sha256": "1915c5af77ee77ad156196d8b9a13d3f2292182a81510c42f9fae1746a47935f",
+          "status": "success",
+          "returncode": 0,
+          "result": {
+            "status": "success",
+            "queries": 10087,
+            "answers": 1199886,
+            "build_seconds": 0.15166041115298867,
+            "query_seconds": 20.262068369891495,
+            "output_contract": "point_ids_only",
+            "membership_contract": "original_f64_api"
+          },
+          "wall_seconds": 20.56503501906991,
+          "native_output_path": "ESA_graph_embeddings/native/esa_snn/762b3384c08fac194d5b7961.json",
+          "native_output_sha256": "e84468694aef682e0af3c2911f53a062e8e69c7f158eaff7335814c58537012e",
+          "input_identity": {
+            "path": "<HOME>/Projects/DiskRangeReport/historical_data/data/ESA_graph_embeddings/prepared/embedding_result_8751@510_dim-12.bin",
+            "sha256": "c0b0f70074244e0bf3415f0f78c74437ac972f97c790b14d80bb933ff7b1e503",
+            "dimension": 12,
+            "n": 998525,
+            "queries": 10087,
+            "inode": 6396906,
+            "size": 48574788,
+            "mtime_ns": 1791392302752745252,
+            "error": null
+          },
+          "finished_unix": 1796292713.537077
+        },
+        "source": {
+          "bundle": "measurements/2026-12-04-native-reporting-final/current/_queue-native-reporting-repair-20261203/ESA_graph_embeddings.jsonl.gz",
           "path": "_queue-native-reporting-repair-20261203/ESA_graph_embeddings/jobs.jsonl"
         }
       },
@@ -6025,6 +6826,28 @@
     ]
   },
   "current_profiles": {
+    "ann_fr": {
+      "source_run": "native-reporting-repair-20261203-v1",
+      "adapter_version": "native-reporting-direct-20261203",
+      "expected_repetitions": 3,
+      "selection_contract": "current_native",
+      "evidence": "measurements/2026-12-04-native-reporting-final/capture.json",
+      "recorded_repetitions": 3,
+      "timed_repetitions": 3,
+      "correctness_admissions": [],
+      "status": "complete"
+    },
+    "cgal_kd": {
+      "source_run": "native-reporting-repair-20261203-v1",
+      "adapter_version": "native-reporting-direct-20261203",
+      "expected_repetitions": 3,
+      "selection_contract": "current_native",
+      "evidence": "measurements/2026-12-04-native-reporting-final/capture.json",
+      "recorded_repetitions": 3,
+      "timed_repetitions": 3,
+      "correctness_admissions": [],
+      "status": "complete"
+    },
     "esa_kiddo": {
       "source_run": "_queue-kiddo-f64-20261129",
       "adapter_version": "kiddo-f64-20261129",
@@ -6045,6 +6868,39 @@
       "correctness_admissions": [
         "success"
       ],
+      "status": "complete"
+    },
+    "esa_nanoflann": {
+      "source_run": "native-reporting-repair-20261203-v1",
+      "adapter_version": "native-reporting-direct-20261203",
+      "expected_repetitions": 3,
+      "selection_contract": "current_native",
+      "evidence": "measurements/2026-12-04-native-reporting-final/capture.json",
+      "recorded_repetitions": 3,
+      "timed_repetitions": 3,
+      "correctness_admissions": [],
+      "status": "complete"
+    },
+    "esa_sklearn_kd": {
+      "source_run": "native-reporting-repair-20261203-v1",
+      "adapter_version": "native-reporting-direct-20261203",
+      "expected_repetitions": 3,
+      "selection_contract": "current_native",
+      "evidence": "measurements/2026-12-04-native-reporting-final/capture.json",
+      "recorded_repetitions": 3,
+      "timed_repetitions": 3,
+      "correctness_admissions": [],
+      "status": "complete"
+    },
+    "esa_snn": {
+      "source_run": "native-reporting-repair-20261203-v1",
+      "adapter_version": "native-reporting-direct-20261203",
+      "expected_repetitions": 3,
+      "selection_contract": "current_native",
+      "evidence": "measurements/2026-12-04-native-reporting-final/capture.json",
+      "recorded_repetitions": 3,
+      "timed_repetitions": 3,
+      "correctness_admissions": [],
       "status": "complete"
     },
     "pargeo": {

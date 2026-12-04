@@ -1,5 +1,7 @@
 # Recorded measurements
 
+- [Final disk reporting repair](2026-12-04-native-reporting-final/README.md) — 4,605 successful runs and 24 brute-force timeouts.
+
 - [1 December 2026, completed queues](2026-12-01-final/README.md): all 2,562 dimension-repair slots, adding the final 393 records; other queue captures unchanged.
 - [1 December 2026](2026-12-01/README.md): partial dimension repair with 2,169 recorded slots; completed Kiddo f64, Nabo, SPRK and timeout-follow-up logs recaptured.
 - [30 November 2026](2026-11-30/README.md): completed Kiddo f64 and Nabo, original SPRK dispatch repair, completed timeout follow-up and a partial dimension-repair capture.

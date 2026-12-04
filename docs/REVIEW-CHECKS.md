@@ -1,6 +1,6 @@
 # Checking the manuscript against the archive
 
-The [configuration tables](../results-tables/README.md) include all 427 configurations. For the comparisons below, run the [current-native analysis](PAPER-RESULTS.md) with the square companion. The analysis writes its products even when it exits 2 because 1,454 higher-dimensional pairs lack current-version evidence.
+The [configuration tables](../results-tables/README.md) include all 427 configurations. For the comparisons below, run the [current-native analysis](PAPER-RESULTS.md) with the square companion. The default analysis now resolves all current-version pairs. Eight repaired brute-force control pairs ended in three timeouts each.
 
 ## Answer counts and high-dimensional completion
 

@@ -6,7 +6,7 @@ All 427 formatted tables are included in this download. Select a configuration b
 
 The combined PDF begins with the timing aggregation, status-flag legend and protocol definitions. Complete historical results replace partial reruns when available and remain marked V. Compiler-only SPRK is excluded.
 
-Data snapshot: 03 December 2026, 08:40 UTC.
+Data snapshot: 04 December 2026, 11:52 UTC.
 
 ## static
 

@@ -25,18 +25,14 @@ byte-identical PDF typography is not claimed.
 ## Source-version eligibility
 
 The default `--selection-contract current_native` requires measurements from
-reviewed native-reporting adapter versions. The current archive leaves 1,454
-algorithm-instance pairs without complete eligible repetitions: these remain
-explicit gaps and cause exit 2. Existing eligible alternatives recover 241
-pairs; older numeric observations never fill a current-version gap. Terminal
-timeouts remain outcomes rather than numeric measurements.
+reviewed native-reporting adapter versions. The final repair supplies the 89 three-dimensional and 1,454 higher-dimensional pairs previously missing current-version evidence. The archive now resolves every current-version pair. Timeouts remain recorded outcomes.
 
 `--selection-contract historical` explicitly reproduces the older as-written
 source selection. Its outputs are labeled historical and written separately.
-It can complete while the current-native export remains incomplete. Neither a
+Neither a
 shared historical run label nor the mere presence of a numeric payload proves
 the adapter version; eligibility uses reviewed source and per-repetition input,
-program and dispatch evidence. The completed 3D repair supplies all 89 previously missing current-version pairs; imported 3D full-field ranks can now use those measurements. The remaining 1,454 gaps are higher-dimensional. Partial-population ranks are not complete comparison ranks.
+program and dispatch evidence. Partial-population ranks are not complete comparison ranks.
 
 `current_native` certifies reporting-output eligibility, not zero wrapper
 overhead or that every check is outside timing. The retained
