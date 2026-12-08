@@ -2,7 +2,7 @@
 
 Our old dimensional exact SPRK wrapper has been removed. The authors' 2D
 IntegerPointSprk now has a local exact 3D extension, `esa_sprk_RUST_EXACT_3D`.
-`MortonPlus3D` extends the C++ MortonPlus port to 3D. Both materialize original
+`MortonPlus3D` extends the 2D Morton (plus) implementation to 3D. Both materialize original
 integer coordinates and support only dimension 3. The original IDs-only SPRK
 driver and other dimensional competitors remain available. See
 [version and validation notes](../../../docs/MORTONPLUS-VERSIONS.md).

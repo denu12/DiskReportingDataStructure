@@ -4,7 +4,7 @@ The [configuration tables](../results-tables/README.md) include all 427 configur
 
 ## Answer counts and high-dimensional completion
 
-1. The selected implementations agreed on many workloads. One graph workload gives a counterexample to universal agreement. On the [six-dimensional graph instance](../campaigns/ESA_graph_embeddings/suites/graph-n9994-14dd4dec/parameter-configurations/d6/input-instances/export-9184-at-710), original SPRK reported 527,297 points across the query batch. Adapted SPRK and the exact scan each reported 527,296. Compare their records for the same repetition in `disk/selected-runs.jsonl`. A batch total cannot identify which query or point accounts for the difference.
+1. On the first final repetition of the [six-dimensional graph instance](../campaigns/ESA_graph_embeddings/suites/graph-n9994-14dd4dec/parameter-configurations/d6/input-instances/export-9184-at-710), original SPRK reported 527,297 points across the query batch. Adapted SPRK and the exact scan each reported 527,296. Compare their records for repetition 0 in `disk/selected-runs.jsonl`. A batch total cannot identify which query or point accounts for the difference.
 2. VP-tree and ParGeo tied for second by completion on the 30 instances in 96–960 dimensions. Each completed 15. The five leaders each completed 20. See the completion check in `disk/claim-checks.json`.
 
 ## Reading the comparisons

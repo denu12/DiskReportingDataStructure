@@ -1,8 +1,4 @@
-// Standalone C++20 port of MortonPlus, no third-party dependencies.
-// Source: TrueDoctor/DiskReportingDataStructure, commit 7e6f57558ca6ae8b93a3ca0f64a2d1b0ec579097.
-// MortonPlus design and Rust implementation: the ESA authors, led by Dennis Kobert.
-// Thomas Blasius, Jean-Pierre von der Heydt, Tobias Kempf, Dennis Kobert, Nikolai Maas.
-// C++ translation prepared for DiskRangeReport, October 2026; see docs/THIRD_PARTY.md.
+// Standalone C++20 implementation of 2D Morton (plus).
 // Compile with GCC/Clang: -std=c++20 -O3 -mavx512f -mbmi2.
 // Requires unsigned __int128; native MSVC is not supported.
 //
