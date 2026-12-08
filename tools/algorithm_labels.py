@@ -46,11 +46,9 @@ def metadata(algorithm):
     label = LABELS[algorithm]
     if algorithm in UNSUPPORTED and algorithm not in LOCAL and algorithm not in {'esa_sprk_CHEATING_IDS_ONLY','esa_sprk_RUST_EXACT','esa_sprk_RUST_EXACT_3D','MortonPlusCPP','MortonPlus3D','MortonPlusDDim'}:
         label += ' (adapted)'
-    provenance = ('local d-dimensional extension using the ESA authors MortonPlus techniques' if algorithm == 'MortonPlusDDim' else
-                  'local 3D extension of the ESA authors MortonPlus' if algorithm == 'MortonPlus3D' else
+    provenance = ('local C++ implementation' if algorithm in {'MortonPlusCPP','MortonPlus3D','MortonPlusDDim'} else
                   'local 3D extension of the ESA authors Rust IntegerPointSprk' if algorithm == 'esa_sprk_RUST_EXACT_3D' else
-                  'C++ port of the ESA authors MortonPlus' if algorithm == 'MortonPlusCPP' else
-                  'ESA authors Rust integer reporting adaptation' if algorithm in {'esa_sprk_RUST_EXACT'} else
+                  'integer reporting adaptation provided by the SPRK authors for this benchmark' if algorithm in {'esa_sprk_RUST_EXACT'} else
                   'local implementation' if algorithm in LOCAL else
                   'local implementation of published technique' if algorithm in REIMPLEMENTED else
                   'modified upstream source and local adapter' if algorithm in MODIFIED else

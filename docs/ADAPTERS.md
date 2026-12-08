@@ -11,7 +11,7 @@ The 14 October 2026 roster supersedes older SPRK adapter descriptions below.
 `esa_sprk_RUST_EXACT` is **SPRK (adapted)**, their Rust IntegerPointSprk (2D).
 `esa_sprk_CHEATING_IDS_ONLY` is **SPRK (original)**, with the same disclosed
 floating-point IDs-only contract. Our previous exact SPRK wrappers are removed.
-`MortonPlusCPP` is **Morton (plus)**, a credited C++ port of the ESA authors' work.
+`MortonPlusCPP` is **Morton (plus)**, the standalone C++ implementation.
 All unrelated competitor adaptations remain unchanged.
 
 # Competitor labels and adaptations
@@ -107,7 +107,7 @@ Pkd now always passes box hits through the disk predicate and reuses an n-point 
 
 `MortonPlus3D` and `esa_sprk_RUST_EXACT_3D` report original uint32 triples,
 including duplicates, under an exact unsigned-128 squared-radius predicate.
-They are local extensions of the retained C++ MortonPlus port and the authors'
+They are local extensions of the 2D C++ Morton (plus) implementation and the authors'
 Rust SPRK adaptation. They use the same display names as their 2D counterparts;
 results must retain dimension and machine ID. See [implementation notes](MORTONPLUS-VERSIONS.md).
 

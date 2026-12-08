@@ -1,5 +1,7 @@
 # Recorded measurements
 
+The run records preserve the metadata emitted by the benchmark executable. See the [implementation table](../README.md#competitor-implementations) and [third-party credits](../docs/THIRD_PARTY.md) for source attribution.
+
 - [Final disk reporting repair](2026-12-04-native-reporting-final/README.md) — 4,605 successful runs and 24 brute-force timeouts.
 
 - [1 December 2026, completed queues](2026-12-01-final/README.md): all 2,562 dimension-repair slots, adding the final 393 records; other queue captures unchanged.

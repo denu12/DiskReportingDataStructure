@@ -1,6 +1,4 @@
 // Standalone d-dimensional MortonPlus extension: C++20, AVX2, no external libraries.
-// MortonPlus ideas: ESA authors Thomas Blasius, Jean-Pierre von der Heydt,
-// Tobias Kempf, Dennis Kobert and Nikolai Maas; Rust implementation Dennis Kobert.
 // Local extension: bounded binary-prefix refinement, capped lookup and bulk output.
 #pragma once
 // Include this file in a client compiled with -O3 -mavx2. No early-termination oracle.

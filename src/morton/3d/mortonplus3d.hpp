@@ -1,6 +1,5 @@
-// Standalone C++20 3D extension of the ESA authors' MortonPlus.
-// MortonPlus design / Rust source: Dennis Kobert and the ESA authors.
-// Local 3D extension: 96-bit Morton keys, octree refinement and exact 66-bit distances.
+// Standalone C++20 implementation of 3D Morton (plus).
+// 96-bit Morton keys, octree refinement and exact 66-bit distances.
 // Requires GCC/Clang unsigned __int128 and AVX-512F and BMI2 (-mavx512f -mbmi2).
 // License notice: see the accompanying LICENSE file.
 

@@ -17,10 +17,4 @@ Plain 2D/3D Morton uses ordinary C++ membership loops that the compiler can vect
 Plus uses AVX-512; d-dimensional variants use AVX2.
 Use GCC/Clang with C++20 and unsigned __int128 support. See each folder for flags.
 
-Plus derives from the ESA authors' MortonPlus, with the Rust implementation by
-Dennis Kobert; see [credits](../../docs/THIRD_PARTY.md). Keep [LICENSE](LICENSE)
-with redistributed source. The 2D Plus source hash lock is unchanged by this move.
-
-Deprecated scalar/ablation and superseded 3D source copies have been removed.
-Historical measurements and lineage records remain; do not pool historical Morton
-measurements with the promoted compiler-vectorized implementation.
+Keep [LICENSE](LICENSE) with redistributed source.

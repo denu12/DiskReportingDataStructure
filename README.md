@@ -86,8 +86,6 @@ snapshot are recorded in [publication status](docs/PUBLICATION.md).
 
 ## Start here
 
-- **Sugiura–Ishikawa original implementation:** [upstream PostgreSQL code](src/third_party/psql-refine-z-range/), included unchanged as a pinned Git submodule. Initialise it with `git submodule update --init src/third_party/psql-refine-z-range`. The `postgres_zrange` adapter runs their unchanged SQL with a PostgreSQL B-tree and exact distance filtering. See [PostgreSQL setup and timing](docs/POSTGRESQL.md). See [third-party credits](docs/THIRD_PARTY.md#sugiuraishikawa-z-ordered-range-refinement).
-
 - **Our code:** Morton variants and tests in [2d](src/morton/2d/README.md), [3d](src/morton/3d/README.md), [d_dim](src/morton/d_dim/README.md), and [dynamic](src/morton/dynamic/README.md).
 - **Use an index directly:** [standalone 2D example](docs/MORTON.md) and [Morton directory guide](src/morton/README.md).
 - **Run or verify experiments:** [`reproduce.py`](reproduce.py) is the combined disk/companion front door. [`run_theater.py`](run_theater.py) remains the disk production theater controller; [`run_benchmark.py`](run_benchmark.py) is the lower-level hierarchy interface. [Reproduction](docs/REPRODUCING.md) separates their modes and [build/preparation details](docs/RUNNING.md) describe their inputs.
@@ -148,13 +146,13 @@ only in the build environment were read from benchmark-host's pinned dependency 
 | Implementation | Source | Language | Lines of code | What it reports |
 |---|---|---|---:|---|
 | Morton (2D) | [This repository](src/morton/2d/morton.cc) | C++ | 159 | Integer points |
-| Morton (plus, 2D) | [Local C++ implementation of ESA MortonPlus](src/morton/2d/mortonplus.hpp) | C++ | 294 | Integer points |
+| Morton (plus, 2D) | [C++ implementation](src/morton/2d/mortonplus.hpp) | C++ | 290 | Integer points |
 | Morton (3D) | [This repository](src/morton/3d/morton3D.cc) | C++ | 94 | Integer points |
-| Morton (plus, 3D) | [Local C++ implementation of ESA MortonPlus](src/morton/3d/mortonplus3d.hpp) | C++ | 271 | Integer points |
+| Morton (plus, 3D) | [C++ implementation](src/morton/3d/mortonplus3d.hpp) | C++ | 270 | Integer points |
 | Morton (d-dimensional) | [This repository](src/morton/d_dim/morton_d_dim.cc) | C++ | 324 | Integer points |
-| Morton (plus, d-dimensional) | [Local C++ implementation of ESA MortonPlus](src/morton/d_dim/mortonplus_d_dim.hpp) | C++ | 348 | Integer points |
+| Morton (plus, d-dimensional) | [C++ implementation](src/morton/d_dim/mortonplus_d_dim.hpp) | C++ | 346 | Integer points |
 | SPRK (original) | [SPRK 0.2.0](https://github.com/wembed-pdf/sprk) | Rust | 3,237 (library) | Point indices |
-| SPRK (adapted, 2D) | [ESA authors’ adaptation](https://github.com/TrueDoctor/DiskReportingDataStructure/tree/sprk-exact-point-reporting) | Rust | 3,625 (library + extension) | Integer points |
+| SPRK (adapted, 2D) | [ESA authors’ adaptation](src/third_party/esa2026/sprk/src/integer_reporting.rs) | Rust | 3,625 (library + extension) | Integer points |
 | SPRK (adapted, 3D) | [Local 3D extension](src/third_party/esa2026/sprk/src/integer_reporting_3d.rs) | Rust | 3,789 (library + extensions) | Integer points |
 | SPRK (native f64, exact d-dimensional) | [Native-tree bridge](src/runner/dimensional/sprk_ddim/main.rs) | Rust | Not included in the October source-size snapshot | Integer points after timed exact filtering |
 | Indexicon (ten variants) | [Pinned headers and adapter guide](docs/INDEXICON.md) | C++ | Not included in the October source-size snapshot | Original point IDs after exact disk/ball filtering |
@@ -195,14 +193,7 @@ only in the build environment were read from benchmark-host's pinned dependency 
 | Brute force (2D control) | [This repository](src/app/algorithms/static/naive.hh) | C++ | 21 | Integer points |
 | Brute force (dimensional control) | [Python runner](src/runner/dimensional/python_check.py) | Python | 57 (shared runner; scan is one expression) | Point indices |
 | PMQ — integration blocked | [Original PMQ](https://github.com/cicerolp/pmq) | C++ | 648 (PMQ.h only) | Records through a callback; external PMA dependency missing |
-| Sugiura–Ishikawa PostgreSQL Z-range refinement | [Original PostgreSQL implementation](https://github.com/dbgroup-nagoya-u/psql-refine-z-range) | PL/pgSQL | 575 (SQL functions) | Point IDs through the database adapter; original SQL returns interval endpoints |
-
-Morton is the former Morton (compiler SIMD), promoted without changing its
-four-cell search or reporting semantics. The old scalar Morton and experimental
-split/table/lookup/blocks source variants have been removed; historical measurements remain.
-Historical measurement files retain their original machine IDs; reports map the
-completed `MortonAutoSIMD` campaign to the new Morton name. Older `Morton`
-measurements describe the previous scalar version and must not be mixed with it.
+| Sugiura–Ishikawa PostgreSQL Z-range refinement | [Original SQL](src/third_party/psql-refine-z-range/) · [setup](docs/POSTGRESQL.md) · [credits](docs/THIRD_PARTY.md#sugiuraishikawa-z-ordered-range-refinement) | PL/pgSQL | 575 (SQL functions) | Point IDs through the database adapter; original SQL returns interval endpoints |
 
 Three-dimensional and d-dimensional defaults also include the external competitors
 listed in their campaign definitions. The 3D roster contains compiler-vectorized Morton
@@ -211,13 +202,7 @@ defaults retain the three Boost variants. Retained observations keep their origi
 Original SPRK reports IDs with relaxed floating-point membership; adapted SPRK
 reports exact integer coordinates. Both contracts remain explicit in reports.
 
-**Morton (plus) credit:** the algorithm and Rust implementation were supplied by
-the ESA authors: Thomas Blasius, Jean-Pierre von der Heydt, Tobias Kempf, Dennis
-Kobert and Nikolai Maas, with the Rust implementation by Dennis Kobert. This
-repository's contribution is the C++ translation and benchmark integration.
-Source: [MortonPlus branch](https://github.com/TrueDoctor/DiskReportingDataStructure/tree/morton-plus),
-commit `7e6f57558ca6ae8b93a3ca0f64a2d1b0ec579097`. See
-[third-party credits](docs/THIRD_PARTY.md) for licenses and the SPRK revision.
+The SPRK authors provided [SPRK (adapted)](src/third_party/esa2026/sprk/src/integer_reporting.rs) specifically for this benchmark. See the [SPRK credits](docs/THIRD_PARTY.md#sprk-adapted) for the implementation and license.
 
 `bash tools/build_arch.sh` builds all active 2D backends, including `morton_cpp` and `sprk_rust_exact`. To rebuild the selected Morton/SPRK backends, run
 `bash tools/build_selected_2d.sh`. Existing prepared manifests must be regenerated
@@ -354,7 +339,7 @@ theaters/<theater>/           theater README, membership and campaign definition
   campaigns/<campaign>/      workload definition and README
 config/                      shared execution policy and imported-workload catalog
 src/
-  morton/                    standalone Morton indexes, including the credited MortonPlus port
+  morton/                    standalone Morton indexes, including Morton (plus)
   app/algorithms/static/     static competitor adapters and Morton registrations
   app/algorithms/dynamic/    dynamic competitor adapters
   benchmark/                 shared geometry, timing and correctness support

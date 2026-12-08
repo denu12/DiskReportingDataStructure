@@ -25,4 +25,4 @@ The repository registers a separate adapter in `src/app/algorithms/static/morton
 
 See [dimensional implementations](../src/morton/README.md) for 3D and d-dimensional usage.
 
-Morton now uses the former compiler-SIMD scan: 32 independent membership tests followed by ordinary output appends. The deprecated scalar source has been removed; historical measurements retain their original identity.
+Morton tests disk membership in batches of 32 points and appends the points inside the disk.

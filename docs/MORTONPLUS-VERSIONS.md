@@ -23,7 +23,6 @@ change; historical timings do not measure the new fixed kernel.
 
 MIT text is in `src/morton/LICENSE` (identical to the repository license), not
 inside the implementation files. Include LICENSE when distributing source.
-The attribution comments remain.
 The version record is `config/mortonplus-2d-lock.json`; run
 `python3 tools/check_mortonplus_lock.py` to enforce it. Both selected build
 scripts check this lock. Changing the release requires an explicit version update.
@@ -52,10 +51,7 @@ AVX2 and portable implementations. Queries append original coordinates; an ID
 API is also tested. The existing 2D Rust implementation is unchanged by this
 extension. Neither 3D implementation is a generic higher-dimensional adapter.
 
-The algorithmic credit remains with the ESA authors Thomas Blasius,
-Jean-Pierre von der Heydt, Tobias Kempf, Dennis Kobert and Nikolai Maas;
-the original Rust MortonPlus implementation is by Dennis Kobert. The C++ port
-and these 3D extensions are local contributions. Original license notices accompany the source in LICENSE. See THIRD_PARTY.md for source revisions and license details.
+See the [SPRK credits](THIRD_PARTY.md#sprk-adapted) for the 2D adaptation and its license.
 
 ## Build, integration and validation
 
@@ -103,8 +99,7 @@ The limit bounds refinement work, not output size or correctness.
 
 The implementation stores sorted points both as contiguous output coordinates
 and as eight-point coordinate blocks, trading extra memory for bulk output and
-SIMD scans. It is a local dimensional extension using the ESA authors' Plus
-techniques, not an unchanged port of their original 2D algorithm.
+SIMD scans.
 
 Build `morton_plus_ddim_check` and `mortonplus_ddim_test` using dimensional CMake.
 The runner accepts `CASE.bin MortonPlusDDim [--bench]` and rejects unsupported
